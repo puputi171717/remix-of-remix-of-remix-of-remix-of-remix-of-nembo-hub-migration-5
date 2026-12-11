@@ -221,7 +221,7 @@ export default function KomunitasPage() {
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row">
                 <a
-                  href="https://www.kalamuda.com/"
+                  href="https://www.instagram.com/nempo.id/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#a62f78] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#7b2866]/25 transition hover:-translate-y-0.5 hover:bg-[#862761] sm:w-auto"
