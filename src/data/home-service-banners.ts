@@ -91,7 +91,7 @@ const serviceBannerContent: ServiceBannerContent[] = [
     description: "Kembangkan potensi talenta lokal lewat manajemen dan kolaborasi.",
     cta: "Jelajahi talenta",
     image: kalaMudaHeroImage,
-    instagramHandle: "kalamudacom",
+    instagramHandle: "nempo.id",
   },
   {
     menuId: "business-system",

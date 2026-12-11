@@ -119,7 +119,7 @@ const products: { name: string; frames?: Spin; bracelet?: boolean; lanyard?: boo
     name: "Buku Notes Nempo × Kala Muda",
     notebook: true,
     desc: "Konsep buku notes hardcover ukuran A5 bersampul navy bertekstur kain, dengan pita gradasi biru-ungu di sisi punggung buku yang senada dengan merchandise lainnya.",
-    features: ["Hardcover A5 dengan sudut membulat", "Logo Nempo besar dan tulisan NOTES di sampul depan", "Karet penutup dan pita pembatas biru-ungu", "Lambang \"n\" dan akun @nempo.id · @kalamudacom di sampul belakang"],
+    features: ["Hardcover A5 dengan sudut membulat", "Logo Nempo besar dan tulisan NOTES di sampul depan", "Karet penutup dan pita pembatas biru-ungu", "Lambang \"n\" dan akun @nempo.id di sampul belakang"],
   },
   {
     name: "Tumbler Nempo × Kala Muda",

@@ -138,7 +138,7 @@ export function NotebookSpinner() {
       bc.font = "bold 28px Arial"; bc.letterSpacing = "6px";
       bc.fillText("NEMPO × KALA MUDA", bx + 3, CHpx * 0.82); bc.letterSpacing = "0px";
       bc.globalAlpha = 0.7; bc.font = "24px Arial";
-      bc.fillText("@nempo.id  ·  @kalamudacom", bx, CHpx * 0.82 + 48); bc.globalAlpha = 1;
+      bc.fillText("@nempo.id", bx, CHpx * 0.82 + 48); bc.globalAlpha = 1;
 
       // Spine: gradient wrap continuing the cover band, lettering reads top to bottom.
       const [spine, sc] = canvas(200, CHpx);

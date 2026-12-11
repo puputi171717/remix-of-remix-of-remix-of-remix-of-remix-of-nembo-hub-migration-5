@@ -126,7 +126,7 @@ export function TumblerSpinner() {
         wc.drawImage(kala, TW * 0.5 - lw / 2, TH * 0.36 - lh / 2, lw, lh);
       }
       wc.font = "bold 30px Arial"; wc.letterSpacing = "8px"; wc.globalAlpha = 0.8;
-      wc.fillText("@nempo.id  ·  @kalamudacom", TW * 0.5 + 4, TH * 0.52);
+      wc.fillText("@nempo.id", TW * 0.5 + 4, TH * 0.52);
       wc.globalAlpha = 1; wc.letterSpacing = "0px";
       // Sides: vertical "n" emblems.
       if (nempo) {

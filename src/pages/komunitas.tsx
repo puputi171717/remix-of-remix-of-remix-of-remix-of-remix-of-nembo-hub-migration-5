@@ -230,7 +230,7 @@ export default function KomunitasPage() {
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
                 <a
-                  href="https://www.instagram.com/kalamudacom/"
+                  href="https://www.instagram.com/nempo.id/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#c8c8e7] bg-white/80 px-6 py-3.5 text-sm font-bold text-[#49346e] transition hover:-translate-y-0.5 hover:border-[#a62f78]/50 hover:bg-white sm:w-auto"
@@ -525,7 +525,7 @@ export default function KomunitasPage() {
                 yang punya semangat serupa.
               </p>
               <a
-                href="https://www.instagram.com/kalamudacom/"
+                href="https://www.instagram.com/nempo.id/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#a62f78] transition hover:gap-3"
@@ -673,7 +673,7 @@ export default function KomunitasPage() {
                   <ArrowRight className="h-4 w-4" />
                 </a>
                 <a
-                  href="https://www.instagram.com/kalamudacom/"
+                  href="https://www.instagram.com/nempo.id/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/10"

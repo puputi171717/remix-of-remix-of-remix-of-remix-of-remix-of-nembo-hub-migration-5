@@ -25,7 +25,7 @@ export const KALA_MUDA_WELCOME_SLIDE: KalaMudaWelcomeSlide = {
   label: "KOMUNITAS ANAK MUDA GARUT",
   cta: "Gabung sekarang",
   href: "/recruitment",
-  instagramHandle: "kalamudacom",
+  instagramHandle: "nempo.id",
   image: welcomeVideoPosterUrl,
   link: "",
 };
