@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import { useServerFn } from "@tanstack/react-start";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
-  ArrowLeft, CalendarDays, CheckCircle2, Crown, Drama, ImagePlus, LoaderCircle, MapPin, MessageCircle, Music2, Send,
+  ArrowLeft, CalendarDays, CheckCircle2, Crown, Drama, MapPin, MessageCircle, Send,
   Tag, Ticket, Trophy, Users,
 } from "lucide-react";
 import { Layout } from "@/components/layout";
@@ -10,10 +9,9 @@ import { Link } from "@/lib/wouter";
 import { sisaWaktu } from "@/data/pasar-seni-garut-2026";
 import {
   ALAMAT_MAX, ASAL_MAX, BELUM_DIUMUMKAN, LOMBA_COMING_SOON, LOMBA_DIBUKA, NAMA_MAX, USIA_MAX, USIA_MIN, biayaGelombang, labelTanggal, lombaList,
-  rentangGelombang, rupiah, statusPendaftaran, tanggalTampil, tanggalWib, validasiFoto, validasiMusik, validasiPendaftar, type Lomba,
+  rentangGelombang, rupiah, statusPendaftaran, tanggalTampil, tanggalWib, pesanDaftarLomba, validasiPendaftar, type Lomba,
   type StatusPendaftaran,
 } from "@/data/lomba";
-import { daftarLomba } from "@/lib/lomba.functions";
 import { LombaSoundtrack } from "@/components/lomba-soundtrack";
 import selempangMerah from "@/assets/lomba/selempang-merah.webp";
 import selempangMerahDipakai from "@/assets/lomba/selempang-merah-dipakai.webp";
@@ -90,111 +88,43 @@ function HitungMundur({ target }: { target: Date }) {
   );
 }
 
-/** Perkecil foto ke JPEG maks 1600px agar cepat terkirim (juga mengubah foto HEIC iPhone). */
-async function siapkanFoto(file: File): Promise<File> {
-  try {
-    const bmp = await createImageBitmap(file);
-    const skala = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
-    const c = document.createElement("canvas");
-    c.width = Math.max(1, Math.round(bmp.width * skala));
-    c.height = Math.max(1, Math.round(bmp.height * skala));
-    const ctx = c.getContext("2d")!;
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, c.width, c.height);
-    ctx.drawImage(bmp, 0, 0, c.width, c.height);
-    bmp.close();
-    const blob = await new Promise<Blob | null>((r) => c.toBlob(r, "image/jpeg", 0.88));
-    if (blob) return new File([blob], "foto-terbaik.jpg", { type: "image/jpeg" });
-  } catch {
-    /* pakai file asli bila browser tidak bisa membacanya */
-  }
-  return file;
-}
-
-type Terkirim = { kode: string; url: string; biaya: number; gelombang: number };
+type Terkirim = { url: string; biaya: number; gelombang: number };
 
 function FormDaftar({ lomba, buka }: { lomba: Lomba; buka: StatusPendaftaran }) {
-  const kirimServer = useServerFn(daftarLomba);
   const [kategoriId, setKategoriId] = useState("");
   const [namaLengkap, setNamaLengkap] = useState("");
   const [usia, setUsia] = useState("");
   const [alamat, setAlamat] = useState("");
   const [asal, setAsal] = useState("");
   const [kontak, setKontak] = useState("");
-  const [musik, setMusik] = useState<File | null>(null);
-  const [musikUrl, setMusikUrl] = useState<string | null>(null);
-  const [foto, setFoto] = useState<File | null>(null);
-  const [fotoUrl, setFotoUrl] = useState<string | null>(null);
   const [galat, setGalat] = useState<string | null>(null);
-  const [mengirim, setMengirim] = useState(false);
   const [terkirim, setTerkirim] = useState<Terkirim | null>(null);
 
-  useEffect(() => () => { if (musikUrl) URL.revokeObjectURL(musikUrl); }, [musikUrl]);
-  useEffect(() => () => { if (fotoUrl) URL.revokeObjectURL(fotoUrl); }, [fotoUrl]);
-
-  function pilihMusik(e: ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0] ?? null;
-    if (!f) return;
-    const cek = validasiMusik(f);
-    if (!cek.ok) { setGalat(cek.galat); setMusik(null); setMusikUrl(null); e.target.value = ""; return; }
-    setGalat(null); setMusik(f); setMusikUrl(URL.createObjectURL(f));
-  }
-
-  async function pilihFoto(e: ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0] ?? null;
-    if (!f) return;
-    if (!f.type.startsWith("image/") && f.type !== "") { setGalat("Pilih file foto (JPG atau PNG)."); e.target.value = ""; return; }
-    const siap = await siapkanFoto(f);
-    const cek = validasiFoto(siap);
-    if (!cek.ok) { setGalat(cek.galat); setFoto(null); setFotoUrl(null); e.target.value = ""; return; }
-    setGalat(null); setFoto(siap); setFotoUrl(URL.createObjectURL(siap));
-  }
-
-  async function kirim(e: FormEvent) {
+  function kirim(e: FormEvent) {
     e.preventDefault();
+    if (buka.status !== "buka") return;
     const isian = validasiPendaftar(lomba, { kategoriId, namaLengkap, usia, alamat, asal, kontak });
     if (!isian.ok) return setGalat(isian.galat);
-    const cekMusik = validasiMusik(musik);
-    if (!cekMusik.ok) return setGalat(cekMusik.galat);
-    const cekFoto = validasiFoto(foto);
-    if (!cekFoto.ok) return setGalat(cekFoto.galat);
     setGalat(null);
-    setMengirim(true);
-    try {
-      const fd = new FormData();
-      fd.set("slug", lomba.slug);
-      fd.set("kategoriId", kategoriId);
-      fd.set("namaLengkap", namaLengkap);
-      fd.set("usia", usia);
-      fd.set("alamat", alamat);
-      fd.set("asal", asal);
-      fd.set("kontak", kontak);
-      fd.set("musik", musik!, musik!.name);
-      fd.set("foto", foto!, foto!.name);
-      const hasil = await kirimServer({ data: fd });
-      if (!hasil.ok) return setGalat(hasil.galat);
-      setTerkirim({ kode: hasil.kode, url: hasil.url, biaya: hasil.biaya, gelombang: hasil.gelombang });
-    } catch {
-      setGalat("Pendaftaran belum terkirim. Periksa koneksi internet, lalu coba lagi.");
-    } finally {
-      setMengirim(false);
-    }
+    const bayar = { gelombang: buka.gelombang.ke, biaya: buka.biaya };
+    const { url } = pesanDaftarLomba(lomba, isian.data, bayar);
+    // Dibuka di sini, masih dalam gestur klik, supaya tidak diblokir peramban.
+    window.open(url, "_blank", "noopener,noreferrer");
+    setTerkirim({ url, ...bayar });
   }
 
   if (terkirim) {
     return (
       <div className="lmb-form lmb-sukses" role="status">
         <CheckCircle2 className="lmb-sukses-ikon" aria-hidden="true" />
-        <h3>Pendaftaran tersimpan</h3>
-        <p>Kode pendaftaran kamu</p>
-        <strong className="lmb-kode">{terkirim.kode}</strong>
+        <h3>Isian dibuka di WhatsApp</h3>
         <p>
-          Langkah terakhir: kirim kode ini ke admin Nempo lewat WhatsApp untuk membayar {rupiah(terkirim.biaya)} (gelombang {terkirim.gelombang}).
-          Peserta tercatat setelah pembayaran dikonfirmasi.
+          Tekan kirim di WhatsApp, lalu lampirkan musik pengiring dan foto terbaik di chat yang sama. Admin Nempo membalas
+          cara membayar {rupiah(terkirim.biaya)} (gelombang {terkirim.gelombang}). Peserta tercatat setelah pembayaran dikonfirmasi.
         </p>
         <a href={terkirim.url} target="_blank" rel="noopener noreferrer" className="psg26-btn psg26-btn-emas lmb-kirim">
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
-          Lanjut bayar lewat WhatsApp
+          Buka WhatsApp lagi
         </a>
       </div>
     );
@@ -230,14 +160,14 @@ function FormDaftar({ lomba, buka }: { lomba: Lomba; buka: StatusPendaftaran }) 
   }
 
   return (
-    <form className="lmb-form" onSubmit={kirim} noValidate aria-busy={mengirim}>
+    <form className="lmb-form" onSubmit={kirim} noValidate>
       <p className="lmb-gel-aktif">
         <Tag aria-hidden="true" />
         Gelombang {buka.gelombang.ke} · <b>{rupiah(buka.biaya)}</b>
         {buka.gelombang.diskonPersen > 0 && <s>{rupiah(lomba.biayaPendaftaran)}</s>}
         <small>sampai {labelTanggal(buka.gelombang.selesai, true)}</small>
       </p>
-      <fieldset disabled={mengirim}>
+      <fieldset>
         <legend>Kategori</legend>
         <div className="lmb-pilih">
           {lomba.kategori.map((k) => (
@@ -248,7 +178,7 @@ function FormDaftar({ lomba, buka }: { lomba: Lomba; buka: StatusPendaftaran }) 
           ))}
         </div>
       </fieldset>
-      <fieldset disabled={mengirim} className="lmb-grup">
+      <fieldset className="lmb-grup">
         <label className="lmb-field lmb-lebar">
           <span>Nama lengkap peserta</span>
           <input value={namaLengkap} onChange={(e) => setNamaLengkap(e.target.value)} maxLength={NAMA_MAX} autoComplete="name" required />
@@ -274,34 +204,17 @@ function FormDaftar({ lomba, buka }: { lomba: Lomba; buka: StatusPendaftaran }) 
         </label>
       </fieldset>
 
-      <fieldset disabled={mengirim} className="lmb-unggah">
-        <label className={`lmb-berkas${musik ? " is-ada" : ""}`}>
-          <Music2 aria-hidden="true" />
-          <span>
-            <b>Musik pengiring</b>
-            <small>{musik ? musik.name : "MP3, M4A, atau WAV · maks 20 MB"}</small>
-          </span>
-          <input type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.ogg" onChange={pilihMusik} aria-label="Unggah musik pengiring" />
-        </label>
-        {musikUrl && <audio className="lmb-putar" src={musikUrl} controls preload="metadata" />}
-
-        <label className={`lmb-berkas${foto ? " is-ada" : ""}`}>
-          {fotoUrl ? <img src={fotoUrl} alt="Pratinjau foto terbaik" /> : <ImagePlus aria-hidden="true" />}
-          <span>
-            <b>Foto terbaik</b>
-            <small>{foto ? "Foto siap dikirim · ketuk untuk ganti" : "Disarankan memakai atribut tari"}</small>
-          </span>
-          <input type="file" accept="image/*" onChange={(e) => void pilihFoto(e)} aria-label="Unggah foto terbaik" />
-        </label>
-      </fieldset>
+      <p className="psg26-kecil" style={{ margin: 0 }}>
+        Musik pengiring (MP3, M4A, atau WAV) dan foto terbaik peserta dikirim sendiri di chat WhatsApp setelah formulir ini terbuka di sana.
+      </p>
 
       {galat && <p className="lmb-galat" role="alert">{galat}</p>}
-      <button type="submit" className="psg26-btn psg26-btn-emas lmb-kirim" disabled={mengirim}>
-        {mengirim ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
-        {mengirim ? "Mengirim… jangan tutup halaman" : "Kirim pendaftaran"}
+      <button type="submit" className="psg26-btn psg26-btn-emas lmb-kirim">
+        <Send className="h-4 w-4" aria-hidden="true" />
+        Kirim pendaftaran ke WhatsApp
       </button>
       <p className="psg26-kecil" style={{ margin: 0 }}>
-        Data dan berkas hanya dibuka panitia Nempo. Setelah terkirim, lanjutkan pembayaran {rupiah(buka.biaya)} lewat WhatsApp.
+        Isian dikirim langsung ke WhatsApp panitia Nempo. Setelah terkirim, lanjutkan pembayaran {rupiah(buka.biaya)} di chat yang sama.
       </p>
     </form>
   );

@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import { CheckCircle2, Handshake, Loader2, MessageCircle, Send } from "lucide-react";
+import { CheckCircle2, Handshake, MessageCircle, Send } from "lucide-react";
 import { NEMPO_WA_NUMBER } from "@/lib/contact";
 import {
   budgetOptions,
@@ -32,10 +31,8 @@ type FieldErrors = Partial<Record<keyof PartnershipProposalForm, string>>;
 export function PartnershipProposalForm() {
   const [form, setForm] = useState<PartnershipProposalForm>(emptyPartnershipProposal);
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [waUrl, setWaUrl] = useState("");
-  const [archived, setArchived] = useState(true);
 
   const updateField = <K extends keyof PartnershipProposalForm>(field: K, value: PartnershipProposalForm[K]) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -49,7 +46,7 @@ export function PartnershipProposalForm() {
     updateField("collaboration_types", picked);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     const parsed = partnershipProposalSchema.safeParse(form);
@@ -78,19 +75,7 @@ export function PartnershipProposalForm() {
     // Dibuka di sini, masih dalam gestur klik, supaya tidak diblokir peramban.
     window.open(url, "_blank", "noopener,noreferrer");
 
-    setSubmitting(true);
-    const { error } = await supabase.from("partnership_proposals" as never).insert({
-      brand_name: parsed.data.brand_name,
-      contact_name: parsed.data.contact_name,
-      whatsapp: parsed.data.whatsapp,
-      email: parsed.data.email,
-      brand_category: parsed.data.brand_category,
-      collaboration_types: collaborationTypes,
-      budget_range: parsed.data.budget_range || null,
-      message: parsed.data.message || null,
-    } as never);
-    setSubmitting(false);
-    setArchived(!error);
+    // Isian hanya dikirim lewat WhatsApp; tidak ada salinan yang disimpan di database.
     setSubmitted(true);
   };
 
@@ -114,19 +99,12 @@ export function PartnershipProposalForm() {
           <MessageCircle className="h-4 w-4" />
           Buka WhatsApp lagi
         </a>
-        {!archived && (
-          <p className="mt-3 max-w-sm text-[11px] leading-5 text-[#c2274f]">
-            Salinan pengajuanmu belum tersimpan di arsip kami, tapi pesan WhatsApp-nya sudah terbuka.
-            Kirimkan saja lewat WhatsApp.
-          </p>
-        )}
         <button
           type="button"
           onClick={() => {
             setForm(emptyPartnershipProposal);
             setSubmitted(false);
             setWaUrl("");
-            setArchived(true);
           }}
           className="mt-5 text-sm font-bold text-[#0F766E] underline-offset-4 hover:underline"
         >
@@ -297,20 +275,12 @@ export function PartnershipProposalForm() {
 
         <button
           type="submit"
-          disabled={submitting}
           className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0F766E] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#0F766E]/25 transition hover:-translate-y-0.5 hover:bg-[#0d6560] disabled:translate-y-0 disabled:opacity-60"
         >
-          {submitting ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Mengirim...
-            </>
-          ) : (
-            <>
+                      <>
               Kirim pengajuan kerja sama
               <Send className="h-4 w-4" />
             </>
-          )}
         </button>
         <p className="mt-3 text-center text-[11px] leading-5 text-slate-400">
           Isianmu dibuka di WhatsApp resmi Nempo {NEMPO_WA_NUMBER} — tinggal tekan kirim. Datanya hanya

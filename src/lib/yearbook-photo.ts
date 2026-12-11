@@ -61,3 +61,16 @@ export function validateYearbookPhotoSubmission(
     },
   };
 }
+
+/** Pesan WhatsApp untuk mengirim foto momen; fotonya dilampirkan pengirim di chat. */
+export function yearbookPhotoWaUrl(waUrl: string, name: string, caption: string): string {
+  const cleanName = name.trim().replace(/\s+/g, " ").slice(0, YEARBOOK_PHOTO_NAME_MAX) || YEARBOOK_PHOTO_DEFAULT_NAME;
+  const cleanCaption = caption.trim().slice(0, YEARBOOK_PHOTO_CAPTION_MAX);
+  const text = [
+    "Halo Nempo, saya mau kirim foto momen sekolah untuk yearbook.",
+    `Nama: ${cleanName}`,
+    ...(cleanCaption ? [`Cerita singkat: ${cleanCaption}`] : []),
+    "Fotonya saya lampirkan di chat ini.",
+  ].join("\n");
+  return `${waUrl}?text=${encodeURIComponent(text)}`;
+}

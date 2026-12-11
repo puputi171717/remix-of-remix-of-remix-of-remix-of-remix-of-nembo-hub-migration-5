@@ -46,4 +46,5 @@ use the editor.
 - The admin CMS and the Nempo Team workspace are deleted; retired `/admin`, `/cms` and `/team` paths return not found before loading the public shell, and no CMS code may return to the repo; why: the owner runs the site from embedded content.
 - Client Tour and Travel offers are bundled server-only modules opened by access code, never read from the database or the team workspace; why: the owner wants offers embedded, independent of any admin.
 - Recruitment has an explicit leaf route mounting NempoShell alongside its compatibility page; why: direct visits carry page-specific metadata without changing the shared public layout.
-- Community eligibility labels map to existing archive origin values, and both public pages share one requirements component backed by browser-safe data; why: new public labels must not break existing insert access rules or duplicate membership conditions.
+- Both public community pages share one requirements component backed by browser-safe data; why: membership conditions are never duplicated.
+- Every visitor form (community, partnership, competition, seedling donation, yearbook photo) opens a prefilled WhatsApp message inside the click handler and stores nothing; no form may write to the database or upload files; why: the owner receives every submission on WhatsApp and runs the site without an admin.

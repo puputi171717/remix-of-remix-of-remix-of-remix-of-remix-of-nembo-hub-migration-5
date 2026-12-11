@@ -197,3 +197,17 @@ export function waDonasiUrl(d: Pick<DonasiTersimpan, "kode" | "nama" | "jenisBib
   ].join("\n");
   return `${NEMPO_WA_URL}?text=${encodeURIComponent(text)}`;
 }
+
+/** Pesan WhatsApp berisi isian formulir donasi; donasi tidak disimpan di situs. */
+export function waDonasiBaruUrl(d: { nama: string; whatsapp: string; jenisBibit: string; jumlah: number; catatan: string }) {
+  const text = [
+    "Halo Raksa Bumi Garut, saya mau donasi bibit:",
+    `- Atas nama: ${d.nama}`,
+    `- Nomor WhatsApp: ${d.whatsapp}`,
+    `- Bibit: ${d.jenisBibit}`,
+    `- Jumlah: ${d.jumlah}`,
+    ...(d.catatan ? [`- Catatan: ${d.catatan}`] : []),
+    "Kapan bibit bisa saya serahkan, dan lewat mana?",
+  ].join("\n");
+  return `${NEMPO_WA_URL}?text=${encodeURIComponent(text)}`;
+}

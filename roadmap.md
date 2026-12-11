@@ -171,5 +171,7 @@
 ## Penghapusan admin (11 Des 2026)
 - [x] Hapus admin CMS (kode `src/apps/cms`, akun admin bawaan) dan tanam penawaran klien Tour & Travel di situs tanpa database.
 - [x] Hapus halaman Nempo Team (/team) beserta kode dan tesnya (pilihan pemilik); alamat /team kini 404.
-- [ ] Tabel database admin/tim yang kosong belum dihapus; menunggu keputusan pemilik.
+- [ ] Tabel admin/tim (15 tabel tim, daftar email admin, pengaturan situs, profil, 3 tabel GGS, cache titik sampah) sudah ditutup aksesnya dan ditandai tidak dipakai; penghapusan penuh ditolak setelan izin "Execute backward incompatible database migrations" = Never allow. Menunggu pemilik mengubah izin, lalu hapus tabel + rapikan `backup.ts`, seed tim, dan `database/external`.
+- [x] Formulir komunitas dan kerja sama: hanya ke WhatsApp, arsip database dihentikan (pilihan pemilik); dua tabelnya ditutup.
+- [x] Semua formulir ke WhatsApp (pilihan pemilik): pendaftaran lomba, donasi bibit, dan kiriman foto yearbook berhenti memakai database; cek progres, sertifikat, dan papan peringkat donasi ikut dihapus. Tabelnya ditutup, belum dihapus (izin).
 - [ ] 4 tes gagal sejak remix (bukan dari penghapusan admin): pengunjung masih bisa membuka `site_settings` dan `team_private_details` (tabel kosong), 64 pointer media masih menunjuk penyimpanan proyek lama, dan catatan aturan formulir komunitas belum memuat "Public Relation".

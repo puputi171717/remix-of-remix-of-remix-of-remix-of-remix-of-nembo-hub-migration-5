@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { z } from "zod";
-import { supabase } from "@/integrations/supabase/client";
-import { CheckCircle2, Loader2, MessageCircle, Send } from "lucide-react";
+import { CheckCircle2, MessageCircle, Send } from "lucide-react";
 import { NEMPO_WA_NUMBER } from "@/lib/contact";
 import { applicationWaUrl, hobbyOptions, interestOptions, originOptions, originLabels, regionOptions } from "@/data/community-recruitment";
 import { Button } from "@/components/ui/button";
@@ -90,17 +89,15 @@ const labelClass =
 export function CommunityApplicationForm() {
   const [form, setForm] = useState<ApplicationForm>(emptyForm);
   const [errors, setErrors] = useState<Partial<Record<keyof ApplicationForm, string>>>({});
-  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [waUrl, setWaUrl] = useState("");
-  const [archived, setArchived] = useState(true);
 
   const updateField = (field: keyof ApplicationForm, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => ({ ...prev, [field]: undefined }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     const parsed = applicationSchema.safeParse(form);
@@ -120,19 +117,7 @@ export function CommunityApplicationForm() {
     // Dibuka di sini, masih dalam gestur klik, supaya tidak diblokir peramban.
     window.open(url, "_blank", "noopener,noreferrer");
 
-    setSubmitting(true);
-    const { error } = await supabase.from("community_applications" as never).insert({
-      full_name: parsed.data.full_name,
-      email: parsed.data.email,
-      whatsapp: parsed.data.whatsapp,
-      interest: parsed.data.interest,
-      reason: parsed.data.reason || null,
-      origin_type: parsed.data.origin_type,
-      origin_name: parsed.data.origin_name || null,
-      hobby: hobby || null,
-    } as never);
-    setSubmitting(false);
-    setArchived(!error);
+    // Isian hanya dikirim lewat WhatsApp; tidak ada salinan yang disimpan di database.
     setSubmitted(true);
   };
 
@@ -160,19 +145,12 @@ export function CommunityApplicationForm() {
             <MessageCircle className="h-4 w-4" />
             Buka WhatsApp lagi
           </a>
-          {!archived && (
-            <p className="mt-3 max-w-sm text-[11px] leading-5 text-[#c2274f]">
-              Salinan isianmu belum tersimpan di arsip kami, tapi pesan
-              WhatsApp-nya sudah terbuka. Kirimkan saja lewat WhatsApp.
-            </p>
-          )}
           <button
             type="button"
             onClick={() => {
               setForm(emptyForm);
               setSubmitted(false);
               setWaUrl("");
-              setArchived(true);
             }}
             className="mt-5 text-sm font-bold text-[#a62f78] underline-offset-4 hover:underline"
           >
@@ -390,20 +368,12 @@ export function CommunityApplicationForm() {
 
           <button
             type="submit"
-            disabled={submitting}
             className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#a62f78] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#7b2866]/25 transition hover:-translate-y-0.5 hover:bg-[#862761] disabled:translate-y-0 disabled:opacity-60"
           >
-            {submitting ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" />
-                Mengirim...
-              </>
-            ) : (
-              <>
+                          <>
                 Kirim pendaftaran ke WhatsApp
                 <Send className="h-4 w-4" />
               </>
-            )}
           </button>
           <p className="mt-3 text-center text-[11px] leading-5 text-[#a8a6c2]">
             Isianmu dibuka di WhatsApp resmi Nempo {NEMPO_WA_NUMBER} — tinggal

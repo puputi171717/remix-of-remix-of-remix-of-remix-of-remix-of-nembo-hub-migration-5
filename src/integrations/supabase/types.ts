@@ -1968,35 +1968,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      cek_donasi_bibit: {
-        Args: { _kode: string }
-        Returns: {
-          catatan: string | null
-          catatan_tim: string | null
-          created_at: string | null
-          dibuat: string
-          diperbarui: string
-          id: number
-          jenis_bibit: string
-          jumlah: number
-          kode: string
-          lokasi_tanam: string | null
-          nama: string
-          status: string
-          updated_at: string | null
-          whatsapp: string
-        }[]
-        SetofOptions: {
-          from: "*"
-          to: "donasi_bibit"
-          isOneToOne: false
-          isSetofReturn: true
-        }
-      }
-      create_team_worksheet_backup: {
-        Args: Record<PropertyKey, never>
-        Returns: string
-      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -2008,43 +1979,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string[]
       }
-      is_team_manager: { Args: Record<PropertyKey, never>; Returns: boolean }
       mask_nama: { Args: { nama: string }; Returns: string }
-      open_team_client_package: {
-        Args: { code: string }
-        Returns: {
-          client: string
-          facilities: string[]
-          id: string
-          name: string
-          options: Json
-          pax: number
-          total: number
-        }[]
-      }
-      peringkat_donasi_bibit: {
-        Args: { _batas?: number }
-        Returns: {
-          donasi: number
-          jumlah: number
-          nama: string
-          peringkat: number
-          terakhir: string
-        }[]
-      }
-      restore_team_worksheet_backup: {
-        Args: { document: Json }
-        Returns: undefined
-      }
-      ringkasan_donasi_bibit: {
-        Args: Record<PropertyKey, never>
-        Returns: {
-          total_bibit: number
-          total_donasi: number
-          total_donor: number
-        }[]
-      }
-      team_worksheet_snapshot: { Args: { _reason: string }; Returns: string }
     }
     Enums: {
       app_role: "admin"

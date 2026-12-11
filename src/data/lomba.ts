@@ -1,6 +1,6 @@
 /**
  * Menu Lomba — data lomba yang dibuka NEMPO. Aman untuk browser (tanpa server).
- * Pendaftaran disimpan lewat server (lomba.functions.ts); pembayaran lanjut lewat WhatsApp resmi Nempo.
+ * Pendaftaran dan pembayaran dikirim lewat WhatsApp resmi Nempo; tidak ada yang disimpan di situs.
  */
 import { NEMPO_WA_URL } from "@/lib/contact";
 
@@ -280,6 +280,25 @@ export function pesanBayarLomba(
     `Nama lengkap: ${data.namaLengkap} (${data.usia} tahun)`,
     `Biaya pendaftaran (gelombang ${bayar.gelombang}): ${rupiah(bayar.biaya)}`,
     "Mohon info cara pembayarannya. Terima kasih.",
+  ].join("\n");
+  return { pesan, url: `${NEMPO_WA_URL}?text=${encodeURIComponent(pesan)}` };
+}
+
+/** Pesan WhatsApp berisi seluruh isian pendaftaran; musik dan foto dilampirkan peserta di chat. */
+export function pesanDaftarLomba(
+  lomba: Lomba,
+  data: PendaftarBersih,
+  bayar: { gelombang: number; biaya: number },
+): { pesan: string; url: string } {
+  const pesan = [
+    `Halo Nempo, saya mau daftar ${lomba.judul} ${lomba.subjudul}.`,
+    `Kategori: ${data.kategoriNama}`,
+    `Nama lengkap: ${data.namaLengkap} (${data.usia} tahun)`,
+    `Alamat: ${data.alamat}`,
+    ...(data.asal ? [`Asal sekolah/sanggar: ${data.asal}`] : []),
+    `No. WhatsApp pendamping: ${data.kontak}`,
+    `Biaya pendaftaran (gelombang ${bayar.gelombang}): ${rupiah(bayar.biaya)}`,
+    "Musik pengiring dan foto terbaik saya lampirkan di chat ini. Mohon info cara pembayarannya. Terima kasih.",
   ].join("\n");
   return { pesan, url: `${NEMPO_WA_URL}?text=${encodeURIComponent(pesan)}` };
 }

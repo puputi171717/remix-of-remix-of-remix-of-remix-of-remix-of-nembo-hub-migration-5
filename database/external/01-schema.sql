@@ -1137,52 +1137,7 @@ CREATE INDEX IF NOT EXISTS team_payroll_person_id_idx ON public.team_payroll USI
 CREATE INDEX IF NOT EXISTS team_tasks_person_id_idx ON public.team_tasks USING btree (person_id);
 CREATE INDEX IF NOT EXISTS team_worksheet_backups_created_idx ON public.team_worksheet_backups USING btree (created_at);
 
--- 6. Functions (12)
-CREATE OR REPLACE FUNCTION public.cek_donasi_bibit(_kode text)
- RETURNS SETOF donasi_bibit
- LANGUAGE sql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$ SELECT * FROM public.donasi_bibit WHERE kode = _kode LIMIT 1; $function$;
-REVOKE ALL ON FUNCTION public."cek_donasi_bibit"(_kode text) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public."cek_donasi_bibit"(_kode text) TO anon, authenticated, service_role;
-
-CREATE OR REPLACE FUNCTION public.create_team_worksheet_backup()
- RETURNS text
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-DECLARE new_id uuid;
-BEGIN
-  IF NOT (public.is_team_manager() OR public.has_role(auth.uid(), 'admin'::public.app_role)) THEN
-    RAISE EXCEPTION 'Cadangan hanya dapat dibuat pengelola tim';
-  END IF;
-  new_id := public.team_worksheet_snapshot('MANUAL');
-  RETURN new_id::text;
-END;
-$function$;
-REVOKE ALL ON FUNCTION public."create_team_worksheet_backup"() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public."create_team_worksheet_backup"() TO anon, authenticated, service_role;
-
-CREATE OR REPLACE FUNCTION public.grant_allowlisted_admin()
- RETURNS trigger
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-BEGIN
-  IF NEW.email_confirmed_at IS NOT NULL AND NEW.email IS NOT NULL
-     AND EXISTS (SELECT 1 FROM public.admin_allowlist WHERE email = lower(NEW.email)) THEN
-    INSERT INTO public.user_roles (user_id, role) VALUES (NEW.id, 'admin')
-    ON CONFLICT (user_id, role) DO NOTHING;
-  END IF;
-  RETURN NEW;
-END;
-$function$;
-REVOKE ALL ON FUNCTION public."grant_allowlisted_admin"() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public."grant_allowlisted_admin"() TO service_role;
-
+-- 6. Functions (3)
 CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role app_role)
  RETURNS boolean
  LANGUAGE sql
@@ -1198,21 +1153,12 @@ CREATE OR REPLACE FUNCTION public.hidden_portfolio_event_keys()
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  SELECT slug FROM public.portfolio_events WHERE NOT active
-  UNION
-  SELECT builtin_poster FROM public.portfolio_events WHERE NOT active AND builtin_poster IS NOT NULL
+ SELECT slug FROM public.portfolio_events WHERE NOT active
+ UNION
+ SELECT builtin_poster FROM public.portfolio_events WHERE NOT active AND builtin_poster IS NOT NULL
 $function$;
 REVOKE ALL ON FUNCTION public."hidden_portfolio_event_keys"() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public."hidden_portfolio_event_keys"() TO anon, authenticated, service_role;
-
-CREATE OR REPLACE FUNCTION public.is_team_manager()
- RETURNS boolean
- LANGUAGE sql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$ SELECT EXISTS (SELECT 1 FROM public.team_access_roles r JOIN public.team_members m USING (user_id) WHERE r.user_id = auth.uid() AND r.role = 'manager' AND m.active) $function$;
-REVOKE ALL ON FUNCTION public."is_team_manager"() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public."is_team_manager"() TO authenticated, service_role;
 
 CREATE OR REPLACE FUNCTION public.mask_nama(nama text)
  RETURNS text
@@ -1220,147 +1166,15 @@ CREATE OR REPLACE FUNCTION public.mask_nama(nama text)
  IMMUTABLE
  SET search_path TO 'public'
 AS $function$
-  SELECT CASE WHEN b.bersih = '' THEN ''
-         ELSE split_part(b.bersih,' ',1) || coalesce(' ' || (SELECT string_agg(upper(left(w,1)),' ' ORDER BY ord) FROM unnest(string_to_array(b.bersih,' ')) WITH ORDINALITY AS t(w,ord) WHERE ord > 1),'')
-  END
-  FROM (SELECT trim(regexp_replace(coalesce(nama,''), '[[:space:]]+', ' ', 'g')) AS bersih) b;
+ SELECT CASE WHEN b.bersih = '' THEN ''
+ ELSE split_part(b.bersih,' ',1) || coalesce(' ' || (SELECT string_agg(upper(left(w,1)),' ' ORDER BY ord) FROM unnest(string_to_array(b.bersih,' ')) WITH ORDINALITY AS t(w,ord) WHERE ord > 1),'')
+ END
+ FROM (SELECT trim(regexp_replace(coalesce(nama,''), '[[:space:]]+', ' ', 'g')) AS bersih) b;
 $function$;
 REVOKE ALL ON FUNCTION public."mask_nama"(nama text) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public."mask_nama"(nama text) TO anon, authenticated, service_role;
 
-CREATE OR REPLACE FUNCTION public.open_team_client_package(code text)
- RETURNS TABLE(id uuid, name text, client text, pax integer, total numeric, facilities text[], options jsonb)
- LANGUAGE sql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-  SELECT k.id, k.name, k.client, k.pax, k.total, k.facilities, k.options
-  FROM public.team_client_packages k
-  WHERE k.active = true
-    AND k.access_hash = encode(sha256(convert_to(coalesce(code,''), 'UTF8')), 'hex')
-  LIMIT 1;
-$function$;
-REVOKE ALL ON FUNCTION public."open_team_client_package"(code text) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public."open_team_client_package"(code text) TO anon, authenticated, service_role;
-
-CREATE OR REPLACE FUNCTION public.peringkat_donasi_bibit(_batas integer DEFAULT 10)
- RETURNS TABLE(peringkat bigint, nama text, jumlah bigint, donasi bigint, terakhir text)
- LANGUAGE sql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-  WITH per_donor AS (
-    SELECT d.nama, sum(d.jumlah) AS jumlah, count(*) AS donasi, max(d.dibuat) AS terakhir
-    FROM public.donasi_bibit d GROUP BY d.nama
-  )
-  SELECT row_number() OVER (ORDER BY pd.jumlah DESC, pd.terakhir ASC)::bigint,
-         public.mask_nama(pd.nama), pd.jumlah::bigint, pd.donasi::bigint, to_char(pd.terakhir, 'YYYY-MM-DD')
-  FROM per_donor pd
-  ORDER BY pd.jumlah DESC, pd.terakhir ASC
-  LIMIT GREATEST(1, COALESCE(_batas, 10));
-$function$;
-REVOKE ALL ON FUNCTION public."peringkat_donasi_bibit"(_batas integer) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public."peringkat_donasi_bibit"(_batas integer) TO anon, authenticated, service_role;
-
-CREATE OR REPLACE FUNCTION public.restore_team_worksheet_backup(document jsonb)
- RETURNS void
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-DECLARE row record;
-BEGIN
-  IF NOT (public.is_team_manager() OR public.has_role(auth.uid(), 'admin'::public.app_role)) THEN
-    RAISE EXCEPTION 'Pemulihan memerlukan hak pengelola tim';
-  END IF;
-  IF document IS NULL OR coalesce(document->>'format','') <> 'nempo-team-worksheet'
-     OR jsonb_typeof(document->'prices') <> 'array'
-     OR jsonb_typeof(document->'packages') <> 'array' THEN
-    RAISE EXCEPTION 'Berkas bukan cadangan lembar kerja Nempo Team yang valid';
-  END IF;
-  PERFORM public.team_worksheet_snapshot('BEFORE_RESTORE');
-  FOR row IN SELECT * FROM jsonb_to_recordset(document->'prices') AS x(
-      id uuid, sort_order int, category text, item text, details text, price numeric,
-      unit text, notes text, created_at timestamptz, updated_at timestamptz)
-  LOOP
-    INSERT INTO public.team_base_prices (id, sort_order, category, item, details, price, unit, notes, created_at, updated_at)
-    VALUES (row.id, row.sort_order, row.category, row.item, row.details, row.price, row.unit, row.notes, row.created_at, row.updated_at)
-    ON CONFLICT (id) DO UPDATE SET
-      sort_order = EXCLUDED.sort_order, category = EXCLUDED.category, item = EXCLUDED.item,
-      details = EXCLUDED.details, price = EXCLUDED.price, unit = EXCLUDED.unit,
-      notes = EXCLUDED.notes, updated_at = EXCLUDED.updated_at;
-  END LOOP;
-  FOR row IN SELECT * FROM jsonb_to_recordset(document->'packages') AS x(
-      id uuid, name text, client text, pax int, total numeric, facilities text[],
-      access_hash text, active boolean, created_at timestamptz, options jsonb)
-  LOOP
-    INSERT INTO public.team_client_packages (id, name, client, pax, total, facilities, options, access_hash, active, created_at)
-    VALUES (row.id, row.name, row.client, row.pax, row.total, row.facilities, coalesce(row.options,'[]'::jsonb), row.access_hash, row.active, row.created_at)
-    ON CONFLICT (id) DO UPDATE SET
-      name = EXCLUDED.name, client = EXCLUDED.client, pax = EXCLUDED.pax, total = EXCLUDED.total,
-      facilities = EXCLUDED.facilities, options = EXCLUDED.options,
-      access_hash = EXCLUDED.access_hash, active = EXCLUDED.active;
-  END LOOP;
-  INSERT INTO public.team_worksheet_settings (id, data, updated_at)
-  VALUES ('aa3cb908-cc34-43f8-8466-54993d20b805', coalesce(document->'settings','{}'::jsonb), now())
-  ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = now();
-END;
-$function$;
-REVOKE ALL ON FUNCTION public."restore_team_worksheet_backup"(document jsonb) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public."restore_team_worksheet_backup"(document jsonb) TO anon, authenticated, service_role;
-
-CREATE OR REPLACE FUNCTION public.ringkasan_donasi_bibit()
- RETURNS TABLE(total_bibit bigint, total_donasi bigint, total_donor bigint)
- LANGUAGE sql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-  SELECT coalesce(sum(d.jumlah),0)::bigint, count(*)::bigint, count(DISTINCT d.nama)::bigint FROM public.donasi_bibit d;
-$function$;
-REVOKE ALL ON FUNCTION public."ringkasan_donasi_bibit"() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public."ringkasan_donasi_bibit"() TO anon, authenticated, service_role;
-
-CREATE OR REPLACE FUNCTION public.team_worksheet_snapshot(_reason text)
- RETURNS uuid
- LANGUAGE sql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-  WITH ts AS (SELECT to_char(now() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"') AS iso),
-  prices AS (
-    SELECT coalesce(jsonb_agg(jsonb_build_object(
-      'id', p.id, 'sort_order', p.sort_order, 'category', p.category, 'item', p.item,
-      'details', p.details, 'price', p.price, 'unit', p.unit, 'notes', p.notes,
-      'created_at', to_char(p.created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"'),
-      'updated_at', to_char(p.updated_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"')
-    ) ORDER BY p.sort_order, p.created_at), '[]'::jsonb) AS arr
-    FROM public.team_base_prices p
-  ),
-  packages AS (
-    SELECT coalesce(jsonb_agg(jsonb_build_object(
-      'id', k.id, 'name', k.name, 'client', k.client, 'pax', k.pax, 'total', k.total,
-      'facilities', k.facilities, 'access_hash', k.access_hash, 'active', k.active,
-      'created_at', to_char(k.created_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"'),
-      'options', k.options
-    ) ORDER BY k.created_at), '[]'::jsonb) AS arr
-    FROM public.team_client_packages k
-  ),
-  settings AS (
-    SELECT coalesce((SELECT s.data FROM public.team_worksheet_settings s ORDER BY s.updated_at DESC LIMIT 1), '{}'::jsonb) AS data
-  )
-  INSERT INTO public.team_worksheet_backups (reason, payload)
-  SELECT _reason, jsonb_build_object(
-    'format','nempo-team-worksheet','version',1,'createdAt',ts.iso,
-    'prices', prices.arr, 'packages', packages.arr, 'settings', settings.data)
-  FROM ts, prices, packages, settings
-  RETURNING id;
-$function$;
-REVOKE ALL ON FUNCTION public."team_worksheet_snapshot"(_reason text) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public."team_worksheet_snapshot"(_reason text) TO service_role;
-
 -- 7. Triggers
-DROP TRIGGER IF EXISTS "on_auth_user_confirmed_grant_admin" ON auth."users";
-CREATE TRIGGER on_auth_user_confirmed_grant_admin AFTER INSERT OR UPDATE OF email_confirmed_at ON auth.users FOR EACH ROW EXECUTE FUNCTION grant_allowlisted_admin();
 
 -- 8. Row-level security and access rules
 ALTER TABLE public."admin_allowlist" ENABLE ROW LEVEL SECURITY;
@@ -1411,8 +1225,6 @@ ALTER TABLE public."user_roles" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."vouchers" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."wisata" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."yearbook_photo_submissions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "Admins manage allowlist" ON public."admin_allowlist";
-CREATE POLICY "Admins manage allowlist" ON public."admin_allowlist" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Admins manage banners" ON public."banners";
 CREATE POLICY "Admins manage banners" ON public."banners" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Public can read banners" ON public."banners";
@@ -1421,20 +1233,10 @@ DROP POLICY IF EXISTS "Admins manage berita" ON public."berita";
 CREATE POLICY "Admins manage berita" ON public."berita" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Public can read berita" ON public."berita";
 CREATE POLICY "Public can read berita" ON public."berita" AS PERMISSIVE FOR SELECT TO anon USING (true);
-DROP POLICY IF EXISTS "Admins delete applications" ON public."community_applications";
-CREATE POLICY "Admins delete applications" ON public."community_applications" AS PERMISSIVE FOR DELETE TO authenticated USING (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Admins read applications" ON public."community_applications";
-CREATE POLICY "Admins read applications" ON public."community_applications" AS PERMISSIVE FOR SELECT TO authenticated USING (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Admins update applications" ON public."community_applications";
-CREATE POLICY "Admins update applications" ON public."community_applications" AS PERMISSIVE FOR UPDATE TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Anyone can apply" ON public."community_applications";
-CREATE POLICY "Anyone can apply" ON public."community_applications" AS PERMISSIVE FOR INSERT TO anon, authenticated WITH CHECK (((char_length(btrim(full_name)) >= 3) AND (char_length(btrim(full_name)) <= 100) AND (char_length(email) <= 255) AND (email ~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$'::text) AND ((char_length(whatsapp) >= 9) AND (char_length(whatsapp) <= 16)) AND (whatsapp ~ '^[0-9+[:space:]-]+$'::text) AND (interest = ANY (ARRAY['Designer'::text, 'Web Developer'::text, 'Content Creator'::text, 'Videografer dan Fotographer'::text, 'Marketing'::text, 'Event Management'::text])) AND (origin_type IS NOT NULL) AND (origin_type = ANY (ARRAY['Sekolah'::text, 'Kuliah'::text, 'Umum'::text])) AND (char_length(COALESCE(origin_name, ''::text)) <= 150) AND ((origin_type = 'Umum'::text) OR (char_length(btrim(COALESCE(origin_name, ''::text))) > 0)) AND (char_length(COALESCE(hobby, ''::text)) <= 200) AND (char_length(COALESCE(reason, ''::text)) <= 1000)));
 DROP POLICY IF EXISTS "Admins manage digital_services" ON public."digital_services";
 CREATE POLICY "Admins manage digital_services" ON public."digital_services" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Public can read digital_services" ON public."digital_services";
 CREATE POLICY "Public can read digital_services" ON public."digital_services" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage donations" ON public."donasi_bibit";
-CREATE POLICY "Admins manage donations" ON public."donasi_bibit" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Admins manage event_tickets" ON public."event_tickets";
 CREATE POLICY "Admins manage event_tickets" ON public."event_tickets" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Public can read event_tickets" ON public."event_tickets";
@@ -1445,8 +1247,6 @@ DROP POLICY IF EXISTS "Admins manage events" ON public."events";
 CREATE POLICY "Admins manage events" ON public."events" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Public can read events" ON public."events";
 CREATE POLICY "Public can read events" ON public."events" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage ggs_cms" ON public."ggs_cms";
-CREATE POLICY "Admins manage ggs_cms" ON public."ggs_cms" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Admins manage influencers" ON public."influencers";
 CREATE POLICY "Admins manage influencers" ON public."influencers" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Public can read influencers" ON public."influencers";
@@ -1459,8 +1259,6 @@ DROP POLICY IF EXISTS "Admins manage kuliner" ON public."kuliner";
 CREATE POLICY "Admins manage kuliner" ON public."kuliner" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Public can read kuliner" ON public."kuliner";
 CREATE POLICY "Public can read kuliner" ON public."kuliner" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage lomba registrations" ON public."lomba_pendaftaran";
-CREATE POLICY "Admins manage lomba registrations" ON public."lomba_pendaftaran" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Admins manage media archive" ON public."media_archive";
 CREATE POLICY "Admins manage media archive" ON public."media_archive" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Admins manage page content" ON public."page_content";
@@ -1471,12 +1269,6 @@ DROP POLICY IF EXISTS "Admins manage partners" ON public."partners";
 CREATE POLICY "Admins manage partners" ON public."partners" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Public can read partners" ON public."partners";
 CREATE POLICY "Public can read partners" ON public."partners" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage partnership proposals" ON public."partnership_proposals";
-CREATE POLICY "Admins manage partnership proposals" ON public."partnership_proposals" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Anyone can propose a partnership" ON public."partnership_proposals";
-CREATE POLICY "Anyone can propose a partnership" ON public."partnership_proposals" AS PERMISSIVE FOR INSERT TO anon, authenticated WITH CHECK (((char_length(btrim(brand_name)) >= 2) AND (char_length(btrim(brand_name)) <= 120) AND ((char_length(btrim(contact_name)) >= 2) AND (char_length(btrim(contact_name)) <= 100)) AND (char_length(email) <= 255) AND (email ~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$'::text) AND ((char_length(whatsapp) >= 9) AND (char_length(whatsapp) <= 16)) AND (whatsapp ~ '^[0-9+[:space:]-]+$'::text) AND (brand_category = ANY (ARRAY['Kuliner & F&B'::text, 'Kopi & Cafe'::text, 'Fashion & Apparel'::text, 'Kosmetik & Perawatan'::text, 'Ritel & UMKM'::text, 'Teknologi & Aplikasi'::text, 'Pendidikan & Sekolah'::text, 'Instansi & Pemerintah'::text, 'Media & Televisi'::text, 'Lainnya'::text])) AND ((char_length(btrim(collaboration_types)) >= 2) AND (char_length(btrim(collaboration_types)) <= 300)) AND (NOT (EXISTS ( SELECT 1
-   FROM unnest(string_to_array(partnership_proposals.collaboration_types, ','::text)) picked(item)
-  WHERE (btrim(picked.item) <> ALL (ARRAY['Sponsorship acara'::text, 'Sponsorship produk'::text, 'Booth & stand'::text, 'Kerja sama konten'::text, 'Media partner'::text, 'Hadiah & doorprize'::text, 'Lainnya'::text]))))) AND ((budget_range IS NULL) OR (budget_range = ANY (ARRAY['Belum ditentukan'::text, 'Barter produk / jasa'::text, 'Di bawah Rp 5 juta'::text, 'Rp 5 – 15 juta'::text, 'Rp 15 – 30 juta'::text, 'Di atas Rp 30 juta'::text]))) AND (char_length(COALESCE(message, ''::text)) <= 1500) AND (status = 'diajukan'::text)));
 DROP POLICY IF EXISTS "Admins manage penginapan" ON public."penginapan";
 CREATE POLICY "Admins manage penginapan" ON public."penginapan" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Public can read penginapan" ON public."penginapan";
@@ -1493,126 +1285,14 @@ DROP POLICY IF EXISTS "Admins manage price_list" ON public."price_list";
 CREATE POLICY "Admins manage price_list" ON public."price_list" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Public can read price_list" ON public."price_list";
 CREATE POLICY "Public can read price_list" ON public."price_list" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage profiles" ON public."profiles";
-CREATE POLICY "Admins manage profiles" ON public."profiles" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Users read own profile" ON public."profiles";
-CREATE POLICY "Users read own profile" ON public."profiles" AS PERMISSIVE FOR SELECT TO authenticated USING ((id = auth.uid()));
-DROP POLICY IF EXISTS "Users update own profile" ON public."profiles";
-CREATE POLICY "Users update own profile" ON public."profiles" AS PERMISSIVE FOR UPDATE TO authenticated USING ((id = auth.uid())) WITH CHECK ((id = auth.uid()));
 DROP POLICY IF EXISTS "Admins manage promo_banners" ON public."promo_banners";
 CREATE POLICY "Admins manage promo_banners" ON public."promo_banners" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Public can read promo_banners" ON public."promo_banners";
 CREATE POLICY "Public can read promo_banners" ON public."promo_banners" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage site_settings" ON public."site_settings";
-CREATE POLICY "Admins manage site_settings" ON public."site_settings" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Admins manage talents" ON public."talents";
 CREATE POLICY "Admins manage talents" ON public."talents" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Public can read talents" ON public."talents";
 CREATE POLICY "Public can read talents" ON public."talents" AS PERMISSIVE FOR SELECT TO anon, authenticated USING ((active IS TRUE));
-DROP POLICY IF EXISTS "Admins manage access roles" ON public."team_access_roles";
-CREATE POLICY "Admins manage access roles" ON public."team_access_roles" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Members read own access role" ON public."team_access_roles";
-CREATE POLICY "Members read own access role" ON public."team_access_roles" AS PERMISSIVE FOR SELECT TO authenticated USING ((user_id = auth.uid()));
-DROP POLICY IF EXISTS "Active members read prices" ON public."team_base_prices";
-CREATE POLICY "Active members read prices" ON public."team_base_prices" AS PERMISSIVE FOR SELECT TO authenticated USING ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active))));
-DROP POLICY IF EXISTS "Admins manage prices" ON public."team_base_prices";
-CREATE POLICY "Admins manage prices" ON public."team_base_prices" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Admins manage team_certificates" ON public."team_certificates";
-CREATE POLICY "Admins manage team_certificates" ON public."team_certificates" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Team access team_certificates" ON public."team_certificates";
-CREATE POLICY "Team access team_certificates" ON public."team_certificates" AS PERMISSIVE FOR ALL TO authenticated USING ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active)))) WITH CHECK ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active))));
-DROP POLICY IF EXISTS "Admins manage team_client_packages" ON public."team_client_packages";
-CREATE POLICY "Admins manage team_client_packages" ON public."team_client_packages" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Team access team_client_packages" ON public."team_client_packages";
-CREATE POLICY "Team access team_client_packages" ON public."team_client_packages" AS PERMISSIVE FOR ALL TO authenticated USING ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active)))) WITH CHECK ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active))));
-DROP POLICY IF EXISTS "Admins manage team_documents" ON public."team_documents";
-CREATE POLICY "Admins manage team_documents" ON public."team_documents" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Team access team_documents" ON public."team_documents";
-CREATE POLICY "Team access team_documents" ON public."team_documents" AS PERMISSIVE FOR ALL TO authenticated USING ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active)))) WITH CHECK ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active))));
-DROP POLICY IF EXISTS "Admins manage team_events" ON public."team_events";
-CREATE POLICY "Admins manage team_events" ON public."team_events" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Team access team_events" ON public."team_events";
-CREATE POLICY "Team access team_events" ON public."team_events" AS PERMISSIVE FOR ALL TO authenticated USING ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active)))) WITH CHECK ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active))));
-DROP POLICY IF EXISTS "Admins manage team_kpis" ON public."team_kpis";
-CREATE POLICY "Admins manage team_kpis" ON public."team_kpis" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Team access team_kpis" ON public."team_kpis";
-CREATE POLICY "Team access team_kpis" ON public."team_kpis" AS PERMISSIVE FOR ALL TO authenticated USING ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active)))) WITH CHECK ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active))));
-DROP POLICY IF EXISTS "Admins manage memberships" ON public."team_members";
-CREATE POLICY "Admins manage memberships" ON public."team_members" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Members read own membership" ON public."team_members";
-CREATE POLICY "Members read own membership" ON public."team_members" AS PERMISSIVE FOR SELECT TO authenticated USING ((user_id = auth.uid()));
-DROP POLICY IF EXISTS "Admins manage team_messages" ON public."team_messages";
-CREATE POLICY "Admins manage team_messages" ON public."team_messages" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Team access team_messages" ON public."team_messages";
-CREATE POLICY "Team access team_messages" ON public."team_messages" AS PERMISSIVE FOR ALL TO authenticated USING ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active)))) WITH CHECK ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active))));
-DROP POLICY IF EXISTS "Admins manage team_payroll" ON public."team_payroll";
-CREATE POLICY "Admins manage team_payroll" ON public."team_payroll" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Team access team_payroll" ON public."team_payroll";
-CREATE POLICY "Team access team_payroll" ON public."team_payroll" AS PERMISSIVE FOR ALL TO authenticated USING ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active)))) WITH CHECK ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active))));
-DROP POLICY IF EXISTS "Admins manage team_people" ON public."team_people";
-CREATE POLICY "Admins manage team_people" ON public."team_people" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Team access team_people" ON public."team_people";
-CREATE POLICY "Team access team_people" ON public."team_people" AS PERMISSIVE FOR ALL TO authenticated USING ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active)))) WITH CHECK ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active))));
-DROP POLICY IF EXISTS "Admins manage team_private_details" ON public."team_private_details";
-CREATE POLICY "Admins manage team_private_details" ON public."team_private_details" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Team access team_private_details" ON public."team_private_details";
-CREATE POLICY "Team access team_private_details" ON public."team_private_details" AS PERMISSIVE FOR ALL TO authenticated USING ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active)))) WITH CHECK ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active))));
-DROP POLICY IF EXISTS "Admins manage team_tasks" ON public."team_tasks";
-CREATE POLICY "Admins manage team_tasks" ON public."team_tasks" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Team access team_tasks" ON public."team_tasks";
-CREATE POLICY "Team access team_tasks" ON public."team_tasks" AS PERMISSIVE FOR ALL TO authenticated USING ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active)))) WITH CHECK ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active))));
-DROP POLICY IF EXISTS "Admins manage team_worksheet_backups" ON public."team_worksheet_backups";
-CREATE POLICY "Admins manage team_worksheet_backups" ON public."team_worksheet_backups" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Team access team_worksheet_backups" ON public."team_worksheet_backups";
-CREATE POLICY "Team access team_worksheet_backups" ON public."team_worksheet_backups" AS PERMISSIVE FOR SELECT TO authenticated USING (is_team_manager());
-DROP POLICY IF EXISTS "Active members read worksheet settings" ON public."team_worksheet_settings";
-CREATE POLICY "Active members read worksheet settings" ON public."team_worksheet_settings" AS PERMISSIVE FOR SELECT TO authenticated USING ((EXISTS ( SELECT 1
-   FROM team_members m
-  WHERE ((m.user_id = auth.uid()) AND m.active))));
-DROP POLICY IF EXISTS "Admins manage worksheet settings" ON public."team_worksheet_settings";
-CREATE POLICY "Admins manage worksheet settings" ON public."team_worksheet_settings" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Admins manage transportasi" ON public."transportasi";
 CREATE POLICY "Admins manage transportasi" ON public."transportasi" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Public can read transportasi" ON public."transportasi";
@@ -1629,21 +1309,12 @@ DROP POLICY IF EXISTS "Admins manage wisata" ON public."wisata";
 CREATE POLICY "Admins manage wisata" ON public."wisata" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Public can read wisata" ON public."wisata";
 CREATE POLICY "Public can read wisata" ON public."wisata" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage yearbook submissions" ON public."yearbook_photo_submissions";
-CREATE POLICY "Admins manage yearbook submissions" ON public."yearbook_photo_submissions" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
 DROP POLICY IF EXISTS "Admins manage posters and lomba files" ON storage."objects";
 CREATE POLICY "Admins manage posters and lomba files" ON storage."objects" AS PERMISSIVE FOR ALL TO authenticated USING (((bucket_id = ANY (ARRAY['event-posters'::text, 'lomba-pendaftaran'::text, 'yearbook-moments'::text])) AND has_role(auth.uid(), 'admin'::app_role))) WITH CHECK (((bucket_id = ANY (ARRAY['event-posters'::text, 'lomba-pendaftaran'::text, 'yearbook-moments'::text])) AND has_role(auth.uid(), 'admin'::app_role)));
-DROP POLICY IF EXISTS "Team members manage team documents" ON storage."objects";
-CREATE POLICY "Team members manage team documents" ON storage."objects" AS PERMISSIVE FOR ALL TO authenticated USING (((bucket_id = 'team-documents'::text) AND (EXISTS ( SELECT 1
-   FROM team_members t
-  WHERE ((t.user_id = auth.uid()) AND t.active))))) WITH CHECK (((bucket_id = 'team-documents'::text) AND (EXISTS ( SELECT 1
-   FROM team_members t
-  WHERE ((t.user_id = auth.uid()) AND t.active)))));
 
 -- 9. Table permissions: only what an access rule can use; tables without a rule stay server-only
 GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
 GRANT ALL ON TABLE public."admin_allowlist" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."admin_allowlist" TO authenticated;
 GRANT ALL ON TABLE public."banners" TO service_role;
 GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."banners" TO authenticated;
 GRANT SELECT ON TABLE public."banners" TO anon;
@@ -1651,13 +1322,10 @@ GRANT ALL ON TABLE public."berita" TO service_role;
 GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."berita" TO authenticated;
 GRANT SELECT ON TABLE public."berita" TO anon;
 GRANT ALL ON TABLE public."community_applications" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."community_applications" TO authenticated;
-GRANT INSERT ON TABLE public."community_applications" TO anon;
 GRANT ALL ON TABLE public."digital_services" TO service_role;
 GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."digital_services" TO authenticated;
 GRANT SELECT ON TABLE public."digital_services" TO anon;
 GRANT ALL ON TABLE public."donasi_bibit" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."donasi_bibit" TO authenticated;
 GRANT ALL ON TABLE public."event_tickets" TO service_role;
 GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."event_tickets" TO authenticated;
 GRANT SELECT ON TABLE public."event_tickets" TO anon;
@@ -1666,7 +1334,6 @@ GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."events" TO authenticated;
 GRANT SELECT ON TABLE public."events" TO anon;
 GRANT ALL ON TABLE public."ggs_booking_hits" TO service_role;
 GRANT ALL ON TABLE public."ggs_cms" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."ggs_cms" TO authenticated;
 GRANT ALL ON TABLE public."ggs_sales" TO service_role;
 GRANT ALL ON TABLE public."influencers" TO service_role;
 GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."influencers" TO authenticated;
@@ -1678,7 +1345,6 @@ GRANT ALL ON TABLE public."kuliner" TO service_role;
 GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."kuliner" TO authenticated;
 GRANT SELECT ON TABLE public."kuliner" TO anon;
 GRANT ALL ON TABLE public."lomba_pendaftaran" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."lomba_pendaftaran" TO authenticated;
 GRANT ALL ON TABLE public."media_archive" TO service_role;
 GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."media_archive" TO authenticated;
 GRANT ALL ON TABLE public."page_content" TO service_role;
@@ -1688,8 +1354,6 @@ GRANT ALL ON TABLE public."partners" TO service_role;
 GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."partners" TO authenticated;
 GRANT SELECT ON TABLE public."partners" TO anon;
 GRANT ALL ON TABLE public."partnership_proposals" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."partnership_proposals" TO authenticated;
-GRANT INSERT ON TABLE public."partnership_proposals" TO anon;
 GRANT ALL ON TABLE public."penginapan" TO service_role;
 GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."penginapan" TO authenticated;
 GRANT SELECT ON TABLE public."penginapan" TO anon;
@@ -1703,46 +1367,29 @@ GRANT ALL ON TABLE public."price_list" TO service_role;
 GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."price_list" TO authenticated;
 GRANT SELECT ON TABLE public."price_list" TO anon;
 GRANT ALL ON TABLE public."profiles" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."profiles" TO authenticated;
 GRANT ALL ON TABLE public."promo_banners" TO service_role;
 GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."promo_banners" TO authenticated;
 GRANT SELECT ON TABLE public."promo_banners" TO anon;
 GRANT ALL ON TABLE public."raksa_titik_sampah" TO service_role;
 GRANT ALL ON TABLE public."site_settings" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."site_settings" TO authenticated;
 GRANT ALL ON TABLE public."talents" TO service_role;
 GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."talents" TO authenticated;
 GRANT SELECT ON TABLE public."talents" TO anon;
 GRANT ALL ON TABLE public."team_access_roles" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."team_access_roles" TO authenticated;
 GRANT ALL ON TABLE public."team_base_prices" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."team_base_prices" TO authenticated;
 GRANT ALL ON TABLE public."team_certificates" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."team_certificates" TO authenticated;
 GRANT ALL ON TABLE public."team_client_packages" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."team_client_packages" TO authenticated;
 GRANT ALL ON TABLE public."team_documents" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."team_documents" TO authenticated;
 GRANT ALL ON TABLE public."team_events" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."team_events" TO authenticated;
 GRANT ALL ON TABLE public."team_kpis" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."team_kpis" TO authenticated;
 GRANT ALL ON TABLE public."team_members" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."team_members" TO authenticated;
 GRANT ALL ON TABLE public."team_messages" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."team_messages" TO authenticated;
 GRANT ALL ON TABLE public."team_payroll" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."team_payroll" TO authenticated;
 GRANT ALL ON TABLE public."team_people" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."team_people" TO authenticated;
 GRANT ALL ON TABLE public."team_private_details" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."team_private_details" TO authenticated;
 GRANT ALL ON TABLE public."team_tasks" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."team_tasks" TO authenticated;
 GRANT ALL ON TABLE public."team_worksheet_backups" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."team_worksheet_backups" TO authenticated;
 GRANT ALL ON TABLE public."team_worksheet_settings" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."team_worksheet_settings" TO authenticated;
 GRANT ALL ON TABLE public."transportasi" TO service_role;
 GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."transportasi" TO authenticated;
 GRANT SELECT ON TABLE public."transportasi" TO anon;
@@ -1755,7 +1402,6 @@ GRANT ALL ON TABLE public."wisata" TO service_role;
 GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."wisata" TO authenticated;
 GRANT SELECT ON TABLE public."wisata" TO anon;
 GRANT ALL ON TABLE public."yearbook_photo_submissions" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."yearbook_photo_submissions" TO authenticated;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated, service_role;
 
 -- 10. Private file storage folders

@@ -35,7 +35,7 @@ describe('remix visitor access', () => {
       headers: { apikey: key, 'Content-Type': 'application/json' },
       body: JSON.stringify({ _reason: 'VISITOR_ACCESS_TEST' }),
     });
-    expect([401, 403]).toContain(response.status);
-    expect((await response.json()).code).toBe('42501');
+    // The team worksheet was removed, so the function no longer exists for anyone.
+    expect(response.status).toBe(404);
   });
 });
