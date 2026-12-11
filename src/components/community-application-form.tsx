@@ -2,9 +2,9 @@ import { useState } from "react";
 import { z } from "zod";
 import { CheckCircle2, MessageCircle, Send } from "lucide-react";
 import { NEMPO_WA_NUMBER } from "@/lib/contact";
-import { applicationWaUrl, hobbyOptions, interestOptions, originOptions, originLabels, regionOptions } from "@/data/community-recruitment";
+import { applicationWaUrl, hobbyOptions, interestOptions, originOptions, originLabels, otherRegions, recommendedRegions, regionOptions } from "@/data/community-recruitment";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const applicationSchema = z.object({
   full_name: z
@@ -229,11 +229,31 @@ export function CommunityApplicationForm() {
                   sideOffset={6}
                   className="max-h-64 w-(--radix-select-trigger-width) rounded-2xl border-border shadow-xl"
                 >
-                  {regionOptions.map((region) => (
-                    <SelectItem key={region} value={region} className="rounded-xl py-2.5 pl-3 text-sm">
-                      {region}
-                    </SelectItem>
-                  ))}
+                  <SelectGroup>
+                    <SelectLabel className="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#a62f78]">
+                      Rekomendasi
+                    </SelectLabel>
+                    {recommendedRegions.map((region) => (
+                      <SelectItem
+                        key={region}
+                        value={region}
+                        className="mb-1 rounded-xl bg-[#fbeaf4] py-2.5 pl-3 text-sm font-bold text-[#a62f78] focus:bg-[#a62f78] focus:text-white"
+                      >
+                        {region}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                  <SelectSeparator />
+                  <SelectGroup>
+                    <SelectLabel className="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
+                      Wilayah lain
+                    </SelectLabel>
+                    {otherRegions.map((region) => (
+                      <SelectItem key={region} value={region} className="rounded-xl py-2.5 pl-3 text-sm">
+                        {region}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
                 </SelectContent>
               </Select>
               {errors.region && <p className="mt-1.5 text-xs font-semibold text-destructive">{errors.region}</p>}

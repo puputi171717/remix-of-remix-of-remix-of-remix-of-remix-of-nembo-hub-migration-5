@@ -81,19 +81,24 @@ export const careerLevels: readonly CareerLevel[] = [
 export const careerNote =
   "Kenaikan jenjang dinilai dari keaktifan, tanggung jawab, dan kerja sama tim—bukan hanya lamanya bergabung.";
 
-/**
- * Wilayah komunitas yang dapat dipilih saat mendaftar: seluruh Jawa Barat.
- * Kota dan kabupaten bernama sama digabung jadi satu pilihan (mis. "Bandung");
- * yang tidak punya pasangan tetap ditulis lengkap.
- */
-export const regionOptions = [
+/** Wilayah rekomendasi: tampil paling atas di pilihan wilayah dengan warna berbeda. */
+export const recommendedRegions = [
   "Bandung",
-  "Kabupaten Bandung Barat",
+  "Bogor",
+  "Tasikmalaya",
+  "Kabupaten Sumedang",
+  "Sukabumi",
+  "Kabupaten Cianjur",
+] as const;
+
+/**
+ * Wilayah Jawa Barat lainnya. Kota dan kabupaten bernama sama digabung jadi satu
+ * pilihan; seluruh Bandung Raya (kota, kabupaten, Bandung Barat) masuk "Bandung".
+ */
+export const otherRegions = [
   "Kota Banjar",
   "Bekasi",
-  "Bogor",
   "Kabupaten Ciamis",
-  "Kabupaten Cianjur",
   "Kota Cimahi",
   "Cirebon",
   "Kota Depok",
@@ -105,10 +110,10 @@ export const regionOptions = [
   "Kabupaten Pangandaran",
   "Kabupaten Purwakarta",
   "Kabupaten Subang",
-  "Sukabumi",
-  "Kabupaten Sumedang",
-  "Tasikmalaya",
 ] as const;
+
+/** Semua wilayah yang dapat dipilih saat mendaftar: rekomendasi dulu, lalu sisanya. */
+export const regionOptions = [...recommendedRegions, ...otherRegions] as const;
 
 /** Pilihan hobi; "Lainnya" diisi manual. */
 export const hobbyOptions = ["Tari", "Bernyanyi", "Musik", "Lainnya"] as const;

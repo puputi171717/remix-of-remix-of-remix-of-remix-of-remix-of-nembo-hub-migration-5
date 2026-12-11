@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { applicationWaUrl, buildApplicationMessage, careerLevels, careerNote, certificateMinimumActiveMonths, interestOptions, originOptions, originLabels, regionOptions } from "./community-recruitment";
+import { applicationWaUrl, buildApplicationMessage, careerLevels, careerNote, certificateMinimumActiveMonths, interestOptions, originOptions, originLabels, recommendedRegions, regionOptions } from "./community-recruitment";
 import { NEMPO_WA_URL } from "../lib/contact";
 
 const sample = {
@@ -39,14 +39,23 @@ describe("formulir recruitment", () => {
     expect(originOptions.map((value) => originLabels[value])).toEqual(["SMK", "Kuliah", "Fresh graduate"]);
   });
   it("menawarkan seluruh Jawa Barat, kota dan kabupaten bernama sama digabung", () => {
-    expect(regionOptions).toHaveLength(21);
-    expect(new Set(regionOptions).size).toBe(21);
+    expect(regionOptions).toHaveLength(20);
+    expect(new Set(regionOptions).size).toBe(20);
     for (const gabungan of ["Bandung", "Bekasi", "Bogor", "Cirebon", "Sukabumi", "Tasikmalaya"]) {
       expect(regionOptions).toContain(gabungan);
       expect(regionOptions).not.toContain(`Kota ${gabungan}`);
       expect(regionOptions).not.toContain(`Kabupaten ${gabungan}`);
     }
-    expect(regionOptions).toEqual(expect.arrayContaining(["Kabupaten Garut", "Kabupaten Bandung Barat", "Kota Depok", "Kota Cimahi", "Kota Banjar"]));
+    expect(regionOptions).toEqual(expect.arrayContaining(["Kabupaten Garut", "Kota Depok", "Kota Cimahi", "Kota Banjar"]));
+  });
+
+  it("menyatukan seluruh Bandung menjadi satu pilihan", () => {
+    expect(regionOptions.filter((r) => r.includes("Bandung"))).toEqual(["Bandung"]);
+  });
+
+  it("menaruh wilayah rekomendasi paling atas", () => {
+    expect([...recommendedRegions]).toEqual(["Bandung", "Bogor", "Tasikmalaya", "Kabupaten Sumedang", "Sukabumi", "Kabupaten Cianjur"]);
+    expect(regionOptions.slice(0, recommendedRegions.length)).toEqual([...recommendedRegions]);
   });
 
   it.each([...regionOptions])("meneruskan wilayah %s ke pesan pendaftaran WhatsApp", (region) => {
