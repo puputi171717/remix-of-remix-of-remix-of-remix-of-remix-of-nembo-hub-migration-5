@@ -316,35 +316,47 @@ export default function KomunitasPage() {
         </div>
 
         {/* ===== FOCUS AREAS ===== */}
-        <section className="border-b border-[#e3dcd3] bg-white">
-          <div className="mx-auto max-w-7xl px-4 pt-9 sm:px-6 lg:px-8">
-            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a62f78]">
-              Siapa yang bisa daftar
-            </span>
-          </div>
-          <div className="mx-auto grid max-w-7xl gap-px bg-[#dfe5f8] px-4 sm:grid-cols-3 sm:px-6 lg:px-8">
-            {focusAreas.map((area, index) => (
-              <article
-                key={area.title}
-                className="group bg-white px-1 py-9 transition sm:px-6 sm:py-11 lg:px-8"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eee5fb] text-[#a62f78] transition group-hover:scale-105 group-hover:bg-[#a62f78] group-hover:text-white">
-                    <area.icon className="h-5 w-5" />
-                    <OtterPeluk pose={otterPose(index)} ukuran="lg" />
-                  </div>
-                  <span className="text-xs font-bold text-[#a62f78]">
-                    0{index + 1}
-                  </span>
-                </div>
-                <h2 className="mt-5 text-lg font-black text-[#37215b]">
-                  {area.title}
+        <section className="bg-gradient-to-b from-[#eef0ff] to-[#f5f5ff] pb-12 pt-10 sm:pb-16 sm:pt-12">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col gap-4 border-b border-[#dedff5] pb-7 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a62f78]">
+                  Siapa yang bisa daftar
+                </span>
+                <h2 className="mt-2 max-w-2xl text-2xl font-black leading-tight tracking-[-0.035em] text-[#37215b] sm:text-3xl lg:text-4xl">
+                  Tiga asal, satu komunitas.
                 </h2>
-                <p className="mt-2 text-sm leading-6 text-[#62677c]">
-                  {area.description}
-                </p>
-              </article>
-            ))}
+              </div>
+              <p className="max-w-sm text-sm leading-6 text-[#62677c]">
+                Tiga jalur masuk ini sama rata — pilih yang paling dekat
+                dengan kondisimu sekarang.
+              </p>
+            </div>
+
+            <div className="mt-7 grid gap-4 sm:grid-cols-3 sm:gap-5">
+              {focusAreas.map((area, index) => (
+                <article
+                  key={area.title}
+                  className="group rounded-3xl bg-white p-6 shadow-[0_8px_25px_rgba(61,42,113,.07)] transition hover:-translate-y-1.5 hover:shadow-[0_20px_45px_rgba(61,42,113,.15)] sm:p-7"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eee5fb] text-[#a62f78] transition group-hover:scale-105 group-hover:bg-[#a62f78] group-hover:text-white">
+                      <area.icon className="h-5 w-5" />
+                      <OtterPeluk pose={otterPose(index)} ukuran="lg" />
+                    </div>
+                    <span className="mt-1 text-xs font-bold text-[#a62f78]">
+                      0{index + 1}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 text-lg font-black text-[#37215b]">
+                    {area.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-[#62677c]">
+                    {area.description}
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
