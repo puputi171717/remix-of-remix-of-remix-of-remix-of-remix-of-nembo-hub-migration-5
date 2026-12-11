@@ -1,41 +1,5 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": [
-    {
-      "idx": 0,
-      "version": "7",
-      "when": 1797004238468,
-      "tag": "0000_retire_unused_admin_team_tables",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1797004413209,
-      "tag": "0001_retire_whatsapp_only_form_tables",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1797004545217,
-      "tag": "0002_retire_remaining_form_tables",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1797005214214,
-      "tag": "0003_retire_all_content_tables",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "7",
-      "when": 1797006778842,
-      "tag": "0004_drop_unused_database",
-      "breakpoints": true
-    }
-  ]
+  "entries": []
 }
