@@ -202,7 +202,7 @@ export default function KomunitasPage() {
             aria-hidden
             className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-[#6e4bb4]/10 blur-3xl"
           />
-          <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14 lg:px-8 lg:pb-20 lg:pt-20">
+          <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-10 pt-8 sm:px-6 sm:pb-12 sm:pt-10 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-14 lg:px-8 lg:pb-14 lg:pt-14">
             <div>
               <span className="inline-flex items-center rounded-full border border-[#a62f78]/25 bg-white/70 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#a62f78]">
                 Komunitas oleh Nempo Community
@@ -350,7 +350,7 @@ export default function KomunitasPage() {
 
         {/* ===== COMMUNITY TRACKS ===== */}
         <section className="bg-[#f5f5ff]">
-          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-20 lg:px-8">
             <div className="flex flex-col gap-5 border-b border-[#dedff5] pb-8 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a62f78]">
@@ -499,12 +499,12 @@ export default function KomunitasPage() {
         </section>
 
         {/* ===== STORY / QUOTE ===== */}
-        <section className="relative overflow-hidden border-y border-[#d9daf3] bg-[#e8eaff]">
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#e8eaff] via-[#eef0fc] to-[#f4f2fb]">
           <div
             aria-hidden
             className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#d85da4]/10 blur-3xl"
           />
-          <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[.72fr_1.28fr] lg:gap-20 lg:px-8">
+          <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 sm:py-20 lg:grid-cols-[.72fr_1.28fr] lg:gap-20 lg:px-8">
             <div>
               <h2 className="max-w-md text-2xl font-black leading-tight tracking-[-0.04em] text-[#37215b] sm:text-3xl lg:text-4xl">
                 Datang dengan rasa ingin tahu.
@@ -535,7 +535,7 @@ export default function KomunitasPage() {
               </a>
             </div>
           </div>
-          <div className="relative mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20 lg:px-8">
+          <div className="relative mx-auto max-w-7xl px-4 pb-8 sm:px-6 sm:pb-10 lg:px-8">
             <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a62f78]">
               Kegiatan
             </span>
@@ -546,15 +546,15 @@ export default function KomunitasPage() {
           </div>
         </section>
 
-        <div className="bg-background px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div className="bg-[#f4f2fb] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <NempoCreatorTeamCard />
           </div>
         </div>
 
         {/* ===== WAYS TO JOIN ===== */}
-        <section className="bg-white">
-          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <section className="bg-gradient-to-b from-[#f4f2fb] to-white">
+          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-20 lg:px-8">
             <div className="max-w-xl">
               <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a62f78]">
                 Cara ikut
@@ -599,11 +599,11 @@ export default function KomunitasPage() {
           </div>
         </section>
 
-        <CommunityRequirements />
+        <CommunityRequirements surface="bg-gradient-to-b from-white to-[#f2f3ff]" />
 
         {/* ===== OPEN RECRUITMENT FORM ===== */}
-        <section id="gabung" className="border-y border-[#d9daf3] bg-[#f5f5ff]">
-          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[.85fr_1.15fr] lg:gap-16 lg:px-8">
+        <section id="gabung" className="bg-gradient-to-b from-[#f2f3ff] to-[#eef0ff]">
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:grid-cols-[.85fr_1.15fr] lg:gap-16 lg:px-8">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a62f78]">
                 Open recruitment

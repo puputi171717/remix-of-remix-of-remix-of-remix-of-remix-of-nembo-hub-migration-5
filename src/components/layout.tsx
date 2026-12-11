@@ -1252,7 +1252,7 @@ export function Layout({ children, hideBottomNav, minimalChrome }: { children: R
               }`}
             >
               <Heart className="h-4 w-4 shrink-0" fill={rusaBercinta ? "currentColor" : "none"} strokeWidth={2} />
-              <span className="text-left leading-none">
+              <span className="hidden text-left leading-none sm:block">
                 <span className="block whitespace-nowrap text-[11px] font-extrabold tracking-wide">Rusa Bercinta</span>
                 <span className={`mt-0.5 block whitespace-nowrap text-[9px] font-bold ${rusaBercinta ? "text-white/85" : "text-muted-foreground"}`}>
                   {rusaBercinta ? "hati sedang bersemi" : "sentuh untuk bersemi"}
