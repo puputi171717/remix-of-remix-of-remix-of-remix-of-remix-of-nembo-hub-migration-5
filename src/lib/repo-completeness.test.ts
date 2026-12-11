@@ -5,7 +5,7 @@ import path from "node:path";
 
 // Guard for "everything reaches GitHub". Git sync pushes tracked files only, and
 // Lovable itself cannot write a file over 10 MB, so a needed file that is ignored,
-// untracked, oversized, or pointing at another project's storage silently disappears
+// untracked, oversized silently disappears
 // after a clone or a remix. These checks fail loudly instead.
 
 const ROOT = process.cwd();
@@ -32,16 +32,6 @@ const tracked = new Set(
     .filter(Boolean),
 );
 
-function trackedFilesUnder(prefix: string): string[] {
-  return [...tracked].filter((file) => file.startsWith(prefix));
-}
-
-/** Project id Lovable's own remote is named after, e.g. .../6377a22f-....git */
-function remoteProjectId(): string | null {
-  const url = git("remote get-url origin").trim();
-  return url.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/)?.[1] ?? null;
-}
-
 describe("repository completeness for git sync", () => {
   it("tracks every file the site needs to build and run", () => {
     const required = [
@@ -57,8 +47,6 @@ describe("repository completeness for git sync", () => {
       "src/lib/security-policy.ts",
       "src/integrations/supabase/client.ts",
       "src/integrations/supabase/types.ts",
-      "src/data/media-archive.json",
-      "src/data/media-archive.ts",
       "src/data/event-seed.ts",
       "drizzle/migrations/meta/_journal.json",
       "drizzle/schema.ts",
@@ -68,64 +56,11 @@ describe("repository completeness for git sync", () => {
 
   it("keeps every required file out of .gitignore", () => {
     const probe = [
-      "src/assets/kalamuda-kegiatan-basecamp.jpg.asset.json",
-      "src/data/media-archive.json",
       "src/data/event-seed.ts",
       "drizzle/migrations/meta/_journal.json",
       "public/manifest.json",
     ].join("\n");
     expect(git("check-ignore --stdin").trim()).toBe("");
-  });
-
-  it("tracks every stored media pointer", () => {
-    const onDisk: string[] = [];
-    const walk = (dir: string) => {
-      for (const entry of execSync(`find ${dir} -name "*.asset.json"`, {
-        cwd: ROOT,
-        encoding: "utf8",
-      })
-        .split("\n")
-        .filter(Boolean)) {
-        onDisk.push(entry.replace(/^\.\//, ""));
-      }
-    };
-    walk("src/assets");
-    expect(onDisk.length).toBeGreaterThan(0);
-    expect(onDisk.filter((file) => !tracked.has(file))).toEqual([]);
-  });
-
-  it("keeps every media pointer inside this project's own storage", () => {
-    const projectId = remoteProjectId();
-    expect(projectId).toBeTruthy();
-    const foreign = trackedFilesUnder("src/assets/")
-      .filter((file) => file.endsWith(".asset.json"))
-      .filter((file) => {
-        const pointer = JSON.parse(readFileSync(path.join(ROOT, file), "utf8")) as {
-          project_id?: string;
-        };
-        return pointer.project_id !== projectId;
-      });
-    expect(foreign).toEqual([]);
-  });
-
-  it("lists a pointer for every archived file", () => {
-    const manifest = JSON.parse(
-      readFileSync(path.join(ROOT, "src/data/media-archive.json"), "utf8"),
-    ) as { pointer: string; filename: string }[];
-    expect(manifest.length).toBeGreaterThan(0);
-    const missing = manifest.filter(
-      (entry) => !existsSync(path.join(ROOT, entry.pointer)) || !tracked.has(entry.pointer),
-    );
-    expect(missing.map((entry) => entry.filename)).toEqual([]);
-  });
-
-  it("seeds the same media archive that is bundled in the repository", () => {
-    const sql = readFileSync(path.join(ROOT, "database/restore-after-remix.sql"), "utf8");
-    const match = sql.match(/insert into public\.media_archive \(id, manifest, updated_at\)\s*values \('media-archive', '((?:[^']|'')*)'::jsonb, now\(\)\)/);
-    expect(match).not.toBeNull();
-    const seeded = JSON.parse(match![1]!.replace(/''/g, "'"));
-    const bundled = JSON.parse(readFileSync(path.join(ROOT, "src/data/media-archive.json"), "utf8"));
-    expect(seeded).toEqual(bundled);
   });
 
   it("holds no tracked file that GitHub or Lovable would reject", () => {

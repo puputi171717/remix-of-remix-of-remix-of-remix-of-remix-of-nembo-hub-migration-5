@@ -75,7 +75,6 @@ import { Route as WeddingInvitationTemaNavyEleganTanpaFotoRouteImport } from './
 import { Route as WeddingInvitationTemaPeachKlasikTanpaFotoRouteImport } from './routes/wedding-invitation.tema.peach-klasik-tanpa-foto'
 import { Route as WeddingInvitationTemaRoseDustyRouteImport } from './routes/wedding-invitation.tema.rose-dusty'
 import { Route as WeddingInvitationTemaRoseDustyTanpaFotoRouteImport } from './routes/wedding-invitation.tema.rose-dusty-tanpa-foto'
-import { Route as ApiPublicEventPosterSplatRouteImport } from './routes/api/public/event-poster.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -421,12 +420,6 @@ const WeddingInvitationTemaRoseDustyTanpaFotoRoute =
     path: '/tema/rose-dusty-tanpa-foto',
     getParentRoute: () => WeddingInvitationRoute,
   } as any)
-const ApiPublicEventPosterSplatRoute =
-  ApiPublicEventPosterSplatRouteImport.update({
-    id: '/api/public/event-poster/$',
-    path: '/api/public/event-poster/$',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -495,7 +488,6 @@ export interface FileRoutesByFullPath {
   '/wedding-invitation/tema/peach-klasik-tanpa-foto': typeof WeddingInvitationTemaPeachKlasikTanpaFotoRoute
   '/wedding-invitation/tema/rose-dusty': typeof WeddingInvitationTemaRoseDustyRoute
   '/wedding-invitation/tema/rose-dusty-tanpa-foto': typeof WeddingInvitationTemaRoseDustyTanpaFotoRoute
-  '/api/public/event-poster/$': typeof ApiPublicEventPosterSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -564,7 +556,6 @@ export interface FileRoutesByTo {
   '/wedding-invitation/tema/peach-klasik-tanpa-foto': typeof WeddingInvitationTemaPeachKlasikTanpaFotoRoute
   '/wedding-invitation/tema/rose-dusty': typeof WeddingInvitationTemaRoseDustyRoute
   '/wedding-invitation/tema/rose-dusty-tanpa-foto': typeof WeddingInvitationTemaRoseDustyTanpaFotoRoute
-  '/api/public/event-poster/$': typeof ApiPublicEventPosterSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -634,7 +625,6 @@ export interface FileRoutesById {
   '/wedding-invitation/tema/peach-klasik-tanpa-foto': typeof WeddingInvitationTemaPeachKlasikTanpaFotoRoute
   '/wedding-invitation/tema/rose-dusty': typeof WeddingInvitationTemaRoseDustyRoute
   '/wedding-invitation/tema/rose-dusty-tanpa-foto': typeof WeddingInvitationTemaRoseDustyTanpaFotoRoute
-  '/api/public/event-poster/$': typeof ApiPublicEventPosterSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -705,7 +695,6 @@ export interface FileRouteTypes {
     | '/wedding-invitation/tema/peach-klasik-tanpa-foto'
     | '/wedding-invitation/tema/rose-dusty'
     | '/wedding-invitation/tema/rose-dusty-tanpa-foto'
-    | '/api/public/event-poster/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -774,7 +763,6 @@ export interface FileRouteTypes {
     | '/wedding-invitation/tema/peach-klasik-tanpa-foto'
     | '/wedding-invitation/tema/rose-dusty'
     | '/wedding-invitation/tema/rose-dusty-tanpa-foto'
-    | '/api/public/event-poster/$'
   id:
     | '__root__'
     | '/'
@@ -843,7 +831,6 @@ export interface FileRouteTypes {
     | '/wedding-invitation/tema/peach-klasik-tanpa-foto'
     | '/wedding-invitation/tema/rose-dusty'
     | '/wedding-invitation/tema/rose-dusty-tanpa-foto'
-    | '/api/public/event-poster/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -898,7 +885,6 @@ export interface RootRouteChildren {
   ProgramIndexRoute: typeof ProgramIndexRoute
   YearBookIndexRoute: typeof YearBookIndexRoute
   ApiPublicGarutBeansUnlockRoute: typeof ApiPublicGarutBeansUnlockRoute
-  ApiPublicEventPosterSplatRoute: typeof ApiPublicEventPosterSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1365,13 +1351,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WeddingInvitationTemaRoseDustyTanpaFotoRouteImport
       parentRoute: typeof WeddingInvitationRoute
     }
-    '/api/public/event-poster/$': {
-      id: '/api/public/event-poster/$'
-      path: '/api/public/event-poster/$'
-      fullPath: '/api/public/event-poster/$'
-      preLoaderRoute: typeof ApiPublicEventPosterSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -1493,7 +1472,6 @@ const rootRouteChildren: RootRouteChildren = {
   ProgramIndexRoute: ProgramIndexRoute,
   YearBookIndexRoute: YearBookIndexRoute,
   ApiPublicGarutBeansUnlockRoute: ApiPublicGarutBeansUnlockRoute,
-  ApiPublicEventPosterSplatRoute: ApiPublicEventPosterSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

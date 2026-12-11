@@ -12,6 +12,7 @@
 - [ ] Akun admin dan tim belum dibuat di proyek ini; alur masuk admin/tim belum diuji.
 
 ## Current requests
+- [x] 11 Des 2026: 64 penunjuk gambar arsip (menunjuk penyimpanan proyek lama, tidak dipakai kode) dan daftar arsip media dihapus; berkas gambar aslinya tetap di `src/assets/`. Seluruh 48 tabel database, fungsi, dan 4 folder berkas kosong dihapus; berkas skema/seed `database/` dan `scripts/external-db` yang tidak dipakai ikut dihapus.
 - [x] Lengkapi syarat Nempo Community untuk SMK, Kuliah, dan Fresh graduate; aturan kerja sama, tanggung jawab, komunikasi, etika, belajar, serta sertifikat setelah minimal 6 bulan aktif tampil di pendaftaran dan komunitas.
 - [x] Tambahkan pilihan wilayah Nempo Community pada formulir bersama: Bandung, Bogor, Tasikmalaya, Sumedang, Sukabumi, Cianjur; pilihan ikut ke pesan WhatsApp.
 - [x] Tambahkan jenjang karir Nempo Community setelah 6 bulan (Anggota → Anggota Aktif → Koordinator Divisi/Wilayah → Core Team) di halaman pendaftaran dan komunitas; nama jenjang dan aturannya buatan tim, masih bisa diubah pemilik.
