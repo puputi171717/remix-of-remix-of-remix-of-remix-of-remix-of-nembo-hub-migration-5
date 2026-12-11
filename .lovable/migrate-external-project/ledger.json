@@ -1,0 +1,9 @@
+[
+{"capability":"code","source":"github nempocreative/...nembo-hub-migration-5","outcome":"migrate","status":"in_progress","next_action":"copy source tree"},
+{"capability":"schema","source":"database/external/01-schema.sql","outcome":"migrate","status":"in_progress","next_action":"apply to Cloud"},
+{"capability":"seed records","source":"database/external/02-seed.sql","outcome":"migrate","status":"pending","next_action":"apply seed"},
+{"capability":"existing records","source":"old Lovable Cloud database","outcome":"migrate","status":"pending","next_action":"user exports CSV"},
+{"capability":"auth identities","source":"old Cloud auth","outcome":"migrate","status":"pending","next_action":"user exports user list; admins re-register via allowlist"},
+{"capability":"storage file bytes","source":"4 private buckets","outcome":"migrate","status":"pending","next_action":"user provides files"},
+{"capability":"secrets","source":"RAKSA_SITE_PASSWORD, LOVABLE_CRON_SECRET","outcome":"preserve","status":"pending","next_action":"request RAKSA_SITE_PASSWORD"}
+]

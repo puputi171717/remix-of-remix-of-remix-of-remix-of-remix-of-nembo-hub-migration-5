@@ -1,0 +1,578 @@
+[
+  {
+    "pointer": "src/assets/home-thumbs/temu-tarung-instagram.webp.asset.json",
+    "filename": "temu-tarung-instagram-thumb.webp",
+    "source_url": "/__l5e/assets-v1/e4c83a5e-fc56-49a6-a339-44f09073c735/00-temu-tarung-instagram.webp",
+    "url": "/__l5e/assets-v1/2aca76b1-2608-4c20-b1d7-c45dad8e35ca/temu-tarung-instagram.webp",
+    "size": 50130,
+    "content_type": "image/webp",
+    "sha256": "9a07bd30fb228f27809795f101a84ee5dce19e05e38845c25fd73d1283f5c686"
+  },
+  {
+    "pointer": "src/assets/kalamuda-kegiatan-basecamp.jpg.asset.json",
+    "filename": "kalamuda-kegiatan-basecamp.jpg",
+    "source_url": "/__l5e/assets-v1/9efb1c62-8fd3-4419-8577-794a906c9200/01-kalamuda-kegiatan-basecamp.jpg",
+    "url": "/__l5e/assets-v1/c3dc7dde-f79b-4ecb-abea-7705014a72fd/kalamuda-kegiatan-basecamp.jpg",
+    "size": 213889,
+    "content_type": "image/jpeg",
+    "sha256": "864dfc215a7efefc9bd6c7f36fd46cc9873c6cdf54c477eb51bf4fbd39093c51"
+  },
+  {
+    "pointer": "src/assets/kalamuda-kegiatan-good-story-cafe.jpg.asset.json",
+    "filename": "kalamuda-kegiatan-good-story-cafe.jpg",
+    "source_url": "/__l5e/assets-v1/8b86714f-d4d8-4b4c-99e4-1427ff1574fe/02-kalamuda-kegiatan-good-story-cafe.jpg",
+    "url": "/__l5e/assets-v1/31957f4f-34bf-4307-a99f-da7bc99ec5ee/kalamuda-kegiatan-good-story-cafe.jpg",
+    "size": 244532,
+    "content_type": "image/jpeg",
+    "sha256": "58aa35194db77bf081e2ab75a3e1ed537e5c5e662736ae391984db73dbb9a0ce"
+  },
+  {
+    "pointer": "src/assets/kalamuda-kegiatan-hunting-foto.jpg.asset.json",
+    "filename": "kalamuda-kegiatan-hunting-foto.jpg",
+    "source_url": "/__l5e/assets-v1/07a9a4ea-fd07-438d-8b0a-e3931f004f22/03-kalamuda-kegiatan-hunting-foto.jpg",
+    "url": "/__l5e/assets-v1/ee4c1984-a3c0-4752-bf58-fe17ef540c6c/kalamuda-kegiatan-hunting-foto.jpg",
+    "size": 204257,
+    "content_type": "image/jpeg",
+    "sha256": "634257e01e701273cadc74b96128f4d1a696b37d9e807c07a579da518d7bc66d"
+  },
+  {
+    "pointer": "src/assets/kalamuda-kegiatan-nongkrong-outdoor.jpg.asset.json",
+    "filename": "kalamuda-kegiatan-nongkrong-outdoor.jpg",
+    "source_url": "/__l5e/assets-v1/1736524d-b48d-4b81-a907-285b9d135482/04-kalamuda-kegiatan-nongkrong-outdoor.jpg",
+    "url": "/__l5e/assets-v1/06af57fd-7c3a-4147-b25b-45dc5cb54ce4/kalamuda-kegiatan-nongkrong-outdoor.jpg",
+    "size": 229287,
+    "content_type": "image/jpeg",
+    "sha256": "94595001d7e8adef3ea24e0e3836ba5baa0d281aba29bd2adfabe3f91a2c751c"
+  },
+  {
+    "pointer": "src/assets/lomba/jaipong-keser-bojong.mp3.asset.json",
+    "filename": "jaipong-keser-bojong.mp3",
+    "source_url": "/__l5e/assets-v1/e199aa7c-7ebc-44d4-805a-493e26c7dc80/05-jaipong-keser-bojong.mp3",
+    "url": "/__l5e/assets-v1/8a8936d4-fc74-4e43-82bd-f34233f00b16/jaipong-keser-bojong.mp3",
+    "size": 6833258,
+    "content_type": "audio/mpeg",
+    "sha256": "03b74884d72c34d2d076e9c473d988b4c60e06d521918a0a42698478ad7343f9"
+  },
+  {
+    "pointer": "src/assets/pahlawan-bumi.webp.asset.json",
+    "filename": "pahlawan-bumi.webp",
+    "source_url": "/__l5e/assets-v1/056c53ce-bb4d-4c13-8a4f-182884b3c2cf/06-pahlawan-bumi.webp",
+    "url": "/__l5e/assets-v1/7ec35ff4-523f-478c-91fe-236a78f2830f/pahlawan-bumi.webp",
+    "size": 337378,
+    "content_type": "image/webp",
+    "sha256": "9b66b1d0fd10767e32409dc48e347c0abd7d933eb20249d395faa7169bfdd9b8"
+  },
+  {
+    "pointer": "src/assets/raksa-pelajar-poster.webp.asset.json",
+    "filename": "raksa-pelajar-poster.webp",
+    "source_url": "/__l5e/assets-v1/52a9202f-03eb-4b37-8306-c81fb4cef174/07-raksa-pelajar-poster.webp",
+    "url": "/__l5e/assets-v1/14d602a4-b519-49c9-832d-abd9aa65d342/raksa-pelajar-poster.webp",
+    "size": 364596,
+    "content_type": "image/webp",
+    "sha256": "463aff3af5a1bcbbf3e607d509d08ba8d4a36a3e9e9714746547fb63d8ee123e"
+  },
+  {
+    "pointer": "src/assets/raksa-produk-buku.webp.asset.json",
+    "filename": "raksa-produk-buku.webp",
+    "source_url": "/__l5e/assets-v1/56b9f94c-cd47-4535-8a5b-abb594691027/08-raksa-produk-buku.webp",
+    "url": "/__l5e/assets-v1/391e2d4a-1664-456c-b218-e1b8bb90308f/raksa-produk-buku.webp",
+    "size": 59558,
+    "content_type": "image/webp",
+    "sha256": "cc9e97e8b08e8e3cb3da72a7b84bc2be8030040c7961ebfb19ef9405c2389139"
+  },
+  {
+    "pointer": "src/assets/raksa-produk-kompos.webp.asset.json",
+    "filename": "raksa-produk-kompos.webp",
+    "source_url": "/__l5e/assets-v1/a0aed2fc-51df-4d69-a801-d68abc4f18d9/09-raksa-produk-kompos.webp",
+    "url": "/__l5e/assets-v1/7e6f4867-60e3-402d-8ee5-ddaecf26afbc/raksa-produk-kompos.webp",
+    "size": 34722,
+    "content_type": "image/webp",
+    "sha256": "50e8c76fe6015ffcc82cec3caaba0ff2c2735bb834a29934155c36cf1d862bf9"
+  },
+  {
+    "pointer": "src/assets/raksa-produk-kursi.webp.asset.json",
+    "filename": "raksa-produk-kursi.webp",
+    "source_url": "/__l5e/assets-v1/8376e16e-f5dc-4af4-912e-6c6905c3a7f3/10-raksa-produk-kursi.webp",
+    "url": "/__l5e/assets-v1/dadb4ee5-e7d1-43d2-b475-5840b993c1ca/raksa-produk-kursi.webp",
+    "size": 68896,
+    "content_type": "image/webp",
+    "sha256": "88bc31799c76fdcd6a4deabd077a6e46ed1d57d75256e2b0080c10f54b4a0787"
+  },
+  {
+    "pointer": "src/assets/raksa-produk-pot.webp.asset.json",
+    "filename": "raksa-produk-pot.webp",
+    "source_url": "/__l5e/assets-v1/fc30ed25-df6a-4910-991d-35f7f8d32686/11-raksa-produk-pot.webp",
+    "url": "/__l5e/assets-v1/d50623a4-d0b7-462c-a56d-5d6726ad3c18/raksa-produk-pot.webp",
+    "size": 37774,
+    "content_type": "image/webp",
+    "sha256": "b77f7ce3fd92a3a354ec8c75ac299776d89885b01ba66ecb936a0816fe59261c"
+  },
+  {
+    "pointer": "src/assets/raksa-produk-tas.webp.asset.json",
+    "filename": "raksa-produk-tas.webp",
+    "source_url": "/__l5e/assets-v1/8d3eb5a7-6b84-4065-898a-4169c095bc76/12-raksa-produk-tas.webp",
+    "url": "/__l5e/assets-v1/e154a344-3264-44f4-a062-0db3c31ccfa8/raksa-produk-tas.webp",
+    "size": 82098,
+    "content_type": "image/webp",
+    "sha256": "22eb5a37b430da376ff2e1ae00c70c70bdd87469024401c70f377766fc1b71ce"
+  },
+  {
+    "pointer": "src/assets/raksa-produk-tatakan.webp.asset.json",
+    "filename": "raksa-produk-tatakan.webp",
+    "source_url": "/__l5e/assets-v1/34caa641-e357-46d6-9ca4-afb5f9c545d3/13-raksa-produk-tatakan.webp",
+    "url": "/__l5e/assets-v1/2d4fc2ba-52b6-4dc8-9040-c78b07e3a6be/raksa-produk-tatakan.webp",
+    "size": 36828,
+    "content_type": "image/webp",
+    "sha256": "6660fba02141fd426eced0ac83ee6e4588d92775f70be12acc24696064a09877"
+  },
+  {
+    "pointer": "src/assets/temu-tarung-instagram.webp.asset.json",
+    "filename": "temu-tarung-instagram.webp",
+    "source_url": "/__l5e/assets-v1/eabe0857-5a8e-4fc7-88b9-a3aaf58f0a70/19-temu-tarung-instagram.webp",
+    "url": "/__l5e/assets-v1/9e9417df-6461-43cc-b2d6-3156f8ff2dd5/temu-tarung-instagram.webp",
+    "size": 189904,
+    "content_type": "image/webp",
+    "sha256": "a70c5acf3a84786d52b8b660228714a205ffbb7867df90e81215dd7ad3ccb5dc"
+  },
+  {
+    "pointer": "src/assets/videos/kala-muda-welcome-hd.mp4.asset.json",
+    "filename": "kala-muda-welcome-hd.mp4",
+    "source_url": "/__l5e/assets-v1/1d903011-6336-4697-b2d5-01367b1fcd7e/20-kala-muda-welcome-hd.mp4",
+    "url": "/__l5e/assets-v1/37bfcf02-ff21-4535-891a-a7911cfbf619/kala-muda-welcome-hd.mp4",
+    "size": 2040582,
+    "content_type": "video/mp4",
+    "sha256": "6034886f332dad1c9d819c263fc059d667aaa07da29b06bca809bbdcc68e3681"
+  },
+  {
+    "pointer": "src/assets/videos/kala-muda-welcome-poster.webp.asset.json",
+    "filename": "kala-muda-welcome-poster.webp",
+    "source_url": "/__l5e/assets-v1/6cc42aa0-2add-4f15-b0e9-5cf4d98dcef6/21-kala-muda-welcome-poster.webp",
+    "url": "/__l5e/assets-v1/6bdbe4a0-d86f-4b47-9a58-44c7b583ea5c/kala-muda-welcome-poster.webp",
+    "size": 186860,
+    "content_type": "image/webp",
+    "sha256": "082465e2b20b961f856dc03f370bea0a66b9a97cac1622e0e559623861d72135"
+  },
+  {
+    "pointer": "src/assets/videos/nail-art-teteh-motor-poster.webp.asset.json",
+    "filename": "nail-art-teteh-motor-poster.webp",
+    "source_url": "/__l5e/assets-v1/9b3866b0-3946-4775-9044-ab599be8037e/22-nail-art-teteh-motor-poster.webp",
+    "url": "/__l5e/assets-v1/6d523d2c-6059-4059-91a3-800c1ef7e1d5/nail-art-teteh-motor-poster.webp",
+    "size": 95078,
+    "content_type": "image/webp",
+    "sha256": "e831d77a582d4527ca0dd236a2ff9230c409f71e59dcf967955138870abc9bc1"
+  },
+  {
+    "pointer": "src/assets/videos/nail-art-teteh-motor.mp4.asset.json",
+    "filename": "nail-art-teteh-motor.mp4",
+    "source_url": "/__l5e/assets-v1/191fba4e-b618-4579-a824-14458d092053/23-nail-art-teteh-motor.mp4",
+    "url": "/__l5e/assets-v1/c51218f8-75fd-44f3-a757-9f13d5f82300/nail-art-teteh-motor.mp4",
+    "size": 1505939,
+    "content_type": "video/mp4",
+    "sha256": "cfa51d6a43b8e63799eb67b25580fcd10c9d5c8157d5734b49d4a4a825f785d7"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-berdua.webp.asset.json",
+    "filename": "bukumenu-float-berdua.webp",
+    "source_url": "/__l5e/assets-v1/9c0f8796-b6da-4e56-bc9e-15e2c20cba53/bukumenu-float-berdua.webp",
+    "url": "/__l5e/assets-v1/9c0f8796-b6da-4e56-bc9e-15e2c20cba53/bukumenu-float-berdua.webp",
+    "size": 17810,
+    "content_type": "image/webp",
+    "sha256": "72eaae6b22106f479456030195d6f227739b5357e9a49ddbe67561ebee32c634"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-boat.webp.asset.json",
+    "filename": "bukumenu-float-boat.webp",
+    "source_url": "/__l5e/assets-v1/205956ec-0954-42a9-a6dc-74d1aad07163/bukumenu-float-boat.webp",
+    "url": "/__l5e/assets-v1/205956ec-0954-42a9-a6dc-74d1aad07163/bukumenu-float-boat.webp",
+    "size": 15430,
+    "content_type": "image/webp",
+    "sha256": "fac3341b57bc27327693672bef169876fbd4c9a635f1374f144bfa91ee62e70b"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-bundling-keluarga.webp.asset.json",
+    "filename": "bukumenu-float-bundling-keluarga.webp",
+    "source_url": "/__l5e/assets-v1/880b5cdf-6dd8-43e4-9767-efcf89799cb0/bukumenu-float-bundling-keluarga.webp",
+    "url": "/__l5e/assets-v1/880b5cdf-6dd8-43e4-9767-efcf89799cb0/bukumenu-float-bundling-keluarga.webp",
+    "size": 19020,
+    "content_type": "image/webp",
+    "sha256": "d8723f262a5e527c1703a7347ec910da0700edb205267e4bec3067fddceeef05"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-bundling-nongkrong.webp.asset.json",
+    "filename": "bukumenu-float-bundling-nongkrong.webp",
+    "source_url": "/__l5e/assets-v1/7fb2f3fc-9f13-40af-b02b-847311b60061/bukumenu-float-bundling-nongkrong.webp",
+    "url": "/__l5e/assets-v1/7fb2f3fc-9f13-40af-b02b-847311b60061/bukumenu-float-bundling-nongkrong.webp",
+    "size": 18634,
+    "content_type": "image/webp",
+    "sha256": "8467741f256e82f7a9f189fa11b981e0502471d853928c51248d58e73ccb2d68"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-california.webp.asset.json",
+    "filename": "bukumenu-float-california.webp",
+    "source_url": "/__l5e/assets-v1/7419ef93-6e43-4fd6-be44-7c09b3187149/bukumenu-float-california.webp",
+    "url": "/__l5e/assets-v1/7419ef93-6e43-4fd6-be44-7c09b3187149/bukumenu-float-california.webp",
+    "size": 15264,
+    "content_type": "image/webp",
+    "sha256": "ea815f862da45c16020d6aeab97e3bbee3599c51a19ca308dccc1a4f67effc83"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-ebi.webp.asset.json",
+    "filename": "bukumenu-float-ebi.webp",
+    "source_url": "/__l5e/assets-v1/76a8ee46-a252-4312-900a-93f7c4e9452b/bukumenu-float-ebi.webp",
+    "url": "/__l5e/assets-v1/76a8ee46-a252-4312-900a-93f7c4e9452b/bukumenu-float-ebi.webp",
+    "size": 14562,
+    "content_type": "image/webp",
+    "sha256": "dad9cf8b710f87fa8e103e9c0be42358b1f02083270ae6b6b14b11cc806ad070"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-gyoza.webp.asset.json",
+    "filename": "bukumenu-float-gyoza.webp",
+    "source_url": "/__l5e/assets-v1/832e284f-4e96-4d60-bc6b-2a17b242c6ba/bukumenu-float-gyoza.webp",
+    "url": "/__l5e/assets-v1/832e284f-4e96-4d60-bc6b-2a17b242c6ba/bukumenu-float-gyoza.webp",
+    "size": 14362,
+    "content_type": "image/webp",
+    "sha256": "1756f40ba36bf461050f53a83c572e117e8e83af64592afc7a0858989b4f3a01"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-katsudon.webp.asset.json",
+    "filename": "bukumenu-float-katsudon.webp",
+    "source_url": "/__l5e/assets-v1/b4ce73f9-6135-4c6d-bd1b-c49adf1700b5/bukumenu-float-katsudon.webp",
+    "url": "/__l5e/assets-v1/b4ce73f9-6135-4c6d-bd1b-c49adf1700b5/bukumenu-float-katsudon.webp",
+    "size": 14428,
+    "content_type": "image/webp",
+    "sha256": "b195381a4b1026f99f6ed70601f5af829a3fdc945318d6b6f26052ccd9573b52"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-lychee.webp.asset.json",
+    "filename": "bukumenu-float-lychee.webp",
+    "source_url": "/__l5e/assets-v1/6d19f0f7-a4bf-4eb9-b8f6-e0b39faaf989/bukumenu-float-lychee.webp",
+    "url": "/__l5e/assets-v1/6d19f0f7-a4bf-4eb9-b8f6-e0b39faaf989/bukumenu-float-lychee.webp",
+    "size": 17842,
+    "content_type": "image/webp",
+    "sha256": "967b23407afdd7cf7da1a2709fc0d7075f6ab1bf11818f986abe5b7fb9307628"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-makan-siang.webp.asset.json",
+    "filename": "bukumenu-float-makan-siang.webp",
+    "source_url": "/__l5e/assets-v1/3b2bef21-1127-4192-a6b0-08012ee8b044/bukumenu-float-makan-siang.webp",
+    "url": "/__l5e/assets-v1/3b2bef21-1127-4192-a6b0-08012ee8b044/bukumenu-float-makan-siang.webp",
+    "size": 14914,
+    "content_type": "image/webp",
+    "sha256": "f62f6975e70e68a7f0897b356a4f6ec9de14a28169ee1337e2973a33d8c6ca4f"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-matcha.webp.asset.json",
+    "filename": "bukumenu-float-matcha.webp",
+    "source_url": "/__l5e/assets-v1/cb118e49-b973-47f7-9394-1e69f0dc242c/bukumenu-float-matcha.webp",
+    "url": "/__l5e/assets-v1/cb118e49-b973-47f7-9394-1e69f0dc242c/bukumenu-float-matcha.webp",
+    "size": 9634,
+    "content_type": "image/webp",
+    "sha256": "b1eb4ebcd76857c0a6f4667960c999ad8de605a38e7ec4fe6098d3830ba2b461"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-mentai.webp.asset.json",
+    "filename": "bukumenu-float-mentai.webp",
+    "source_url": "/__l5e/assets-v1/68d1d6c4-927f-4b68-a792-3b97b0ccbdf5/bukumenu-float-mentai.webp",
+    "url": "/__l5e/assets-v1/68d1d6c4-927f-4b68-a792-3b97b0ccbdf5/bukumenu-float-mentai.webp",
+    "size": 15746,
+    "content_type": "image/webp",
+    "sha256": "3b6c49a30cecff428226a0b4c6edc7e8a5e7bd8f25255ef8dc7cb4a0ddd25ce9"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-mineral.webp.asset.json",
+    "filename": "bukumenu-float-mineral.webp",
+    "source_url": "/__l5e/assets-v1/edab59c0-f52b-4b3d-b989-dd9e5e43e5fe/bukumenu-float-mineral.webp",
+    "url": "/__l5e/assets-v1/edab59c0-f52b-4b3d-b989-dd9e5e43e5fe/bukumenu-float-mineral.webp",
+    "size": 20146,
+    "content_type": "image/webp",
+    "sha256": "fa274e5df334e0797c10f414f163ae91ab1633421a1b81db56ddcc6d7c95aba7"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-miso-ramen.webp.asset.json",
+    "filename": "bukumenu-float-miso-ramen.webp",
+    "source_url": "/__l5e/assets-v1/665e32bf-30f1-4eac-a352-6d8836b4a951/bukumenu-float-miso-ramen.webp",
+    "url": "/__l5e/assets-v1/665e32bf-30f1-4eac-a352-6d8836b4a951/bukumenu-float-miso-ramen.webp",
+    "size": 18676,
+    "content_type": "image/webp",
+    "sha256": "721cb82a7eebe05efb39c4432a4bb81c89aa0fff4ecf1c7a9daafde1785862ff"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-nigiri.webp.asset.json",
+    "filename": "bukumenu-float-nigiri.webp",
+    "source_url": "/__l5e/assets-v1/fa064856-650b-4c85-a489-67e4a4742e67/bukumenu-float-nigiri.webp",
+    "url": "/__l5e/assets-v1/fa064856-650b-4c85-a489-67e4a4742e67/bukumenu-float-nigiri.webp",
+    "size": 16150,
+    "content_type": "image/webp",
+    "sha256": "74fde53c361a687d38256549550cb7b0a3726d27c2f72267906a4f805d9ba68e"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-ocha.webp.asset.json",
+    "filename": "bukumenu-float-ocha.webp",
+    "source_url": "/__l5e/assets-v1/9aa0998d-2d69-4394-936b-01eee7dd5e74/bukumenu-float-ocha.webp",
+    "url": "/__l5e/assets-v1/9aa0998d-2d69-4394-936b-01eee7dd5e74/bukumenu-float-ocha.webp",
+    "size": 10342,
+    "content_type": "image/webp",
+    "sha256": "7eab39dfc23801092826bca5d7dd0474f5548a82e661f895776a976b02a7501c"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-promo-b1g1.webp.asset.json",
+    "filename": "bukumenu-float-promo-b1g1.webp",
+    "source_url": "/__l5e/assets-v1/e609346c-3e77-4cd5-9137-7b2c9ba64abb/bukumenu-float-promo-b1g1.webp",
+    "url": "/__l5e/assets-v1/e609346c-3e77-4cd5-9137-7b2c9ba64abb/bukumenu-float-promo-b1g1.webp",
+    "size": 17136,
+    "content_type": "image/webp",
+    "sha256": "57bbc6fbc755da3752a2719af35ebd7b5c12b75997f44998592c57b65ed7f06f"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-promo-ramen-gyoza.webp.asset.json",
+    "filename": "bukumenu-float-promo-ramen-gyoza.webp",
+    "source_url": "/__l5e/assets-v1/d62492a3-a9eb-46b8-9c21-daefe02c31ef/bukumenu-float-promo-ramen-gyoza.webp",
+    "url": "/__l5e/assets-v1/d62492a3-a9eb-46b8-9c21-daefe02c31ef/bukumenu-float-promo-ramen-gyoza.webp",
+    "size": 17340,
+    "content_type": "image/webp",
+    "sha256": "b77d24e67a82f2eaa019426011a067961525ee9dcb91fe8409dca247dcaf9d55"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-promo-salmon.webp.asset.json",
+    "filename": "bukumenu-float-promo-salmon.webp",
+    "source_url": "/__l5e/assets-v1/f4f91899-403d-4425-acac-049dc67fe045/bukumenu-float-promo-salmon.webp",
+    "url": "/__l5e/assets-v1/f4f91899-403d-4425-acac-049dc67fe045/bukumenu-float-promo-salmon.webp",
+    "size": 15938,
+    "content_type": "image/webp",
+    "sha256": "b7ddfa15b00c67ae9326645a08025b2757d22ceb90726417988fad1502a48e45"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-ramen.webp.asset.json",
+    "filename": "bukumenu-float-ramen.webp",
+    "source_url": "/__l5e/assets-v1/0fde37dc-f816-4cc8-acc6-d9bf9a36b51c/bukumenu-float-ramen.webp",
+    "url": "/__l5e/assets-v1/0fde37dc-f816-4cc8-acc6-d9bf9a36b51c/bukumenu-float-ramen.webp",
+    "size": 16364,
+    "content_type": "image/webp",
+    "sha256": "813156d981c859f8cdf9bd9d7d0487fbca7867da3f001fd29192e1772408d622"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-roll.webp.asset.json",
+    "filename": "bukumenu-float-roll.webp",
+    "source_url": "/__l5e/assets-v1/f05fa924-022a-46e0-87b4-0185a1864272/bukumenu-float-roll.webp",
+    "url": "/__l5e/assets-v1/f05fa924-022a-46e0-87b4-0185a1864272/bukumenu-float-roll.webp",
+    "size": 15058,
+    "content_type": "image/webp",
+    "sha256": "262c76778fd39479bbe30e2770e2ec680e9df4ce620df61bb7005a026fcad744"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-tuna.webp.asset.json",
+    "filename": "bukumenu-float-tuna.webp",
+    "source_url": "/__l5e/assets-v1/9435a8d5-ee33-456e-97e2-225f2e5a90d7/bukumenu-float-tuna.webp",
+    "url": "/__l5e/assets-v1/9435a8d5-ee33-456e-97e2-225f2e5a90d7/bukumenu-float-tuna.webp",
+    "size": 10924,
+    "content_type": "image/webp",
+    "sha256": "4332b56e23b182d136b06a44f43c8ffaed2a87224644a5596bfaae3e90f9ad90"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-float-yuzu.webp.asset.json",
+    "filename": "bukumenu-float-yuzu.webp",
+    "source_url": "/__l5e/assets-v1/344f8aff-73b1-4444-93b5-3a91aaa33644/bukumenu-float-yuzu.webp",
+    "url": "/__l5e/assets-v1/344f8aff-73b1-4444-93b5-3a91aaa33644/bukumenu-float-yuzu.webp",
+    "size": 17204,
+    "content_type": "image/webp",
+    "sha256": "1614e61cf89a34b59da73cb7174f26230f692187768ab789a1bf3f6ca42a3216"
+  },
+  {
+    "pointer": "src/assets/digital-preview/bukumenu-logo.webp.asset.json",
+    "filename": "bukumenu-logo.webp",
+    "source_url": "/__l5e/assets-v1/4c0dfdf4-3aef-4713-84ef-0509e6e46cc2/bukumenu-logo.webp",
+    "url": "/__l5e/assets-v1/4c0dfdf4-3aef-4713-84ef-0509e6e46cc2/bukumenu-logo.webp",
+    "size": 12608,
+    "content_type": "image/webp",
+    "sha256": "7c438fbe50cb8b8d69bc75a2628f8e466f18fcb17d33985739757bb1a1081b7d"
+  },
+  {
+    "pointer": "src/assets/digital-preview/dapur-ambu-menu.pdf.asset.json",
+    "filename": "dapur-ambu-menu.pdf",
+    "source_url": "/__l5e/assets-v1/aa80af49-9eca-452a-a369-01743b4207f6/dapur-ambu-menu.pdf",
+    "url": "/__l5e/assets-v1/aa80af49-9eca-452a-a369-01743b4207f6/dapur-ambu-menu.pdf",
+    "size": 1506317,
+    "content_type": "application/pdf",
+    "sha256": "a2a467b494d4535ca679def37bb1b6f0cd08653f632d214df77256d4e107be12"
+  },
+  {
+    "pointer": "src/assets/digital-preview/linkbio-americano.webp.asset.json",
+    "filename": "linkbio-americano.webp",
+    "source_url": "/__l5e/assets-v1/4229e0bc-d1f9-445e-85dc-3662be3a6b88/linkbio-americano.webp",
+    "url": "/__l5e/assets-v1/4229e0bc-d1f9-445e-85dc-3662be3a6b88/linkbio-americano.webp",
+    "size": 14806,
+    "content_type": "image/webp",
+    "sha256": "0ecc245e4c1afbcc5f80602c794a8c5c1468abb6066d8dd78398673d87e2ffcc"
+  },
+  {
+    "pointer": "src/assets/digital-preview/linkbio-bean-loop.mp4.asset.json",
+    "filename": "linkbio-bean-loop.mp4",
+    "source_url": "/__l5e/assets-v1/75f087f0-6b45-4f70-9f94-a66aed4c1f49/linkbio-bean-loop.mp4",
+    "url": "/__l5e/assets-v1/75f087f0-6b45-4f70-9f94-a66aed4c1f49/linkbio-bean-loop.mp4",
+    "size": 176536,
+    "content_type": "video/mp4",
+    "sha256": "775ea9599f73430e359e43d96ac8b866844e17cb4668a6812a8fd6cf8f9518a0"
+  },
+  {
+    "pointer": "src/assets/digital-preview/linkbio-bean-poster.webp.asset.json",
+    "filename": "linkbio-bean-poster.webp",
+    "source_url": "/__l5e/assets-v1/f8d14e26-d522-4d7b-a169-71bd881b4c40/linkbio-bean-poster.webp",
+    "url": "/__l5e/assets-v1/f8d14e26-d522-4d7b-a169-71bd881b4c40/linkbio-bean-poster.webp",
+    "size": 9950,
+    "content_type": "image/webp",
+    "sha256": "9c31df2bd4d8a54a08a788d62c9af48104a79058ec321b92ba9ff754864871a5"
+  },
+  {
+    "pointer": "src/assets/digital-preview/linkbio-beans-to-cup.mp4.asset.json",
+    "filename": "linkbio-beans-to-cup.mp4",
+    "source_url": "/__l5e/assets-v1/acc63243-d24a-43df-915d-df069520fa87/linkbio-beans-to-cup.mp4",
+    "url": "/__l5e/assets-v1/acc63243-d24a-43df-915d-df069520fa87/linkbio-beans-to-cup.mp4",
+    "size": 404677,
+    "content_type": "video/mp4",
+    "sha256": "89b4edec26d0590b0f869182cb6ac3eee68ac44c67fe7fa29ffe6c6b118652e2"
+  },
+  {
+    "pointer": "src/assets/digital-preview/linkbio-cover.webp.asset.json",
+    "filename": "linkbio-cover.webp",
+    "source_url": "/__l5e/assets-v1/a692d4c7-6334-45ca-a175-fe63671384ad/linkbio-cover.webp",
+    "url": "/__l5e/assets-v1/a692d4c7-6334-45ca-a175-fe63671384ad/linkbio-cover.webp",
+    "size": 44190,
+    "content_type": "image/webp",
+    "sha256": "5a54060ccb0ad447084c2f93b607625a22cd4469940dd760a89e4aac9219bf62"
+  },
+  {
+    "pointer": "src/assets/digital-preview/linkbio-cup-poster.webp.asset.json",
+    "filename": "linkbio-cup-poster.webp",
+    "source_url": "/__l5e/assets-v1/b65c9042-5d47-4caa-805d-680d54e1cddf/linkbio-cup-poster.webp",
+    "url": "/__l5e/assets-v1/b65c9042-5d47-4caa-805d-680d54e1cddf/linkbio-cup-poster.webp",
+    "size": 24102,
+    "content_type": "image/webp",
+    "sha256": "e1becbe4c6bff52b45e58bbe05676fbcfd7c889411fe4fd77fd51b5c15cf1cc7"
+  },
+  {
+    "pointer": "src/assets/digital-preview/linkbio-kentang.webp.asset.json",
+    "filename": "linkbio-kentang.webp",
+    "source_url": "/__l5e/assets-v1/21c4a115-aa99-4c7c-9289-b3653969a565/linkbio-kentang.webp",
+    "url": "/__l5e/assets-v1/21c4a115-aa99-4c7c-9289-b3653969a565/linkbio-kentang.webp",
+    "size": 22534,
+    "content_type": "image/webp",
+    "sha256": "784caabfd68a2a13b7e34bdc2fc5518dee04f9bb899378843184f50f905e6e25"
+  },
+  {
+    "pointer": "src/assets/digital-preview/linkbio-kopi.webp.asset.json",
+    "filename": "linkbio-kopi.webp",
+    "source_url": "/__l5e/assets-v1/5f6c66f6-d3d5-412e-a702-e8f728a505bb/linkbio-kopi.webp",
+    "url": "/__l5e/assets-v1/5f6c66f6-d3d5-412e-a702-e8f728a505bb/linkbio-kopi.webp",
+    "size": 19584,
+    "content_type": "image/webp",
+    "sha256": "be51d220b5fd956c0cec320c905fa228e065f0c1bb8f03d56512c3a0fc0dc753"
+  },
+  {
+    "pointer": "src/assets/digital-preview/linkbio-logo-kopi-karsa.webp.asset.json",
+    "filename": "linkbio-logo-kopi-karsa.webp",
+    "source_url": "/__l5e/assets-v1/a5e77470-1bbc-4a39-9bb8-d688c44f805d/linkbio-logo-kopi-karsa.webp",
+    "url": "/__l5e/assets-v1/a5e77470-1bbc-4a39-9bb8-d688c44f805d/linkbio-logo-kopi-karsa.webp",
+    "size": 17550,
+    "content_type": "image/webp",
+    "sha256": "ed77aebd2c49fdffcfe205d65a9d7fba0a231cb349b6ef39d8f7545455cfb795"
+  },
+  {
+    "pointer": "src/assets/digital-preview/linkbio-roti.webp.asset.json",
+    "filename": "linkbio-roti.webp",
+    "source_url": "/__l5e/assets-v1/a6514787-6b25-417c-bf5d-28ddfef63803/linkbio-roti.webp",
+    "url": "/__l5e/assets-v1/a6514787-6b25-417c-bf5d-28ddfef63803/linkbio-roti.webp",
+    "size": 30724,
+    "content_type": "image/webp",
+    "sha256": "931c2c657033edb8a52151e633e76b2caa2857ecfc2974bbb9dc4c2629ef5434"
+  },
+  {
+    "pointer": "src/assets/digital-preview/menu-pdf-cover.webp.asset.json",
+    "filename": "menu-pdf-cover.webp",
+    "source_url": "/__l5e/assets-v1/a5c2a59e-bd98-4bf6-979b-b5d1a9313dec/menu-pdf-cover.webp",
+    "url": "/__l5e/assets-v1/a5c2a59e-bd98-4bf6-979b-b5d1a9313dec/menu-pdf-cover.webp",
+    "size": 34142,
+    "content_type": "image/webp",
+    "sha256": "052ce4fe8468052e108256eefb6f71586d01faedaa7889eca65b8f7d24e9c7bb"
+  },
+  {
+    "pointer": "src/assets/digital-preview/menu-pdf-page-1.webp.asset.json",
+    "filename": "menu-pdf-page-1.webp",
+    "source_url": "/__l5e/assets-v1/ef3b2702-3078-4c18-a408-5cf3229c742c/menu-pdf-page-1.webp",
+    "url": "/__l5e/assets-v1/ef3b2702-3078-4c18-a408-5cf3229c742c/menu-pdf-page-1.webp",
+    "size": 202026,
+    "content_type": "image/webp",
+    "sha256": "66fbe22d7319258a237f19c36e12257d16efa612326cb3b13154f92b87ed3a4f"
+  },
+  {
+    "pointer": "src/assets/digital-preview/menu-pdf-page-2.webp.asset.json",
+    "filename": "menu-pdf-page-2.webp",
+    "source_url": "/__l5e/assets-v1/d4101f43-e404-4370-a81e-0090fd428dc2/menu-pdf-page-2.webp",
+    "url": "/__l5e/assets-v1/d4101f43-e404-4370-a81e-0090fd428dc2/menu-pdf-page-2.webp",
+    "size": 251932,
+    "content_type": "image/webp",
+    "sha256": "760955a13c756dfbc0b67ea7beb0a306f6985c5542244712899d103cd67cf325"
+  },
+  {
+    "pointer": "src/assets/digital-preview/menu-pdf-page-3.webp.asset.json",
+    "filename": "menu-pdf-page-3.webp",
+    "source_url": "/__l5e/assets-v1/f89962e4-23df-4048-94ef-8ea5d7fad0a5/menu-pdf-page-3.webp",
+    "url": "/__l5e/assets-v1/f89962e4-23df-4048-94ef-8ea5d7fad0a5/menu-pdf-page-3.webp",
+    "size": 217830,
+    "content_type": "image/webp",
+    "sha256": "514991831d0915610baa6315014e02f9df99720085c52fd677cc4ef6b4049483"
+  },
+  {
+    "pointer": "src/assets/digital-preview/menu-pdf-page-4.webp.asset.json",
+    "filename": "menu-pdf-page-4.webp",
+    "source_url": "/__l5e/assets-v1/1c1f4609-0e2d-4bd8-afe1-650d7501ed1b/menu-pdf-page-4.webp",
+    "url": "/__l5e/assets-v1/1c1f4609-0e2d-4bd8-afe1-650d7501ed1b/menu-pdf-page-4.webp",
+    "size": 187522,
+    "content_type": "image/webp",
+    "sha256": "681f1be6165925a09ba7bb1f7d82de5ac8bc7a2133e83955c5d3597e389afc0a"
+  },
+  {
+    "pointer": "src/assets/digital-preview/menu-pdf-thumb-2.webp.asset.json",
+    "filename": "menu-pdf-thumb-2.webp",
+    "source_url": "/__l5e/assets-v1/5a903de1-bdd8-434d-a9bb-4e1e2e03f200/menu-pdf-thumb-2.webp",
+    "url": "/__l5e/assets-v1/5a903de1-bdd8-434d-a9bb-4e1e2e03f200/menu-pdf-thumb-2.webp",
+    "size": 41388,
+    "content_type": "image/webp",
+    "sha256": "e30fdcde33a92421aed1e8965ddb1e94412add9b20b50167248ed2e5811a6457"
+  },
+  {
+    "pointer": "src/assets/digital-preview/menu-pdf-thumb-3.webp.asset.json",
+    "filename": "menu-pdf-thumb-3.webp",
+    "source_url": "/__l5e/assets-v1/438c053a-a6b0-4fa4-9023-288b884c7b70/menu-pdf-thumb-3.webp",
+    "url": "/__l5e/assets-v1/438c053a-a6b0-4fa4-9023-288b884c7b70/menu-pdf-thumb-3.webp",
+    "size": 38312,
+    "content_type": "image/webp",
+    "sha256": "4588e3e5a5009f9d53d32172d79f3375fdc11d06245a1d1cb0b94f40ab1174b0"
+  },
+  {
+    "pointer": "src/assets/digital-preview/preview-card-link-bio.webp.asset.json",
+    "filename": "preview-card-link-bio.webp",
+    "source_url": "/__l5e/assets-v1/313657f1-edf5-4215-b772-1eb077939b38/preview-card-link-bio.webp",
+    "url": "/__l5e/assets-v1/313657f1-edf5-4215-b772-1eb077939b38/preview-card-link-bio.webp",
+    "size": 19756,
+    "content_type": "image/webp",
+    "sha256": "07aa0c0ed929429b2cf80a88aa937e067a380e895d2984136ac1e35af03e244a"
+  },
+  {
+    "pointer": "src/assets/digital-preview/preview-card-menu-digital.webp.asset.json",
+    "filename": "preview-card-menu-digital.webp",
+    "source_url": "/__l5e/assets-v1/493ffc9e-d192-439a-bf61-a9ea5d60f937/preview-card-menu-digital.webp",
+    "url": "/__l5e/assets-v1/493ffc9e-d192-439a-bf61-a9ea5d60f937/preview-card-menu-digital.webp",
+    "size": 23322,
+    "content_type": "image/webp",
+    "sha256": "4d2f6ee68f27e27a2d4a68e0a26ba8abc1c9fb05e67f43d1b8190671b8f992f4"
+  },
+  {
+    "pointer": "src/assets/digital-preview/preview-card-menu-pdf.webp.asset.json",
+    "filename": "preview-card-menu-pdf.webp",
+    "source_url": "/__l5e/assets-v1/f5c1488e-b4a3-42cc-b624-53fa70ca9bb8/preview-card-menu-pdf.webp",
+    "url": "/__l5e/assets-v1/f5c1488e-b4a3-42cc-b624-53fa70ca9bb8/preview-card-menu-pdf.webp",
+    "size": 24342,
+    "content_type": "image/webp",
+    "sha256": "d02beaf474d3ea8f253e85b0d37d5da1a059fed43e038840360500d209842f19"
+  }
+]
