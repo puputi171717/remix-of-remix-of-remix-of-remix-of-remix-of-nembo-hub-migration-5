@@ -1,31 +1,26 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { resolveClientPlan } from './client-plan-recovery.server';
 
-describe('client page survives remix', () => {
-  for (const state of ['empty', 'unavailable'] as const) {
-    it(`retains approved hotel totals when Cloud is ${state}`, async () => {
-      const result = await resolveClientPlan('171819', async () => {
-        if (state === 'unavailable') throw new Error('Missing configuration or table');
-        return null;
-      });
-      expect(result.clientPackage?.options?.map(option => option.total)).toEqual([276005750, 317275858, 438667500]);
-      expect(result.plan?.payment?.dpPercent).toBe(50);
-      expect(result.plan?.payment?.balanceDue).toBe('H-3 acara');
-      expect(result.plan?.bonus?.find(bonus => bonus.id === 'merchandise-garut')?.packagesPerPerson).toBe(1);
-    });
-  }
-  it('does not replace a deliberately saved newer quote', async () => {
-    const saved = { id: 'new', name: 'Revisi', client: 'Elnusa', pax: 150, total: 300000000, facilities: [] };
-    expect((await resolveClientPlan('171819', async () => saved)).clientPackage).toEqual(saved);
+describe('bundled client offer', () => {
+  it('opens the approved hotel totals with the right code', () => {
+    const result = resolveClientPlan('171819');
+    expect(result.clientPackage?.options?.map(option => option.total)).toEqual([276005750, 317275858, 438667500]);
+    expect(result.plan?.payment?.dpPercent).toBe(50);
+    expect(result.plan?.payment?.balanceDue).toBe('H-3 acara');
+    expect(result.plan?.bonus?.find(bonus => bonus.id === 'merchandise-garut')?.packagesPerPerson).toBe(1);
   });
-  it('never grants bundled client content for a wrong code', async () => {
-    expect(await resolveClientPlan('wrong', async () => null)).toEqual({ plan: null, clientPackage: null });
-    await expect(resolveClientPlan('wrong', async () => { throw new Error('Missing table'); })).rejects.toThrow('Paket belum dapat dibuka.');
+  it('never opens the offer for a wrong code', () => {
+    expect(resolveClientPlan('wrong')).toEqual({ plan: null, clientPackage: null });
   });
-  it('isolates the stored snapshot from changes to an earlier response', async () => {
-    const first = await resolveClientPlan('171819', async () => null);
-    if (!first.clientPackage) throw new Error('Expected snapshot');
+  it('isolates the bundled offer from changes to an earlier response', () => {
+    const first = resolveClientPlan('171819');
+    if (!first.clientPackage) throw new Error('Expected offer');
     first.clientPackage.total = 0;
-    expect((await resolveClientPlan('171819', async () => null)).clientPackage?.total).toBe(276005750);
+    expect(resolveClientPlan('171819').clientPackage?.total).toBe(276005750);
+  });
+  it('does not read client offers from the database', () => {
+    const source = readFileSync('src/lib/travel-plan.functions.ts', 'utf8');
+    expect(source).not.toMatch(/team_client_packages|open_team_client_package/);
   });
 });

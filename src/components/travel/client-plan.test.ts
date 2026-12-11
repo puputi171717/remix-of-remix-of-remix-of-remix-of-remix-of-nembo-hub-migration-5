@@ -5,7 +5,6 @@ import { describe, expect, it } from "vitest";
 // Itemized costs, bus unit prices, the management fee, and the price math live in the team workspace.
 const clientPage = readFileSync(`${process.cwd()}/src/components/travel/client-plan.tsx`, "utf8");
 const planCopy = readFileSync(`${process.cwd()}/src/lib/travel-plan-access.server.ts`, "utf8");
-const teamCalculator = readFileSync(`${process.cwd()}/src/components/team/team-travel-calculator.tsx`, "utf8");
 
 describe("halaman klien Tour & Travel hanya menampilkan harga total", () => {
   it("tidak menampilkan rincian perhitungan harga", () => {
@@ -30,13 +29,5 @@ describe("halaman klien Tour & Travel hanya menampilkan harga total", () => {
   it("tidak menyebut vendor di halaman klien karena layanan disediakan Nempo sendiri", () => {
     expect(clientPage.toLowerCase()).not.toContain("vendor");
     expect(planCopy.toLowerCase()).not.toContain("vendor");
-  });
-
-  it("perhitungan detail tetap ada di ruang kerja tim", () => {
-    expect(teamCalculator).toContain("Rincian harga dasar");
-    expect(teamCalculator).toContain("Mark up");
-    expect(teamCalculator).toContain("Keuntungan");
-    expect(teamCalculator).toContain("Penggajian tim tour leader");
-    expect(teamCalculator).toContain("lineTotal(");
   });
 });

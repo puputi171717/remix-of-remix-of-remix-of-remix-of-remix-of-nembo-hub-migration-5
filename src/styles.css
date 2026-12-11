@@ -1,6 +1,5 @@
 @import "tailwindcss" source(none);
 @source "../src";
-@source not "./apps/cms";
 @import "tw-animate-css";
 @import "./styles/momen-grup.css";
 @import "./styles/momen-organisasi.css";

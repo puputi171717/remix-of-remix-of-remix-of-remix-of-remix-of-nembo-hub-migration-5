@@ -1,6 +1,6 @@
 import type { ClientPackage } from './client-package';
 
-/** Last owner-approved client offer; no internal prices or account data. Database offers take precedence. */
+/** Last owner-approved client offer; no internal prices or account data. Bundled with the site; not read from the database. */
 export const clientHotelRecovery: ClientPackage = {
   "id": "d10b8c1c-8b68-4556-b94c-351c3864909c",
   "name": "Raker Elnusa · 3 pilihan hotel",

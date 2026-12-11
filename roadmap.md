@@ -167,3 +167,9 @@
 - [x] Kotak Paket Digital Usahamu dipadatkan: tinggi bagian di HP 1029px -> 798px, kartu 575px, teks tetap terbaca dan harga/tombol sejajar di tiga kartu.
 - [x] Tambahkan file preview ke arsip cadangan media: 61 berkas tercatat (termasuk 42 media preview) di `src/data/media-archive.json`, seed pemulihan, dan tabel `media_archive`.
 - [ ] Snapshot struktur database tidak lagi menampilkan trigger `on_auth_user_confirmed_grant_admin` (pemberian peran admin otomatis); belum dipastikan apakah trigger hilang di proyek ini atau hanya tak terlihat oleh sesi sandbox. Periksa saat membuat akun admin.
+
+## Penghapusan admin (11 Des 2026)
+- [x] Hapus admin CMS (kode `src/apps/cms`, akun admin bawaan) dan tanam penawaran klien Tour & Travel di situs tanpa database.
+- [x] Hapus halaman Nempo Team (/team) beserta kode dan tesnya (pilihan pemilik); alamat /team kini 404.
+- [ ] Tabel database admin/tim yang kosong belum dihapus; menunggu keputusan pemilik.
+- [ ] 4 tes gagal sejak remix (bukan dari penghapusan admin): pengunjung masih bisa membuka `site_settings` dan `team_private_details` (tabel kosong), 64 pointer media masih menunjuk penyimpanan proyek lama, dan catatan aturan formulir komunitas belum memuat "Public Relation".

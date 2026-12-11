@@ -17,7 +17,6 @@ describe("App routing", () => {
   it("does not register a CMS entry in the public route tree", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     const ids = Object.keys(router.routesById);
-    expect(ids.some((id) => /^\/(admin|cms)(\/|$)/.test(id))).toBe(false);
-    expect(router.matchRoutes('/team').at(-1)?.routeId).toBe('/team');
+    expect(ids.some((id) => /^\/(admin|cms|team)(\/|$)/.test(id))).toBe(false);
   });
 });

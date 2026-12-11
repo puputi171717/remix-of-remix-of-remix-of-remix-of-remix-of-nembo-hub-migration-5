@@ -10,8 +10,11 @@ describe('separate admin site', () => {
     expect(isRetiredAdminPath('/cms')).toBe(true);
     expect(isRetiredAdminPath('/cms/login')).toBe(true);
   });
-  it('keeps team and digital previews available', () => {
-    for (const path of ['/', '/team', '/preview/link-bio', '/preview/menu-digital', '/preview/menu-pdf']) {
+  it('retires the removed team workspace', () => {
+    expect(isRetiredAdminPath('/team')).toBe(true);
+  });
+  it('keeps the home page and digital previews available', () => {
+    for (const path of ['/', '/preview/link-bio', '/preview/menu-digital', '/preview/menu-pdf']) {
       expect(isRetiredAdminPath(path)).toBe(false);
     }
   });
