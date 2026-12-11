@@ -1,27 +1,5 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": [
-    {
-      "idx": 0,
-      "version": "7",
-      "when": 1797002376415,
-      "tag": "0000_nempo_tables",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1797002440685,
-      "tag": "0001_nempo_functions",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1797002564287,
-      "tag": "0002_nempo_access_rules",
-      "breakpoints": true
-    }
-  ]
+  "entries": []
 }
