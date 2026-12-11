@@ -12,6 +12,7 @@
 - [ ] Akun admin dan tim belum dibuat di proyek ini; alur masuk admin/tim belum diuji.
 
 ## Current requests
+- [x] 11 Des 2026: Hapus dua berkas yang tidak dipakai situs setelah pemeriksaan rujukan: PDF proposal Midnight Mystery dan video nail art; mengurangi berkas sekitar 4,4 MB tanpa mengubah halaman.
 - [x] 11 Des 2026: Kecilkan berkas gambar, audio, dan video yang berat: audio 128 kbps tanpa sampul, gambar >60KB dipadatkan, video yearbook CRF30; public 55MB -> 44MB.
 - [x] 11 Des 2026: Perbaiki halaman Nempo Community yang masih berantakan: latar bagian dibuat menyambung (gradasi, tidak ada garis krem mendadak), jarak antar bagian diperketat, slider kegiatan diperkecil, dan tombol mengambang hanya ikon di ponsel (170px -> 50px).
 - [x] 11 Des 2026: 64 penunjuk gambar arsip (menunjuk penyimpanan proyek lama, tidak dipakai kode) dan daftar arsip media dihapus; berkas gambar aslinya tetap di `src/assets/`. Seluruh 48 tabel database, fungsi, dan 4 folder berkas kosong dihapus; berkas skema/seed `database/` dan `scripts/external-db` yang tidak dipakai ikut dihapus.
