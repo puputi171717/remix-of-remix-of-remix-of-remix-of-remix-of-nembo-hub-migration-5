@@ -187,3 +187,5 @@
 ## Halaman komunitas (12 Des 2026)
 - [x] Ikon berang-berang di kartu "Siapa yang bisa daftar" diganti rusa.
 - [x] Banner atas halaman komunitas diringkas: satu kalimat, satu tombol, tanpa kotak angka dan label di atas foto.
+- [x] Teks berjalan halaman komunitas dipercantik: latar gradasi, huruf lebih besar dua warna, pemisah titik kecil (pemilik tidak mau ikon bintang), tepi memudar.
+- [x] Pilihan wilayah formulir komunitas: semua kota/kabupaten Jawa Barat.

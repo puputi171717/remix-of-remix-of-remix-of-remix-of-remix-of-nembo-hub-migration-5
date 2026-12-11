@@ -81,8 +81,36 @@ export const careerLevels: readonly CareerLevel[] = [
 export const careerNote =
   "Kenaikan jenjang dinilai dari keaktifan, tanggung jawab, dan kerja sama tim—bukan hanya lamanya bergabung.";
 
-/** Wilayah komunitas yang dapat dipilih saat mendaftar. */
-export const regionOptions = ["Bandung", "Bogor", "Tasikmalaya", "Sumedang", "Sukabumi", "Cianjur"] as const;
+/** Wilayah komunitas yang dapat dipilih saat mendaftar: seluruh 27 kota dan kabupaten di Jawa Barat. */
+export const regionOptions = [
+  "Kota Bandung",
+  "Kabupaten Bandung",
+  "Kabupaten Bandung Barat",
+  "Kota Banjar",
+  "Kota Bekasi",
+  "Kabupaten Bekasi",
+  "Kota Bogor",
+  "Kabupaten Bogor",
+  "Kabupaten Ciamis",
+  "Kabupaten Cianjur",
+  "Kota Cimahi",
+  "Kota Cirebon",
+  "Kabupaten Cirebon",
+  "Kota Depok",
+  "Kabupaten Garut",
+  "Kabupaten Indramayu",
+  "Kabupaten Karawang",
+  "Kabupaten Kuningan",
+  "Kabupaten Majalengka",
+  "Kabupaten Pangandaran",
+  "Kabupaten Purwakarta",
+  "Kabupaten Subang",
+  "Kota Sukabumi",
+  "Kabupaten Sukabumi",
+  "Kabupaten Sumedang",
+  "Kota Tasikmalaya",
+  "Kabupaten Tasikmalaya",
+] as const;
 
 /** Pilihan hobi; "Lainnya" diisi manual. */
 export const hobbyOptions = ["Tari", "Bernyanyi", "Musik", "Lainnya"] as const;

@@ -253,15 +253,21 @@ export default function KomunitasPage() {
         </section>
 
         {/* ===== MARQUEE ===== */}
-        <div className="overflow-hidden border-b border-[#e3dcd3] bg-[#39205f] py-3.5">
-          <div className="flex w-max animate-[komunitas-marquee_28s_linear_infinite] items-center gap-8">
+        <div
+          aria-hidden
+          className="overflow-hidden bg-gradient-to-r from-[#39205f] via-[#5b2a86] to-[#a62f78] py-4 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] sm:py-5"
+        >
+          <div className="flex w-max animate-[komunitas-marquee_32s_linear_infinite] items-center hover:[animation-play-state:paused] motion-reduce:animate-none">
             {[...marqueeWords, ...marqueeWords].map((word, i) => (
-              <span
-                key={`${word}-${i}`}
-                className="flex items-center gap-8 text-sm font-bold uppercase tracking-[0.22em] text-white/80"
-              >
-                {word}
-                <span className="h-1.5 w-1.5 rounded-full bg-[#d85da4]" />
+              <span key={`${word}-${i}`} className="flex items-center gap-6 pr-6 sm:gap-8 sm:pr-8">
+                <span
+                  className={`whitespace-nowrap text-lg font-black tracking-[-0.02em] sm:text-2xl ${
+                    i % 2 === 0 ? "text-white" : "text-[#f7b8dc]"
+                  }`}
+                >
+                  {word}
+                </span>
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white/45 sm:h-2 sm:w-2" />
               </span>
             ))}
           </div>

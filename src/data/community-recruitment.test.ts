@@ -38,11 +38,15 @@ describe("formulir recruitment", () => {
   it("memetakan kategori pendaftar SMK, Kuliah, dan Fresh graduate ke nilai arsip yang tetap kompatibel", () => {
     expect(originOptions.map((value) => originLabels[value])).toEqual(["SMK", "Kuliah", "Fresh graduate"]);
   });
-  it("menawarkan enam wilayah sesuai permintaan", () => {
-    expect([...regionOptions]).toEqual(["Bandung", "Bogor", "Tasikmalaya", "Sumedang", "Sukabumi", "Cianjur"]);
+  it("menawarkan semua 27 kota dan kabupaten Jawa Barat", () => {
+    expect(regionOptions).toHaveLength(27);
+    expect(new Set(regionOptions).size).toBe(27);
+    expect(regionOptions.filter((r) => r.startsWith("Kota "))).toHaveLength(9);
+    expect(regionOptions.filter((r) => r.startsWith("Kabupaten "))).toHaveLength(18);
+    expect(regionOptions).toEqual(expect.arrayContaining(["Kabupaten Garut", "Kota Bandung", "Kota Depok", "Kabupaten Pangandaran"]));
   });
 
-  it.each(["Bandung", "Bogor", "Tasikmalaya", "Sumedang", "Sukabumi", "Cianjur"])("meneruskan wilayah %s ke pesan pendaftaran WhatsApp", (region) => {
+  it.each([...regionOptions])("meneruskan wilayah %s ke pesan pendaftaran WhatsApp", (region) => {
     const url = new URL(applicationWaUrl({ ...sample, region }));
     expect(url.searchParams.get("text")?.split("\n")).toContain(`Wilayah Nempo Community: ${region}`);
   });
