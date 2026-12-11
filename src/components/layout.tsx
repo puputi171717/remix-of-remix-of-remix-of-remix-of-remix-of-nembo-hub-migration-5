@@ -11,6 +11,7 @@ import { GREET_MSG, botReply, type ChatMsg } from "@/data/buddy-chat";
 import { tampilkanRusa } from "@/lib/deer-visibility";
 import { isDeerLove, setDeerLove, subscribeDeerLove } from "@/lib/deer-love";
 import { InstallAppBanner } from "@/components/install-app-banner";
+import { NempoRegionName } from "@/components/nempo-region-name";
 
 import { BookOpenText } from "lucide-react";
 
@@ -485,7 +486,7 @@ export function Layout({ children, hideBottomNav, minimalChrome }: { children: R
                   lineHeight: 1.1,
                   whiteSpace: "nowrap",
                 }}>
-                  Nempo.id
+                  {location === "/" ? <NempoRegionName /> : "Nempo.id"}
                 </span>
                 <span style={{
                   fontFamily: "'Plus Jakarta Sans','Inter',sans-serif",

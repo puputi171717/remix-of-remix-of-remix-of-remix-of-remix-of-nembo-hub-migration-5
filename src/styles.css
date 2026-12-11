@@ -3008,3 +3008,8 @@ html, body, #root {
 .public-menu-preview .text-pv-menu-red { color: var(--pv-menu-red); }
 .public-menu-preview .bg-pv-menu-red { background-color: var(--pv-menu-red); color: var(--pv-menu-paper); }
 .public-menu-preview .bg-pv-menu-ink\/85 { background-color: color-mix(in oklab, var(--pv-menu-ink) 85%, transparent); }
+
+@keyframes nempo-region-in {
+  from { opacity: 0; transform: translateY(0.45em); }
+  to { opacity: 1; transform: translateY(0); }
+}
