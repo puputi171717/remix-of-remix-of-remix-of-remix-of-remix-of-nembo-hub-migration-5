@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { applicationWaUrl, buildApplicationMessage, careerLevels, careerNote, certificateMinimumActiveMonths, interestOptions, originOptions, originLabels, closedRegions, openRegions, regionOptions } from "./community-recruitment";
+import { applicationWaUrl, buildApplicationMessage, careerLevels, careerNote, certificateMinimumActiveMonths, interestOptions, originOptions, originLabels, closedRegions, openRegions, regionOptions, socialPlatforms, normalizeSocialHandle } from "./community-recruitment";
 import { NEMPO_WA_URL } from "../lib/contact";
 
 const sample = {
@@ -123,5 +123,26 @@ describe("formulir recruitment", () => {
     expect(src).toContain("applicationWaUrl");
     expect(src).toContain("window.open(");
     expect(src).toContain("Kirim pendaftaran ke WhatsApp");
+  });
+});
+
+describe("nama akun media sosial pendaftar", () => {
+  it("hanya menawarkan Instagram atau TikTok", () => {
+    expect([...socialPlatforms]).toEqual(["Instagram", "TikTok"]);
+  });
+
+  it.each([...socialPlatforms])("menulis akun %s di pesan WhatsApp dengan satu @", (platform) => {
+    const message = buildApplicationMessage({ ...sample, social_platform: platform, social_handle: " @@asep.motret " });
+    expect(message).toContain(`${platform}: @asep.motret`);
+  });
+
+  it("membuang spasi dan @ di depan nama akun", () => {
+    expect(normalizeSocialHandle(" @asep motret ")).toBe("asepmotret");
+  });
+
+  it("tidak menulis baris medsos kalau nama akun kosong", () => {
+    const message = buildApplicationMessage({ ...sample, social_platform: "TikTok", social_handle: " @ " });
+    expect(message).not.toContain("TikTok:");
+    expect(message).not.toContain("Instagram:");
   });
 });

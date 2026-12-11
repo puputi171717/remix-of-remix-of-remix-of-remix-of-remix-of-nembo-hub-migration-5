@@ -113,10 +113,20 @@ export const regionOptions = [...openRegions, ...closedRegions] as const;
 /** Pilihan hobi; "Lainnya" diisi manual. */
 export const hobbyOptions = ["Tari", "Bernyanyi", "Musik", "Lainnya"] as const;
 
+/** Media sosial yang bisa dipilih pendaftar untuk nama akunnya. */
+export const socialPlatforms = ["Instagram", "TikTok"] as const;
+
+/** Nama akun tanpa spasi dan tanpa "@" di depan, supaya penulisannya seragam. */
+export function normalizeSocialHandle(handle: string) {
+  return handle.trim().replace(/^@+/, "").replace(/\s+/g, "");
+}
+
 export type CommunityApplication = {
   full_name: string;
   email: string;
   whatsapp: string;
+  social_platform?: string;
+  social_handle?: string;
   interest: string;
   origin_type: string;
   region?: string;
@@ -133,6 +143,9 @@ export function buildApplicationMessage(app: CommunityApplication) {
     `Nama: ${app.full_name}`,
     `WhatsApp: ${app.whatsapp}`,
     `Email: ${app.email}`,
+    ...(app.social_handle && normalizeSocialHandle(app.social_handle)
+      ? [`${app.social_platform || socialPlatforms[0]}: @${normalizeSocialHandle(app.social_handle)}`]
+      : []),
     ...(app.region ? [`Wilayah Nempo Community: ${app.region}`] : []),
     `Asal: ${originOptions.includes(app.origin_type as (typeof originOptions)[number]) ? originLabels[app.origin_type as (typeof originOptions)[number]] : app.origin_type}${app.origin_name ? ` — ${app.origin_name}` : ""}`,
     `Minat: ${app.interest}`,

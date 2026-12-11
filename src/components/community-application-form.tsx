@@ -2,7 +2,7 @@ import { useState } from "react";
 import { z } from "zod";
 import { CheckCircle2, MessageCircle, Send } from "lucide-react";
 import { NEMPO_WA_NUMBER } from "@/lib/contact";
-import { applicationWaUrl, hobbyOptions, interestOptions, originOptions, originLabels, closedRegions, openRegions } from "@/data/community-recruitment";
+import { applicationWaUrl, hobbyOptions, interestOptions, originOptions, originLabels, closedRegions, openRegions, socialPlatforms, normalizeSocialHandle } from "@/data/community-recruitment";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from "@/components/ui/select";
 
@@ -21,6 +21,17 @@ const applicationSchema = z.object({
     .string()
     .trim()
     .regex(/^[0-9+\-\s]{9,16}$/, "Nomor WhatsApp belum benar"),
+  social_platform: z.enum(socialPlatforms),
+  social_handle: z
+    .string()
+    .transform(normalizeSocialHandle)
+    .pipe(
+      z
+        .string()
+        .min(2, "Isi nama akun medsosmu")
+        .max(30, "Nama akun maksimal 30 karakter")
+        .regex(/^[A-Za-z0-9._]+$/, "Nama akun hanya huruf, angka, titik, dan garis bawah"),
+    ),
   interest: z.string().min(1, "Pilih salah satu minat"),
   origin_type: z.string().min(1, "Pilih salah satu asal"),
   region: z.enum(openRegions).or(z.literal("")),
@@ -52,12 +63,14 @@ const applicationSchema = z.object({
   }
 });
 
-type ApplicationForm = z.infer<typeof applicationSchema>;
+type ApplicationForm = z.input<typeof applicationSchema>;
 
 const emptyForm: ApplicationForm = {
   full_name: "",
   email: "",
   whatsapp: "",
+  social_platform: "Instagram",
+  social_handle: "",
   interest: "",
   origin_type: "",
   region: "",
@@ -214,6 +227,58 @@ export function CommunityApplicationForm() {
               {errors.email && (
                 <p className="mt-1.5 text-xs font-semibold text-[#c2274f]">
                   {errors.email}
+                </p>
+              )}
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="social_handle" className={labelClass}>
+                Nama akun medsos
+              </label>
+              <div className="grid gap-2 sm:grid-cols-[auto_minmax(0,1fr)]">
+                <div role="radiogroup" aria-label="Pilih media sosial" className="grid grid-cols-2 gap-1 rounded-2xl bg-[#f1effa] p-1">
+                  {socialPlatforms.map((platform) => {
+                    const active = form.social_platform === platform;
+                    return (
+                      <button
+                        key={platform}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => updateField("social_platform", platform)}
+                        className={
+                          "rounded-xl px-4 py-2.5 text-xs font-bold transition " +
+                          (active
+                            ? "bg-[#a62f78] text-white shadow-sm"
+                            : "text-[#5f5578] hover:bg-white/70")
+                        }
+                      >
+                        {platform}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="relative">
+                  <span aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-bold text-[#a8a6c2]">
+                    @
+                  </span>
+                  <input
+                    id="social_handle"
+                    type="text"
+                    inputMode="text"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    value={form.social_handle}
+                    onChange={(e) => updateField("social_handle", e.target.value)}
+                    placeholder={`nama akun ${form.social_platform}`}
+                    className={inputClass + " pl-9"}
+                    maxLength={31}
+                  />
+                </div>
+              </div>
+              {errors.social_handle && (
+                <p className="mt-1.5 text-xs font-semibold text-[#c2274f]">
+                  {errors.social_handle}
                 </p>
               )}
             </div>
