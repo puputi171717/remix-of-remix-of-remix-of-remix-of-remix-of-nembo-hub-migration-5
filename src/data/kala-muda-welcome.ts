@@ -21,8 +21,8 @@ export interface KalaMudaWelcomeSlide {
 export const KALA_MUDA_WELCOME_SLIDE: KalaMudaWelcomeSlide = {
   kind: "welcome-video",
   title: "Ayo gabung komunitas anak muda",
-  description: "Kumpul, berkarya, dan tumbuh bareng Nempo Community — komunitas anak muda Garut.",
-  label: "KOMUNITAS ANAK MUDA GARUT",
+  description: "Kumpul, berkarya, dan tumbuh bareng Nempo Community — komunitas anak muda Jawa Barat.",
+  label: "KOMUNITAS ANAK MUDA JAWA BARAT",
   cta: "Gabung sekarang",
   href: "/recruitment",
   instagramHandle: "nempo.id",

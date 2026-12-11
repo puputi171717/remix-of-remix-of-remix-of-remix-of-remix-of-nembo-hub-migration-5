@@ -107,8 +107,8 @@ type HeroSlide = HeroBanner | DigitalServiceHero | KalaMudaHero | WelcomeHero;
 const kalaMudaSlide: KalaMudaHero = {
   kind: "kala-muda",
   title: "Temui ruangmu di Nempo Community",
-  description: "Komunitas anak muda Garut untuk berkarya, berbagi cerita, dan tumbuh bersama.",
-  label: "KOMUNITAS ANAK MUDA GARUT",
+  description: "Komunitas anak muda Jawa Barat untuk berkarya, berbagi cerita, dan tumbuh bersama.",
+  label: "KOMUNITAS ANAK MUDA JAWA BARAT",
   link: "/komunitas",
   image: kalaMudaHeroImage,
 };
@@ -722,7 +722,7 @@ export default function Home() {
                   <>
                     <img
                       src={slide.image}
-                      alt="Nempo Community, komunitas anak muda Garut"
+                      alt="Nempo Community, komunitas anak muda Jawa Barat"
                       width={1280}
                       height={720}
                       loading={isActive ? "eager" : "lazy"}
