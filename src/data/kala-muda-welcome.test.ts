@@ -10,6 +10,10 @@ describe("Beranda carousel welcome video slide", () => {
     expect(KALA_MUDA_WELCOME_SLIDE.label.trim().length).toBeGreaterThan(0);
   });
 
+  it("shows the regions that are open for registration", () => {
+    expect([...KALA_MUDA_WELCOME_SLIDE.regions]).toEqual(["Bandung", "Garut", "Tasikmalaya", "Bogor"]);
+  });
+
   it("sends the call to action to the recruitment page without moving the whole card", () => {
     expect(KALA_MUDA_WELCOME_SLIDE.href).toBe("/recruitment");
     expect(KALA_MUDA_WELCOME_SLIDE.link).toBe("");

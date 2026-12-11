@@ -734,8 +734,8 @@ export default function Home() {
                         className="pointer-events-none absolute inset-0"
                         style={{
                           background: isActive
-                            ? "linear-gradient(90deg, rgba(4,30,67,.9) 0%, rgba(5,59,120,.6) 38%, rgba(5,59,120,.1) 78%, transparent 100%), linear-gradient(0deg, rgba(4,30,67,.5) 0%, transparent 45%)"
-                            : "linear-gradient(90deg, rgba(4,30,67,.25), transparent 65%)",
+                            ? "linear-gradient(90deg, rgba(45,22,82,.94) 0%, rgba(91,42,134,.78) 34%, rgba(166,47,120,.28) 68%, transparent 100%), linear-gradient(0deg, rgba(45,22,82,.55) 0%, transparent 50%)"
+                            : "linear-gradient(90deg, rgba(45,22,82,.3), transparent 65%)",
                         }}
                       />
                   </>
@@ -810,23 +810,44 @@ export default function Home() {
                     </a>
                   </div>
                   <div className="max-w-[480px]">
-                    <p className="mb-2 flex items-center gap-1.5 text-[10px] md:text-[11px] font-bold text-white/75">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#ffc300]" aria-hidden="true" />
-                      {copy.place}
-                    </p>
+                    {isWelcomeVideo ? (
+                      <p className="mb-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-extrabold tracking-[0.12em] text-white ring-1 ring-white/25 backdrop-blur-sm md:text-[11px]">
+                        <span className="relative flex h-2 w-2" aria-hidden="true">
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#7dffb0] opacity-70 motion-reduce:animate-none" />
+                          <span className="relative inline-flex h-2 w-2 rounded-full bg-[#4ade80]" />
+                        </span>
+                        {copy.place}
+                      </p>
+                    ) : (
+                      <p className="mb-2 flex items-center gap-1.5 text-[10px] md:text-[11px] font-bold text-white/75">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#ffc300]" aria-hidden="true" />
+                        {copy.place}
+                      </p>
+                    )}
                     <h2 className="max-w-[440px] text-balance text-[20px] min-[400px]:text-[22px] md:text-[26px] lg:text-[36px] font-black leading-[1.06] tracking-[-0.045em] text-white">
                       {copy.title}
                     </h2>
                     <p className="mt-2 max-w-[390px] text-[11px] md:text-[13px] leading-relaxed text-white/80">
                       {copy.description}
                     </p>
+                    {isWelcomeVideo && (
+                      <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Wilayah yang dibuka">
+                        {slide.regions.map((region) => (
+                          <li key={region} className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold text-white ring-1 ring-white/20 md:text-[11px]">
+                            {region}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                     <Link
                       href={copy.href}
                       onClick={(event) => event.stopPropagation()}
-                      className="mt-3 inline-flex self-start shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[10px] md:text-[11px] font-extrabold text-slate-900 shadow-xl shadow-black/15"
+                      className={isWelcomeVideo
+                        ? "mt-3 inline-flex self-start shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-[#ffc300] px-4 py-2.5 text-[11px] md:text-[13px] font-extrabold text-[#2d1652] shadow-xl shadow-black/25 transition-transform hover:-translate-y-0.5"
+                        : "mt-3 inline-flex self-start shrink-0 whitespace-nowrap items-center gap-2 rounded-full bg-white px-3.5 py-2 text-[10px] md:text-[11px] font-extrabold text-slate-900 shadow-xl shadow-black/15"}
                     >
                       {copy.cta}
-                      <ArrowRight className="h-3.5 w-3.5 text-[#0194f3]" />
+                      <ArrowRight className={isWelcomeVideo ? "h-3.5 w-3.5" : "h-3.5 w-3.5 text-[#0194f3]"} />
                     </Link>
                   </div>
                 </div>

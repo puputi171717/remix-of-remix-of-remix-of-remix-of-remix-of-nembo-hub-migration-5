@@ -1,3 +1,4 @@
+import { openRegions } from "@/data/community-recruitment";
 import welcomeVideoPosterUrl from "@/assets/videos/kala-muda-welcome-poster.webp";
 
 /**
@@ -10,6 +11,8 @@ export interface KalaMudaWelcomeSlide {
   description: string;
   label: string;
   cta: string;
+  /** Wilayah yang sedang dibuka, tampil sebagai label kecil di banner. */
+  regions: readonly string[];
   /** Where the call-to-action button goes. */
   href: string;
   instagramHandle: string;
@@ -21,9 +24,10 @@ export interface KalaMudaWelcomeSlide {
 export const KALA_MUDA_WELCOME_SLIDE: KalaMudaWelcomeSlide = {
   kind: "welcome-video",
   title: "Ayo gabung komunitas anak muda",
-  description: "Kumpul, berkarya, dan tumbuh bareng Nempo Community — komunitas anak muda Jawa Barat.",
-  label: "KOMUNITAS ANAK MUDA JAWA BARAT",
-  cta: "Gabung sekarang",
+  description: "Daftar gratis ke komunitas anak muda Jawa Barat. Cuma 1 menit.",
+  label: "PENDAFTARAN DIBUKA",
+  cta: "Daftar sekarang",
+  regions: openRegions,
   href: "/recruitment",
   instagramHandle: "nempo.id",
   image: welcomeVideoPosterUrl,
