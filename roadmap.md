@@ -183,3 +183,7 @@
 - [x] Portofolio event: pemilik menyebut isinya link Instagram tertanam; cabut pembacaan database-nya.
 - [x] Lepas seluruh situs dari database (pilihan pemilik): banner, mitra, event, konten halaman dibaca dari isi tertanam saja.
 - [ ] Semua tabel sudah ditutup dan ditandai tidak dipakai, tetapi belum dihapus: izin "Execute backward incompatible database migrations" masih Never allow. Setelah pemilik mengubahnya, hapus tabel lalu rapikan seed dan `database/external`. Halaman `/backup` dan `backup.ts` sudah dihapus (11 Des 2026).
+
+## Halaman komunitas (12 Des 2026)
+- [x] Ikon berang-berang di kartu "Siapa yang bisa daftar" diganti rusa.
+- [x] Banner atas halaman komunitas diringkas: satu kalimat, satu tombol, tanpa kotak angka dan label di atas foto.

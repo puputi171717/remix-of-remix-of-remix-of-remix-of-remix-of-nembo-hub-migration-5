@@ -1,4 +1,4 @@
-import { OtterPeluk, otterPose } from "@/components/otter-mascot";
+import { DeerMascot, deerPose } from "@/components/deer-mascot";
 import { Layout } from "@/components/layout";
 import { SEO } from "@/components/seo";
 import { Link } from "@/lib/wouter";
@@ -33,7 +33,7 @@ import communityArtImage from "@/assets/komunitas-seni.jpg";
 import communityCreatorImage from "@/assets/komunitas-kreator.jpg";
 import communityWebImage from "@/assets/komunitas-webdev.jpg";
 import communityMarketingImage from "@/assets/komunitas-marketing.jpg";
-import { hobbyOptions, interestOptions, originOptions } from "@/data/community-recruitment";
+import { hobbyOptions, interestOptions } from "@/data/community-recruitment";
 import kegiatanDapoer from "@/assets/kalamuda-kegiatan-dapoer-nyunda.webp";
 import kegiatanMakan from "@/assets/kalamuda-kegiatan-makan-bersama.webp";
 import kegiatanPodcast from "@/assets/kalamuda-kegiatan-podcast-malam.webp";
@@ -215,9 +215,7 @@ export default function KomunitasPage() {
                 </span>
               </h1>
               <p className="mt-5 max-w-lg text-sm leading-6 text-[#5f6b6f] sm:mt-6 sm:text-base sm:leading-7 lg:text-lg">
-                Nempo Community adalah ruang untuk anak muda Jawa Barat yang suka
-                berkarya, datang ke acara, bertemu orang baru, dan punya cerita
-                untuk dibagikan.
+                Ruang berkarya untuk anak muda Jawa Barat. Daftar gratis.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row">
                 <a
@@ -229,36 +227,7 @@ export default function KomunitasPage() {
                   Kenali Nempo Community
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
-                <a
-                  href="https://www.instagram.com/nempo.id/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#c8c8e7] bg-white/80 px-6 py-3.5 text-sm font-bold text-[#49346e] transition hover:-translate-y-0.5 hover:border-[#a62f78]/50 hover:bg-white sm:w-auto"
-                >
-                  <Instagram className="h-4 w-4" />
-                  Ikuti kabarnya
-                </a>
               </div>
-              <dl className="mt-9 grid max-w-md grid-cols-3 gap-3 border-t border-[#d8def5] pt-6 sm:mt-10">
-                {[
-                  { value: String(interestOptions.length), label: "Pilihan minat" },
-                  { value: String(originOptions.length), label: "Kategori asal" },
-                  { value: "0", label: "Biaya daftar" },
-                ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-2xl border border-[#e5e2f5] bg-white/75 px-3 py-3 text-center"
-                  >
-                    <dt className="sr-only">{stat.label}</dt>
-                    <dd className="text-2xl font-black tracking-tight text-[#37215b] sm:text-3xl">
-                      {stat.value}
-                    </dd>
-                    <dd className="mt-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#778084] sm:text-[11px]">
-                      {stat.label}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
             </div>
 
             <div className="relative mx-auto w-full max-w-xl lg:ml-auto">
@@ -278,24 +247,7 @@ export default function KomunitasPage() {
                   aria-hidden
                   className="absolute inset-0 bg-gradient-to-t from-[#39205f]/45 via-transparent to-transparent"
                 />
-                <figcaption className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-2xl bg-[#39205f]/90 px-4 py-3 text-white backdrop-blur-sm sm:bottom-4 sm:left-4 sm:right-4">
-                  <span className="text-[11px] font-semibold sm:text-xs">
-                    Ruang untuk saling menemukan
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[9px] uppercase tracking-[0.14em] text-white/60 sm:text-[10px] sm:tracking-[0.18em]">
-                    <MapPin className="h-3 w-3" />
-                    Jawa Barat
-                  </span>
-                </figcaption>
               </figure>
-              <div className="absolute right-3 -top-4 rounded-2xl border border-[#d8cfee] bg-white px-3.5 py-3 shadow-lg shadow-[#3d2a71]/10 sm:-right-6 sm:-top-6 sm:px-5">
-                <p className="text-[9px] font-bold uppercase tracking-[0.17em] text-[#a62f78]">
-                  Bukan penonton
-                </p>
-                <p className="mt-1 text-xs font-black text-[#39205f] sm:text-sm">
-                  Jadi bagian.
-                </p>
-              </div>
             </div>
           </div>
         </section>
@@ -342,7 +294,10 @@ export default function KomunitasPage() {
                   <div className="flex items-start justify-between gap-4">
                     <div className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eee5fb] text-[#a62f78] transition group-hover:scale-105 group-hover:bg-[#a62f78] group-hover:text-white">
                       <area.icon className="h-5 w-5" />
-                      <OtterPeluk pose={otterPose(index)} ukuran="lg" />
+                      <DeerMascot
+                        pose={deerPose(index)}
+                        className="pointer-events-none absolute left-1/2 top-[-15px] z-20 h-[26px] w-[38px] -translate-x-1/2"
+                      />
                     </div>
                     <span className="mt-1 text-xs font-bold text-[#a62f78]">
                       0{index + 1}
