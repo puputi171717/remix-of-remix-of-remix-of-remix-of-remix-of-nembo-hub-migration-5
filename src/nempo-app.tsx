@@ -26,8 +26,6 @@ const MenuPdfPreview = lazyWithRetry(() => import("@/components/preview-menu-pdf
 const Home = lazyWithRetry(() => import("@/pages/home"));
 const EventPage = lazyWithRetry(() => import("@/pages/event"));
 const EventDetail = lazyWithRetry(() => import("@/pages/event-detail"));
-const EventCheckout = lazyWithRetry(() => import("@/pages/event-checkout"));
-const CekTiketPage = lazyWithRetry(() => import("@/pages/cek-tiket"));
 const KomunitasPage = lazyWithRetry(() => import("@/pages/komunitas"));
 const RecruitmentPage = lazyWithRetry(() => import("@/pages/recruitment"));
 const PortofolioPage = lazyWithRetry(() => import("@/pages/portofolio"));
@@ -122,19 +120,12 @@ function ScrollToTop() {
 
 function Router() {
   const [location] = useLocation();
-  const [contentVersion, setContentVersion] = useState(0);
-  useEffect(() => {
-    import("@/lib/page-content-registry")
-      .then((m) => m.applyPageContentFromDb())
-      .then((changed) => changed && setContentVersion((v) => v + 1))
-      .catch(() => {});
-  }, []);
   return (
     <>
     {tampilkanRusa(location) && <ScrollDeer key={location} />}
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
-        key={`${location}#${contentVersion}`}
+        key={location}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -154,9 +145,7 @@ function Router() {
 
       
       <Route path="/event" component={EventPage} />
-      <Route path="/event/:slug/checkout" component={EventCheckout} />
       <Route path="/event/:slug" component={EventDetail} />
-      <Route path="/cek-tiket" component={CekTiketPage} />
       <Route path="/komunitas" component={KomunitasPage} />
       <Route path="/recruitment" component={RecruitmentPage} />
       <Route path="/portofolio" component={PortofolioPage} />

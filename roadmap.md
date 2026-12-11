@@ -175,3 +175,7 @@
 - [x] Formulir komunitas dan kerja sama: hanya ke WhatsApp, arsip database dihentikan (pilihan pemilik); dua tabelnya ditutup.
 - [x] Semua formulir ke WhatsApp (pilihan pemilik): pendaftaran lomba, donasi bibit, dan kiriman foto yearbook berhenti memakai database; cek progres, sertifikat, dan papan peringkat donasi ikut dihapus. Tabelnya ditutup, belum dihapus (izin).
 - [ ] 4 tes gagal sejak remix (bukan dari penghapusan admin): pengunjung masih bisa membuka `site_settings` dan `team_private_details` (tabel kosong), 64 pointer media masih menunjuk penyimpanan proyek lama, dan catatan aturan formulir komunitas belum memuat "Public Relation".
+- [x] Hapus fitur beli tiket event (halaman checkout dan cek tiket, tombol pesan tiket) — pilihan pemilik.
+- [x] Portofolio event: pemilik menyebut isinya link Instagram tertanam; cabut pembacaan database-nya.
+- [x] Lepas seluruh situs dari database (pilihan pemilik): banner, mitra, event, konten halaman dibaca dari isi tertanam saja.
+- [ ] Semua tabel sudah ditutup dan ditandai tidak dipakai, tetapi belum dihapus: izin "Execute backward incompatible database migrations" masih Never allow. Setelah pemilik mengubahnya, hapus tabel lalu rapikan `backup.ts`, halaman `/backup`, seed, dan `database/external`.

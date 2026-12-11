@@ -1975,10 +1975,6 @@ export type Database = {
         }
         Returns: boolean
       }
-      hidden_portfolio_event_keys: {
-        Args: Record<PropertyKey, never>
-        Returns: string[]
-      }
       mask_nama: { Args: { nama: string }; Returns: string }
     }
     Enums: {

@@ -22,6 +22,13 @@
       "when": 1797004545217,
       "tag": "0002_retire_remaining_form_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797005214214,
+      "tag": "0003_retire_all_content_tables",
+      "breakpoints": true
     }
   ]
 }

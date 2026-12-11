@@ -255,13 +255,13 @@ function BookingWidget({ event, tickets, selTicket, qty, g, isPast }: {
             Chat Admin · Pilih Kursi
           </a>
         ) : (
-          <Link href={`/event/${event.slug}/checkout${ticket ? `?ticket=${ticket.id}&qty=${qty}` : ""}`}>
+          <a href={`https://wa.me/6285724981356?text=${encodeURIComponent(`Halo NEMPO, saya mau pesan tiket event ${event.name}.${ticket ? `\nTiket: ${ticket.name} × ${qty}` : ""}\nNama: `)}`} target="_blank" rel="noopener noreferrer">
             <button className="w-full py-3.5 rounded-xl font-extrabold text-sm text-white flex items-center justify-center gap-2 transition-all hover:brightness-105 active:scale-[0.98] shadow-lg"
               style={{ background: `linear-gradient(135deg, ${g.from}, ${g.to})`, boxShadow: `0 8px 20px -6px ${g.from}60` }}>
               <Ticket className="h-4 w-4" />
               {!ticket ? "Pesan Tiket" : ticket.price === 0 ? "Daftar Gratis" : `Pesan ${qty} Tiket`}
             </button>
-          </Link>
+          </a>
         )}
         <p className="text-gray-300 text-[10px] text-center mt-2 leading-relaxed">
           {isPast
@@ -2261,7 +2261,7 @@ export default function EventDetail() {
               )}
             </div>
           )}
-          <Link href={isPast ? "#" : `/event/${event.slug}/checkout?ticket=${ticket?.id ?? ""}&qty=${qty}`}>
+          <a href={isPast ? "#" : `https://wa.me/6285724981356?text=${encodeURIComponent(`Halo NEMPO, saya mau pesan tiket event ${event.name}.${ticket ? `\nTiket: ${ticket.name} × ${qty}` : ""}\nNama: `)}`} target={isPast ? undefined : "_blank"} rel="noopener noreferrer">
             <button
               disabled={isPast}
               className="w-full py-3.5 font-extrabold text-sm text-white flex items-center justify-center gap-2 active:brightness-90 transition-all shadow-xl disabled:cursor-not-allowed"
@@ -2274,7 +2274,7 @@ export default function EventDetail() {
               <Ticket className="h-4 w-4" />
               {isPast ? "Event Telah Berakhir" : !ticket ? "Pesan Tiket" : ticket.price === 0 ? "Daftar Gratis" : `Pesan — Rp ${total.toLocaleString("id")}`}
             </button>
-          </Link>
+          </a>
         </div>
 
       </div>

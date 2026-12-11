@@ -48,3 +48,5 @@ use the editor.
 - Recruitment has an explicit leaf route mounting NempoShell alongside its compatibility page; why: direct visits carry page-specific metadata without changing the shared public layout.
 - Both public community pages share one requirements component backed by browser-safe data; why: membership conditions are never duplicated.
 - Every visitor form (community, partnership, competition, seedling donation, yearbook photo) opens a prefilled WhatsApp message inside the click handler and stores nothing; no form may write to the database or upload files; why: the owner receives every submission on WhatsApp and runs the site without an admin.
+- No site code reads or writes the database: events, portfolio, banners, partners and page copy come from browser-safe data, and the legacy `/api/*` bridge answers from embedded seeds; every table is closed to visitors and marked deprecated; why: the owner runs the site entirely from embedded content.
+- Ticket checkout and ticket lookup are deleted; event pages send ticket orders to WhatsApp; why: the owner sells no tickets on the site.

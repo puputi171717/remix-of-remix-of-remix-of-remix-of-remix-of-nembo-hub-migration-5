@@ -1137,7 +1137,7 @@ CREATE INDEX IF NOT EXISTS team_payroll_person_id_idx ON public.team_payroll USI
 CREATE INDEX IF NOT EXISTS team_tasks_person_id_idx ON public.team_tasks USING btree (person_id);
 CREATE INDEX IF NOT EXISTS team_worksheet_backups_created_idx ON public.team_worksheet_backups USING btree (created_at);
 
--- 6. Functions (3)
+-- 6. Functions (2)
 CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role app_role)
  RETURNS boolean
  LANGUAGE sql
@@ -1146,19 +1146,6 @@ CREATE OR REPLACE FUNCTION public.has_role(_user_id uuid, _role app_role)
 AS $function$ SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = _user_id AND role = _role) $function$;
 REVOKE ALL ON FUNCTION public."has_role"(_user_id uuid, _role app_role) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public."has_role"(_user_id uuid, _role app_role) TO authenticated, service_role;
-
-CREATE OR REPLACE FUNCTION public.hidden_portfolio_event_keys()
- RETURNS SETOF text
- LANGUAGE sql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
- SELECT slug FROM public.portfolio_events WHERE NOT active
- UNION
- SELECT builtin_poster FROM public.portfolio_events WHERE NOT active AND builtin_poster IS NOT NULL
-$function$;
-REVOKE ALL ON FUNCTION public."hidden_portfolio_event_keys"() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public."hidden_portfolio_event_keys"() TO anon, authenticated, service_role;
 
 CREATE OR REPLACE FUNCTION public.mask_nama(nama text)
  RETURNS text
@@ -1225,90 +1212,6 @@ ALTER TABLE public."user_roles" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."vouchers" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."wisata" ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public."yearbook_photo_submissions" ENABLE ROW LEVEL SECURITY;
-DROP POLICY IF EXISTS "Admins manage banners" ON public."banners";
-CREATE POLICY "Admins manage banners" ON public."banners" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read banners" ON public."banners";
-CREATE POLICY "Public can read banners" ON public."banners" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage berita" ON public."berita";
-CREATE POLICY "Admins manage berita" ON public."berita" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read berita" ON public."berita";
-CREATE POLICY "Public can read berita" ON public."berita" AS PERMISSIVE FOR SELECT TO anon USING (true);
-DROP POLICY IF EXISTS "Admins manage digital_services" ON public."digital_services";
-CREATE POLICY "Admins manage digital_services" ON public."digital_services" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read digital_services" ON public."digital_services";
-CREATE POLICY "Public can read digital_services" ON public."digital_services" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage event_tickets" ON public."event_tickets";
-CREATE POLICY "Admins manage event_tickets" ON public."event_tickets" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read event_tickets" ON public."event_tickets";
-CREATE POLICY "Public can read event_tickets" ON public."event_tickets" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (((active IS TRUE) AND (EXISTS ( SELECT 1
-   FROM events event
-  WHERE ((event.id = event_tickets.event_id) AND (event.active IS TRUE))))));
-DROP POLICY IF EXISTS "Admins manage events" ON public."events";
-CREATE POLICY "Admins manage events" ON public."events" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read events" ON public."events";
-CREATE POLICY "Public can read events" ON public."events" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage influencers" ON public."influencers";
-CREATE POLICY "Admins manage influencers" ON public."influencers" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read influencers" ON public."influencers";
-CREATE POLICY "Public can read influencers" ON public."influencers" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage kamus_sunda" ON public."kamus_sunda";
-CREATE POLICY "Admins manage kamus_sunda" ON public."kamus_sunda" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read kamus_sunda" ON public."kamus_sunda";
-CREATE POLICY "Public can read kamus_sunda" ON public."kamus_sunda" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage kuliner" ON public."kuliner";
-CREATE POLICY "Admins manage kuliner" ON public."kuliner" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read kuliner" ON public."kuliner";
-CREATE POLICY "Public can read kuliner" ON public."kuliner" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage media archive" ON public."media_archive";
-CREATE POLICY "Admins manage media archive" ON public."media_archive" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Admins manage page content" ON public."page_content";
-CREATE POLICY "Admins manage page content" ON public."page_content" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read page_content" ON public."page_content";
-CREATE POLICY "Public can read page_content" ON public."page_content" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage partners" ON public."partners";
-CREATE POLICY "Admins manage partners" ON public."partners" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read partners" ON public."partners";
-CREATE POLICY "Public can read partners" ON public."partners" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage penginapan" ON public."penginapan";
-CREATE POLICY "Admins manage penginapan" ON public."penginapan" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read penginapan" ON public."penginapan";
-CREATE POLICY "Public can read penginapan" ON public."penginapan" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage perlombaan" ON public."perlombaan";
-CREATE POLICY "Admins manage perlombaan" ON public."perlombaan" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read perlombaan" ON public."perlombaan";
-CREATE POLICY "Public can read perlombaan" ON public."perlombaan" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage events" ON public."portfolio_events";
-CREATE POLICY "Admins manage events" ON public."portfolio_events" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read events" ON public."portfolio_events";
-CREATE POLICY "Public can read events" ON public."portfolio_events" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage price_list" ON public."price_list";
-CREATE POLICY "Admins manage price_list" ON public."price_list" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read price_list" ON public."price_list";
-CREATE POLICY "Public can read price_list" ON public."price_list" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage promo_banners" ON public."promo_banners";
-CREATE POLICY "Admins manage promo_banners" ON public."promo_banners" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read promo_banners" ON public."promo_banners";
-CREATE POLICY "Public can read promo_banners" ON public."promo_banners" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage talents" ON public."talents";
-CREATE POLICY "Admins manage talents" ON public."talents" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read talents" ON public."talents";
-CREATE POLICY "Public can read talents" ON public."talents" AS PERMISSIVE FOR SELECT TO anon, authenticated USING ((active IS TRUE));
-DROP POLICY IF EXISTS "Admins manage transportasi" ON public."transportasi";
-CREATE POLICY "Admins manage transportasi" ON public."transportasi" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read transportasi" ON public."transportasi";
-CREATE POLICY "Public can read transportasi" ON public."transportasi" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
-DROP POLICY IF EXISTS "Admins manage roles" ON public."user_roles";
-CREATE POLICY "Admins manage roles" ON public."user_roles" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Users read own roles" ON public."user_roles";
-CREATE POLICY "Users read own roles" ON public."user_roles" AS PERMISSIVE FOR SELECT TO authenticated USING (((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)));
-DROP POLICY IF EXISTS "Admins manage vouchers" ON public."vouchers";
-CREATE POLICY "Admins manage vouchers" ON public."vouchers" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read vouchers" ON public."vouchers";
-CREATE POLICY "Public can read vouchers" ON public."vouchers" AS PERMISSIVE FOR SELECT TO anon, authenticated USING ((active IS TRUE));
-DROP POLICY IF EXISTS "Admins manage wisata" ON public."wisata";
-CREATE POLICY "Admins manage wisata" ON public."wisata" AS PERMISSIVE FOR ALL TO authenticated USING (has_role(auth.uid(), 'admin'::app_role)) WITH CHECK (has_role(auth.uid(), 'admin'::app_role));
-DROP POLICY IF EXISTS "Public can read wisata" ON public."wisata";
-CREATE POLICY "Public can read wisata" ON public."wisata" AS PERMISSIVE FOR SELECT TO anon, authenticated USING (true);
 DROP POLICY IF EXISTS "Admins manage posters and lomba files" ON storage."objects";
 CREATE POLICY "Admins manage posters and lomba files" ON storage."objects" AS PERMISSIVE FOR ALL TO authenticated USING (((bucket_id = ANY (ARRAY['event-posters'::text, 'lomba-pendaftaran'::text, 'yearbook-moments'::text])) AND has_role(auth.uid(), 'admin'::app_role))) WITH CHECK (((bucket_id = ANY (ARRAY['event-posters'::text, 'lomba-pendaftaran'::text, 'yearbook-moments'::text])) AND has_role(auth.uid(), 'admin'::app_role)));
 
@@ -1316,65 +1219,32 @@ CREATE POLICY "Admins manage posters and lomba files" ON storage."objects" AS PE
 GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
 GRANT ALL ON TABLE public."admin_allowlist" TO service_role;
 GRANT ALL ON TABLE public."banners" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."banners" TO authenticated;
-GRANT SELECT ON TABLE public."banners" TO anon;
 GRANT ALL ON TABLE public."berita" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."berita" TO authenticated;
-GRANT SELECT ON TABLE public."berita" TO anon;
 GRANT ALL ON TABLE public."community_applications" TO service_role;
 GRANT ALL ON TABLE public."digital_services" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."digital_services" TO authenticated;
-GRANT SELECT ON TABLE public."digital_services" TO anon;
 GRANT ALL ON TABLE public."donasi_bibit" TO service_role;
 GRANT ALL ON TABLE public."event_tickets" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."event_tickets" TO authenticated;
-GRANT SELECT ON TABLE public."event_tickets" TO anon;
 GRANT ALL ON TABLE public."events" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."events" TO authenticated;
-GRANT SELECT ON TABLE public."events" TO anon;
 GRANT ALL ON TABLE public."ggs_booking_hits" TO service_role;
 GRANT ALL ON TABLE public."ggs_cms" TO service_role;
 GRANT ALL ON TABLE public."ggs_sales" TO service_role;
 GRANT ALL ON TABLE public."influencers" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."influencers" TO authenticated;
-GRANT SELECT ON TABLE public."influencers" TO anon;
 GRANT ALL ON TABLE public."kamus_sunda" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."kamus_sunda" TO authenticated;
-GRANT SELECT ON TABLE public."kamus_sunda" TO anon;
 GRANT ALL ON TABLE public."kuliner" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."kuliner" TO authenticated;
-GRANT SELECT ON TABLE public."kuliner" TO anon;
 GRANT ALL ON TABLE public."lomba_pendaftaran" TO service_role;
 GRANT ALL ON TABLE public."media_archive" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."media_archive" TO authenticated;
 GRANT ALL ON TABLE public."page_content" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."page_content" TO authenticated;
-GRANT SELECT ON TABLE public."page_content" TO anon;
 GRANT ALL ON TABLE public."partners" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."partners" TO authenticated;
-GRANT SELECT ON TABLE public."partners" TO anon;
 GRANT ALL ON TABLE public."partnership_proposals" TO service_role;
 GRANT ALL ON TABLE public."penginapan" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."penginapan" TO authenticated;
-GRANT SELECT ON TABLE public."penginapan" TO anon;
 GRANT ALL ON TABLE public."perlombaan" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."perlombaan" TO authenticated;
-GRANT SELECT ON TABLE public."perlombaan" TO anon;
 GRANT ALL ON TABLE public."portfolio_events" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."portfolio_events" TO authenticated;
-GRANT SELECT ON TABLE public."portfolio_events" TO anon;
 GRANT ALL ON TABLE public."price_list" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."price_list" TO authenticated;
-GRANT SELECT ON TABLE public."price_list" TO anon;
 GRANT ALL ON TABLE public."profiles" TO service_role;
 GRANT ALL ON TABLE public."promo_banners" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."promo_banners" TO authenticated;
-GRANT SELECT ON TABLE public."promo_banners" TO anon;
 GRANT ALL ON TABLE public."raksa_titik_sampah" TO service_role;
 GRANT ALL ON TABLE public."site_settings" TO service_role;
 GRANT ALL ON TABLE public."talents" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."talents" TO authenticated;
-GRANT SELECT ON TABLE public."talents" TO anon;
 GRANT ALL ON TABLE public."team_access_roles" TO service_role;
 GRANT ALL ON TABLE public."team_base_prices" TO service_role;
 GRANT ALL ON TABLE public."team_certificates" TO service_role;
@@ -1391,16 +1261,9 @@ GRANT ALL ON TABLE public."team_tasks" TO service_role;
 GRANT ALL ON TABLE public."team_worksheet_backups" TO service_role;
 GRANT ALL ON TABLE public."team_worksheet_settings" TO service_role;
 GRANT ALL ON TABLE public."transportasi" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."transportasi" TO authenticated;
-GRANT SELECT ON TABLE public."transportasi" TO anon;
 GRANT ALL ON TABLE public."user_roles" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."user_roles" TO authenticated;
 GRANT ALL ON TABLE public."vouchers" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."vouchers" TO authenticated;
-GRANT SELECT ON TABLE public."vouchers" TO anon;
 GRANT ALL ON TABLE public."wisata" TO service_role;
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public."wisata" TO authenticated;
-GRANT SELECT ON TABLE public."wisata" TO anon;
 GRANT ALL ON TABLE public."yearbook_photo_submissions" TO service_role;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated, service_role;
 

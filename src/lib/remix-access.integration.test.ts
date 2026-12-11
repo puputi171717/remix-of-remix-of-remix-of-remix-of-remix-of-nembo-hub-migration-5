@@ -10,10 +10,9 @@ async function visitorGet(path: string) {
 }
 
 describe('remix visitor access', () => {
-  it('allows visitors to read public banners', async () => {
+  it('denies visitors access to banners now that all content is embedded', async () => {
     const response = await visitorGet('banners?select=id&limit=1');
-    expect(response.status).toBe(200);
-    expect(Array.isArray(await response.json())).toBe(true);
+    expect([401, 403]).toContain(response.status);
   });
 
   it('denies visitors access to site settings', async () => {
