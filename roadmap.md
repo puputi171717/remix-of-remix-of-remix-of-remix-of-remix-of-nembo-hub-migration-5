@@ -188,4 +188,5 @@
 - [x] Ikon berang-berang di kartu "Siapa yang bisa daftar" diganti rusa.
 - [x] Banner atas halaman komunitas diringkas: satu kalimat, satu tombol, tanpa kotak angka dan label di atas foto.
 - [x] Teks berjalan halaman komunitas dipercantik: latar gradasi, huruf lebih besar dua warna, pemisah titik kecil (pemilik tidak mau ikon bintang), tepi memudar.
-- [x] Pilihan wilayah formulir komunitas: semua kota/kabupaten Jawa Barat.
+- [x] Pilihan wilayah formulir komunitas: seluruh Jawa Barat, kota dan kabupaten bernama sama digabung (21 pilihan).
+- [x] Dropdown wilayah formulir komunitas: posisi tepat di bawah kotak, selebar kotak, tinggi dibatasi.

@@ -38,12 +38,15 @@ describe("formulir recruitment", () => {
   it("memetakan kategori pendaftar SMK, Kuliah, dan Fresh graduate ke nilai arsip yang tetap kompatibel", () => {
     expect(originOptions.map((value) => originLabels[value])).toEqual(["SMK", "Kuliah", "Fresh graduate"]);
   });
-  it("menawarkan semua 27 kota dan kabupaten Jawa Barat", () => {
-    expect(regionOptions).toHaveLength(27);
-    expect(new Set(regionOptions).size).toBe(27);
-    expect(regionOptions.filter((r) => r.startsWith("Kota "))).toHaveLength(9);
-    expect(regionOptions.filter((r) => r.startsWith("Kabupaten "))).toHaveLength(18);
-    expect(regionOptions).toEqual(expect.arrayContaining(["Kabupaten Garut", "Kota Bandung", "Kota Depok", "Kabupaten Pangandaran"]));
+  it("menawarkan seluruh Jawa Barat, kota dan kabupaten bernama sama digabung", () => {
+    expect(regionOptions).toHaveLength(21);
+    expect(new Set(regionOptions).size).toBe(21);
+    for (const gabungan of ["Bandung", "Bekasi", "Bogor", "Cirebon", "Sukabumi", "Tasikmalaya"]) {
+      expect(regionOptions).toContain(gabungan);
+      expect(regionOptions).not.toContain(`Kota ${gabungan}`);
+      expect(regionOptions).not.toContain(`Kabupaten ${gabungan}`);
+    }
+    expect(regionOptions).toEqual(expect.arrayContaining(["Kabupaten Garut", "Kabupaten Bandung Barat", "Kota Depok", "Kota Cimahi", "Kota Banjar"]));
   });
 
   it.each([...regionOptions])("meneruskan wilayah %s ke pesan pendaftaran WhatsApp", (region) => {

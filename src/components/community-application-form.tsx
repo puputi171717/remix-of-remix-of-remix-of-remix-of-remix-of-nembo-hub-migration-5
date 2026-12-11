@@ -223,8 +223,17 @@ export function CommunityApplicationForm() {
                 <SelectTrigger id="community_region" className="h-12 bg-background text-foreground">
                   <SelectValue placeholder="Pilih wilayah" />
                 </SelectTrigger>
-                <SelectContent>
-                  {regionOptions.map((region) => <SelectItem key={region} value={region}>{region}</SelectItem>)}
+                <SelectContent
+                  side="bottom"
+                  align="start"
+                  sideOffset={6}
+                  className="max-h-64 w-(--radix-select-trigger-width) rounded-2xl border-border shadow-xl"
+                >
+                  {regionOptions.map((region) => (
+                    <SelectItem key={region} value={region} className="rounded-xl py-2.5 pl-3 text-sm">
+                      {region}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
               {errors.region && <p className="mt-1.5 text-xs font-semibold text-destructive">{errors.region}</p>}
