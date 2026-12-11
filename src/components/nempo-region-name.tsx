@@ -3,17 +3,15 @@ import { openRegions } from "@/data/community-recruitment";
 
 /** "Nempo" diikuti nama wilayah yang sedang dibuka, berganti halus tiap beberapa detik. */
 export function NempoRegionName() {
-  const [index, setIndex] = useState(0);
+  const [{ index, previous }, setStep] = useState({ index: 0, previous: -1 });
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % openRegions.length);
+      setStep((step) => ({ index: (step.index + 1) % openRegions.length, previous: step.index }));
     }, 2800);
     return () => window.clearInterval(timer);
   }, []);
-
-  const previous = (index - 1 + openRegions.length) % openRegions.length;
 
   return (
     <span
@@ -23,7 +21,7 @@ export function NempoRegionName() {
     >
       <span>Nempo</span>
       {/* Semua nama ditumpuk di satu sel supaya lebarnya tetap dan pergantiannya saling melebur. */}
-      <span aria-hidden="true" className="-my-1 inline-grid overflow-hidden py-1 text-[#ffd84d]">
+      <span aria-hidden="true" className="inline-grid text-[#ffd84d]">
         {openRegions.map((region, i) => {
           const state = i === index ? "active" : i === previous ? "leaving" : "waiting";
           return (
@@ -31,12 +29,14 @@ export function NempoRegionName() {
               key={region}
               data-state={state}
               className={
-                "col-start-1 row-start-1 transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(.22,1,.36,1)] will-change-transform " +
+                "col-start-1 row-start-1 origin-left will-change-transform " +
                 (state === "active"
-                  ? "translate-y-0 opacity-100 blur-0"
+                  ? previous === -1
+                    ? ""
+                    : "animate-[nempo-region-in_.75s_cubic-bezier(.34,1.56,.64,1)_both]"
                   : state === "leaving"
-                    ? "-translate-y-[55%] opacity-0 blur-[3px]"
-                    : "translate-y-[55%] opacity-0 blur-[3px] duration-0")
+                    ? "animate-[nempo-region-out_.38s_cubic-bezier(.55,0,.8,.3)_both]"
+                    : "opacity-0")
               }
             >
               {region}

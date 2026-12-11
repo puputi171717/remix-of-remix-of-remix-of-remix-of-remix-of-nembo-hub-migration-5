@@ -3009,3 +3009,14 @@ html, body, #root {
 .public-menu-preview .bg-pv-menu-red { background-color: var(--pv-menu-red); color: var(--pv-menu-paper); }
 .public-menu-preview .bg-pv-menu-ink\/85 { background-color: color-mix(in oklab, var(--pv-menu-ink) 85%, transparent); }
 
+
+/* Nama wilayah di samping "Nempo": yang lama terlempar ke atas, yang baru memantul masuk dari bawah. */
+@keyframes nempo-region-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-0.7em) scale(0.92); }
+}
+@keyframes nempo-region-in {
+  0% { opacity: 0; transform: translateY(0.75em) scale(0.92); }
+  45% { opacity: 0; transform: translateY(0.75em) scale(0.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
