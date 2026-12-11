@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { applicationWaUrl, buildApplicationMessage, careerLevels, careerNote, certificateMinimumActiveMonths, interestOptions, originOptions, originLabels, recommendedRegions, regionOptions } from "./community-recruitment";
+import { applicationWaUrl, buildApplicationMessage, careerLevels, careerNote, certificateMinimumActiveMonths, interestOptions, originOptions, originLabels, closedRegions, openRegions, regionOptions } from "./community-recruitment";
 import { NEMPO_WA_URL } from "../lib/contact";
 
 const sample = {
@@ -38,27 +38,19 @@ describe("formulir recruitment", () => {
   it("memetakan kategori pendaftar SMK, Kuliah, dan Fresh graduate ke nilai arsip yang tetap kompatibel", () => {
     expect(originOptions.map((value) => originLabels[value])).toEqual(["SMK", "Kuliah", "Fresh graduate"]);
   });
-  it("menawarkan seluruh Jawa Barat, kota dan kabupaten bernama sama digabung", () => {
-    expect(regionOptions).toHaveLength(20);
-    expect(new Set(regionOptions).size).toBe(20);
-    for (const gabungan of ["Bandung", "Bekasi", "Bogor", "Cirebon", "Sukabumi", "Tasikmalaya"]) {
-      expect(regionOptions).toContain(gabungan);
-      expect(regionOptions).not.toContain(`Kota ${gabungan}`);
-      expect(regionOptions).not.toContain(`Kabupaten ${gabungan}`);
-    }
-    expect(regionOptions).toEqual(expect.arrayContaining(["Kabupaten Garut", "Kota Depok", "Kota Cimahi", "Kota Banjar"]));
+  it("hanya membuka Bandung, Garut, Tasikmalaya, dan Bogor untuk dipilih", () => {
+    expect([...openRegions]).toEqual(["Bandung", "Garut", "Tasikmalaya", "Bogor"]);
+    expect(regionOptions.slice(0, openRegions.length)).toEqual([...openRegions]);
   });
 
-  it("menyatukan seluruh Bandung menjadi satu pilihan", () => {
+  it("wilayah Jawa Barat lain tetap tampil sebagai belum dibuka, tanpa ganda", () => {
+    expect(closedRegions).toHaveLength(16);
+    expect(new Set(regionOptions).size).toBe(20);
+    for (const open of openRegions) expect(closedRegions.some((r) => r.includes(open))).toBe(false);
     expect(regionOptions.filter((r) => r.includes("Bandung"))).toEqual(["Bandung"]);
   });
 
-  it("menaruh wilayah rekomendasi paling atas", () => {
-    expect([...recommendedRegions]).toEqual(["Bandung", "Bogor", "Tasikmalaya", "Kabupaten Sumedang", "Sukabumi", "Kabupaten Cianjur"]);
-    expect(regionOptions.slice(0, recommendedRegions.length)).toEqual([...recommendedRegions]);
-  });
-
-  it.each([...regionOptions])("meneruskan wilayah %s ke pesan pendaftaran WhatsApp", (region) => {
+  it.each([...openRegions])("meneruskan wilayah %s ke pesan pendaftaran WhatsApp", (region) => {
     const url = new URL(applicationWaUrl({ ...sample, region }));
     expect(url.searchParams.get("text")?.split("\n")).toContain(`Wilayah Nempo Community: ${region}`);
   });

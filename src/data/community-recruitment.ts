@@ -81,28 +81,21 @@ export const careerLevels: readonly CareerLevel[] = [
 export const careerNote =
   "Kenaikan jenjang dinilai dari keaktifan, tanggung jawab, dan kerja sama tim—bukan hanya lamanya bergabung.";
 
-/** Wilayah rekomendasi: tampil paling atas di pilihan wilayah dengan warna berbeda. */
-export const recommendedRegions = [
-  "Bandung",
-  "Bogor",
-  "Tasikmalaya",
-  "Kabupaten Sumedang",
-  "Sukabumi",
-  "Kabupaten Cianjur",
-] as const;
+/** Wilayah yang sedang dibuka: hanya ini yang bisa dipilih saat mendaftar. */
+export const openRegions = ["Bandung", "Garut", "Tasikmalaya", "Bogor"] as const;
 
 /**
- * Wilayah Jawa Barat lainnya. Kota dan kabupaten bernama sama digabung jadi satu
- * pilihan; seluruh Bandung Raya (kota, kabupaten, Bandung Barat) masuk "Bandung".
+ * Wilayah Jawa Barat yang belum dibuka: tampil di daftar tetapi tidak bisa dipilih.
+ * Kota dan kabupaten bernama sama digabung jadi satu; seluruh Bandung Raya masuk "Bandung".
  */
-export const otherRegions = [
+export const closedRegions = [
   "Kota Banjar",
   "Bekasi",
   "Kabupaten Ciamis",
+  "Kabupaten Cianjur",
   "Kota Cimahi",
   "Cirebon",
   "Kota Depok",
-  "Kabupaten Garut",
   "Kabupaten Indramayu",
   "Kabupaten Karawang",
   "Kabupaten Kuningan",
@@ -110,10 +103,12 @@ export const otherRegions = [
   "Kabupaten Pangandaran",
   "Kabupaten Purwakarta",
   "Kabupaten Subang",
+  "Sukabumi",
+  "Kabupaten Sumedang",
 ] as const;
 
-/** Semua wilayah yang dapat dipilih saat mendaftar: rekomendasi dulu, lalu sisanya. */
-export const regionOptions = [...recommendedRegions, ...otherRegions] as const;
+/** Semua wilayah yang tampil di daftar: yang dibuka dulu, lalu yang belum. */
+export const regionOptions = [...openRegions, ...closedRegions] as const;
 
 /** Pilihan hobi; "Lainnya" diisi manual. */
 export const hobbyOptions = ["Tari", "Bernyanyi", "Musik", "Lainnya"] as const;

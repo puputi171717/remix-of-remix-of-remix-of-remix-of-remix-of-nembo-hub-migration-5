@@ -190,4 +190,4 @@
 - [x] Teks berjalan halaman komunitas dipercantik: latar gradasi, huruf lebih besar dua warna, pemisah titik kecil (pemilik tidak mau ikon bintang), tepi memudar.
 - [x] Pilihan wilayah formulir komunitas: seluruh Jawa Barat, kota dan kabupaten bernama sama digabung (21 pilihan).
 - [x] Dropdown wilayah formulir komunitas: posisi tepat di bawah kotak, selebar kotak, tinggi dibatasi.
-- [x] Pilihan wilayah: Bandung satu pilihan; wilayah rekomendasi di atas dengan warna berbeda.
+- [x] Pilihan wilayah: Bandung satu pilihan; hanya wilayah yang dibuka (Bandung, Garut, Tasikmalaya, Bogor) bisa dipilih, sisanya tampil sebagai belum dibuka.

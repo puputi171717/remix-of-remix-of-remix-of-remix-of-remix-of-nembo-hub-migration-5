@@ -2,7 +2,7 @@ import { useState } from "react";
 import { z } from "zod";
 import { CheckCircle2, MessageCircle, Send } from "lucide-react";
 import { NEMPO_WA_NUMBER } from "@/lib/contact";
-import { applicationWaUrl, hobbyOptions, interestOptions, originOptions, originLabels, otherRegions, recommendedRegions, regionOptions } from "@/data/community-recruitment";
+import { applicationWaUrl, hobbyOptions, interestOptions, originOptions, originLabels, closedRegions, openRegions } from "@/data/community-recruitment";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from "@/components/ui/select";
 
@@ -23,7 +23,7 @@ const applicationSchema = z.object({
     .regex(/^[0-9+\-\s]{9,16}$/, "Nomor WhatsApp belum benar"),
   interest: z.string().min(1, "Pilih salah satu minat"),
   origin_type: z.string().min(1, "Pilih salah satu asal"),
-  region: z.enum(regionOptions).or(z.literal("")),
+  region: z.enum(openRegions).or(z.literal("")),
   origin_name: z
     .string()
     .trim()
@@ -231,9 +231,9 @@ export function CommunityApplicationForm() {
                 >
                   <SelectGroup>
                     <SelectLabel className="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#a62f78]">
-                      Rekomendasi
+                      Dibuka saat ini
                     </SelectLabel>
-                    {recommendedRegions.map((region) => (
+                    {openRegions.map((region) => (
                       <SelectItem
                         key={region}
                         value={region}
@@ -246,10 +246,10 @@ export function CommunityApplicationForm() {
                   <SelectSeparator />
                   <SelectGroup>
                     <SelectLabel className="px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-                      Wilayah lain
+                      Belum dibuka
                     </SelectLabel>
-                    {otherRegions.map((region) => (
-                      <SelectItem key={region} value={region} className="rounded-xl py-2.5 pl-3 text-sm">
+                    {closedRegions.map((region) => (
+                      <SelectItem key={region} value={region} disabled className="rounded-xl py-2.5 pl-3 text-sm">
                         {region}
                       </SelectItem>
                     ))}
