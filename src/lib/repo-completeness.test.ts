@@ -54,7 +54,6 @@ describe("repository completeness for git sync", () => {
       "src/routes/$.tsx",
       "src/nempo-app.tsx",
       "src/start.ts",
-      "src/lib/backup.ts",
       "src/lib/security-policy.ts",
       "src/integrations/supabase/client.ts",
       "src/integrations/supabase/types.ts",

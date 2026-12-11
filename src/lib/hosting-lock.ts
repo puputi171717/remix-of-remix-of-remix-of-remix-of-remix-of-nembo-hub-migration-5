@@ -1,7 +1,7 @@
 // Paths that exist only for the editor preview; published domains answer 404.
 // `/admin` is deliberately NOT locked: the owner wants the back-office at
 // www.<domain>/admin on the published site. It still demands an admin password.
-export const LOCKED_PREFIXES = ["/cms", "/backup", "/api/backup"];
+export const LOCKED_PREFIXES = ["/cms"];
 
 export function isPreviewHost(host: string): boolean {
   const h = host.split(":")[0]!.toLowerCase();

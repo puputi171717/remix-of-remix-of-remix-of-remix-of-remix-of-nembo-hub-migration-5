@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
-import { Route as BackupRouteImport } from './routes/backup'
 import { Route as BusinessSystemRouteImport } from './routes/business-system'
 import { Route as ClientAccessRouteImport } from './routes/client-access'
 import { Route as CustomGarutRouteImport } from './routes/custom-garut'
@@ -36,7 +35,6 @@ import { Route as WebDevelopmentRouteImport } from './routes/web-development'
 import { Route as WeddingInvitationRouteImport } from './routes/wedding-invitation'
 import { Route as WeddingOrganizerRouteImport } from './routes/wedding-organizer'
 import { Route as ApiSplatRouteImport } from './routes/api/$'
-import { Route as ApiBackupRouteImport } from './routes/api/backup'
 import { Route as GarutBeansSplatRouteImport } from './routes/garut-beans.$'
 import { Route as PreviewIndexRouteImport } from './routes/preview.index'
 import { Route as PreviewLinkBioRouteImport } from './routes/preview.link-bio'
@@ -87,11 +85,6 @@ const IndexRoute = IndexRouteImport.update({
 const SplatRoute = SplatRouteImport.update({
   id: '/$',
   path: '/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BackupRoute = BackupRouteImport.update({
-  id: '/backup',
-  path: '/backup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BusinessSystemRoute = BusinessSystemRouteImport.update({
@@ -212,11 +205,6 @@ const WeddingOrganizerRoute = WeddingOrganizerRouteImport.update({
 const ApiSplatRoute = ApiSplatRouteImport.update({
   id: '/api/$',
   path: '/api/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiBackupRoute = ApiBackupRouteImport.update({
-  id: '/api/backup',
-  path: '/api/backup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GarutBeansSplatRoute = GarutBeansSplatRouteImport.update({
@@ -443,7 +431,6 @@ const ApiPublicEventPosterSplatRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
-  '/backup': typeof BackupRoute
   '/business-system': typeof BusinessSystemRoute
   '/client-access': typeof ClientAccessRoute
   '/custom-garut': typeof CustomGarutRoute
@@ -468,7 +455,6 @@ export interface FileRoutesByFullPath {
   '/wedding-invitation': typeof WeddingInvitationRouteWithChildren
   '/wedding-organizer': typeof WeddingOrganizerRoute
   '/api/$': typeof ApiSplatRoute
-  '/api/backup': typeof ApiBackupRoute
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/preview/link-bio': typeof PreviewLinkBioRoute
   '/preview/menu-digital': typeof PreviewMenuDigitalRoute
@@ -514,7 +500,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
-  '/backup': typeof BackupRoute
   '/business-system': typeof BusinessSystemRoute
   '/client-access': typeof ClientAccessRoute
   '/custom-garut': typeof CustomGarutRoute
@@ -539,7 +524,6 @@ export interface FileRoutesByTo {
   '/wedding-invitation': typeof WeddingInvitationRouteWithChildren
   '/wedding-organizer': typeof WeddingOrganizerRoute
   '/api/$': typeof ApiSplatRoute
-  '/api/backup': typeof ApiBackupRoute
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/preview/link-bio': typeof PreviewLinkBioRoute
   '/preview/menu-digital': typeof PreviewMenuDigitalRoute
@@ -586,7 +570,6 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
-  '/backup': typeof BackupRoute
   '/business-system': typeof BusinessSystemRoute
   '/client-access': typeof ClientAccessRoute
   '/custom-garut': typeof CustomGarutRoute
@@ -611,7 +594,6 @@ export interface FileRoutesById {
   '/wedding-invitation': typeof WeddingInvitationRouteWithChildren
   '/wedding-organizer': typeof WeddingOrganizerRoute
   '/api/$': typeof ApiSplatRoute
-  '/api/backup': typeof ApiBackupRoute
   '/garut-beans/$': typeof GarutBeansSplatRoute
   '/preview/link-bio': typeof PreviewLinkBioRoute
   '/preview/menu-digital': typeof PreviewMenuDigitalRoute
@@ -659,7 +641,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$'
-    | '/backup'
     | '/business-system'
     | '/client-access'
     | '/custom-garut'
@@ -684,7 +665,6 @@ export interface FileRouteTypes {
     | '/wedding-invitation'
     | '/wedding-organizer'
     | '/api/$'
-    | '/api/backup'
     | '/garut-beans/$'
     | '/preview/link-bio'
     | '/preview/menu-digital'
@@ -730,7 +710,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$'
-    | '/backup'
     | '/business-system'
     | '/client-access'
     | '/custom-garut'
@@ -755,7 +734,6 @@ export interface FileRouteTypes {
     | '/wedding-invitation'
     | '/wedding-organizer'
     | '/api/$'
-    | '/api/backup'
     | '/garut-beans/$'
     | '/preview/link-bio'
     | '/preview/menu-digital'
@@ -801,7 +779,6 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$'
-    | '/backup'
     | '/business-system'
     | '/client-access'
     | '/custom-garut'
@@ -826,7 +803,6 @@ export interface FileRouteTypes {
     | '/wedding-invitation'
     | '/wedding-organizer'
     | '/api/$'
-    | '/api/backup'
     | '/garut-beans/$'
     | '/preview/link-bio'
     | '/preview/menu-digital'
@@ -873,7 +849,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
-  BackupRoute: typeof BackupRoute
   BusinessSystemRoute: typeof BusinessSystemRoute
   ClientAccessRoute: typeof ClientAccessRoute
   CustomGarutRoute: typeof CustomGarutRoute
@@ -898,7 +873,6 @@ export interface RootRouteChildren {
   WeddingInvitationRoute: typeof WeddingInvitationRouteWithChildren
   WeddingOrganizerRoute: typeof WeddingOrganizerRoute
   ApiSplatRoute: typeof ApiSplatRoute
-  ApiBackupRoute: typeof ApiBackupRoute
   PreviewLinkBioRoute: typeof PreviewLinkBioRoute
   PreviewMenuDigitalRoute: typeof PreviewMenuDigitalRoute
   PreviewMenuPdfRoute: typeof PreviewMenuPdfRoute
@@ -941,13 +915,6 @@ declare module '@tanstack/react-router' {
       path: '/$'
       fullPath: '/$'
       preLoaderRoute: typeof SplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/backup': {
-      id: '/backup'
-      path: '/backup'
-      fullPath: '/backup'
-      preLoaderRoute: typeof BackupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/business-system': {
@@ -1116,13 +1083,6 @@ declare module '@tanstack/react-router' {
       path: '/api/$'
       fullPath: '/api/$'
       preLoaderRoute: typeof ApiSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/backup': {
-      id: '/api/backup'
-      path: '/api/backup'
-      fullPath: '/api/backup'
-      preLoaderRoute: typeof ApiBackupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/garut-beans/$': {
@@ -1484,7 +1444,6 @@ const WeddingInvitationRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
-  BackupRoute: BackupRoute,
   BusinessSystemRoute: BusinessSystemRoute,
   ClientAccessRoute: ClientAccessRoute,
   CustomGarutRoute: CustomGarutRoute,
@@ -1509,7 +1468,6 @@ const rootRouteChildren: RootRouteChildren = {
   WeddingInvitationRoute: WeddingInvitationRouteWithChildren,
   WeddingOrganizerRoute: WeddingOrganizerRoute,
   ApiSplatRoute: ApiSplatRoute,
-  ApiBackupRoute: ApiBackupRoute,
   PreviewLinkBioRoute: PreviewLinkBioRoute,
   PreviewMenuDigitalRoute: PreviewMenuDigitalRoute,
   PreviewMenuPdfRoute: PreviewMenuPdfRoute,

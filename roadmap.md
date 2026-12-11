@@ -178,4 +178,4 @@
 - [x] Hapus fitur beli tiket event (halaman checkout dan cek tiket, tombol pesan tiket) — pilihan pemilik.
 - [x] Portofolio event: pemilik menyebut isinya link Instagram tertanam; cabut pembacaan database-nya.
 - [x] Lepas seluruh situs dari database (pilihan pemilik): banner, mitra, event, konten halaman dibaca dari isi tertanam saja.
-- [ ] Semua tabel sudah ditutup dan ditandai tidak dipakai, tetapi belum dihapus: izin "Execute backward incompatible database migrations" masih Never allow. Setelah pemilik mengubahnya, hapus tabel lalu rapikan `backup.ts`, halaman `/backup`, seed, dan `database/external`.
+- [ ] Semua tabel sudah ditutup dan ditandai tidak dipakai, tetapi belum dihapus: izin "Execute backward incompatible database migrations" masih Never allow. Setelah pemilik mengubahnya, hapus tabel lalu rapikan seed dan `database/external`. Halaman `/backup` dan `backup.ts` sudah dihapus (11 Des 2026).

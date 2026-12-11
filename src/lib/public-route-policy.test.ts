@@ -13,6 +13,9 @@ describe('separate admin site', () => {
   it('retires the removed team workspace', () => {
     expect(isRetiredAdminPath('/team')).toBe(true);
   });
+  it('retires the removed backup page', () => {
+    expect(isRetiredAdminPath('/backup')).toBe(true);
+  });
   it('keeps the home page and digital previews available', () => {
     for (const path of ['/', '/preview/link-bio', '/preview/menu-digital', '/preview/menu-pdf']) {
       expect(isRetiredAdminPath(path)).toBe(false);
