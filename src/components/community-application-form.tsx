@@ -220,7 +220,7 @@ export function CommunityApplicationForm() {
             <div className="sm:col-span-2">
               <label htmlFor="community_region" className={labelClass}>Wilayah Nempo Community</label>
               <Select value={form.region} onValueChange={(value) => updateField("region", value)}>
-                <SelectTrigger id="community_region" className="h-12 bg-background text-foreground">
+                <SelectTrigger id="community_region" className="h-12 rounded-2xl border-[#d8def5] bg-white px-4 text-sm text-[#37215b] shadow-none focus:border-[#a62f78] focus:ring-2 focus:ring-[#a62f78]/15 data-[placeholder]:text-[#a8a6c2]">
                   <SelectValue placeholder="Pilih wilayah" />
                 </SelectTrigger>
                 <SelectContent

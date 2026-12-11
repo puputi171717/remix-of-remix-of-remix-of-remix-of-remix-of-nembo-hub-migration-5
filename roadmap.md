@@ -192,3 +192,4 @@
 - [x] Dropdown wilayah formulir komunitas: posisi tepat di bawah kotak, selebar kotak, tinggi dibatasi.
 - [x] Pilihan wilayah: Bandung satu pilihan; hanya wilayah yang dibuka (Bandung, Garut, Tasikmalaya, Bogor) bisa dipilih, sisanya tampil sebagai belum dibuka.
 - [x] Nama "Nempo + wilayah" berganti halus (saling melebur) di bagian atas semua halaman.
+- [x] Halaman recruitment dipercantik: banner ungu–merah muda dengan wilayah yang dibuka, kartu manfaat dua kolom, formulir tanpa bingkai ganda.
