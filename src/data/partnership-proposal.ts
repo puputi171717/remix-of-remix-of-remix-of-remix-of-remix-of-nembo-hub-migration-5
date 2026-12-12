@@ -1,3 +1,4 @@
+import { susunPesanWa } from "@/lib/wa-message";
 import { z } from "zod";
 import { NEMPO_WA_URL } from "@/lib/contact";
 
@@ -120,19 +121,20 @@ export type PartnershipProposal = {
 
 /** Isi pesan WhatsApp yang disiapkan setelah formulir diisi. */
 export function buildPartnershipMessage(p: PartnershipProposal) {
-  const lines = [
-    "Halo Nempo! Saya mau ajukan kerja sama untuk program Nempo (Pasar Seni Garut 2027).",
-    "",
-    `Brand: ${p.brand_name}`,
-    `PIC: ${p.contact_name}`,
-    `WhatsApp: ${p.whatsapp}`,
-    `Email: ${p.email}`,
-    `Kategori brand: ${p.brand_category}`,
-    `Bentuk kerja sama: ${p.collaboration_types}`,
-  ];
-  if (p.budget_range) lines.push(`Kisaran anggaran: ${p.budget_range}`);
-  if (p.message) lines.push(`Usulan: ${p.message}`);
-  return lines.join("\n");
+  return susunPesanWa({
+    judul: "Pengajuan kerja sama",
+    salam: "Halo Nempo! Saya mau ajukan kerja sama untuk program Nempo (Pasar Seni Garut 2027).",
+    bagian: [
+      { judul: "Brand", baris: [`Brand: ${p.brand_name}`, `Kategori brand: ${p.brand_category}`] },
+      { judul: "Kontak", baris: [`PIC: ${p.contact_name}`, `WhatsApp: ${p.whatsapp}`, `Email: ${p.email}`] },
+      {
+        judul: "Kerja sama",
+        baris: [`Bentuk kerja sama: ${p.collaboration_types}`, p.budget_range && `Kisaran anggaran: ${p.budget_range}`],
+      },
+      { judul: "Usulan", baris: [p.message?.trim()] },
+    ],
+    penutup: "Terima kasih!",
+  });
 }
 
 /** Tautan WhatsApp resmi Nempo dengan isian formulir sudah terisi. */

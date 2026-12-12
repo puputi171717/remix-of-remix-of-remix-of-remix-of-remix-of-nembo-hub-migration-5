@@ -1,3 +1,4 @@
+import { susunPesanWa } from "@/lib/wa-message";
 import { NEMPO_WA_URL } from "@/lib/contact";
 
 export const jenisPenginapan = [
@@ -7,6 +8,17 @@ export const jenisPenginapan = [
 ] as const;
 
 export function penginapanWaUrl(jenis: string, tanggal: string, tamu: string, catatan: string) {
-  const pesan = ["Halo Nempo, saya ingin konsultasi penginapan di Garut.", `Jenis: ${jenis}`, `Tanggal menginap: ${tanggal || "Belum ditentukan"}`, `Jumlah tamu: ${tamu || "Belum ditentukan"}`, catatan.trim() ? `Kebutuhan: ${catatan.trim()}` : "", "Mohon informasi pilihan tempat, fasilitas, harga, dan ketersediaannya."].filter(Boolean).join("\n");
+  const pesan = susunPesanWa({
+    judul: "Konsultasi penginapan",
+    salam: "Halo Nempo, saya ingin konsultasi penginapan di Garut.",
+    bagian: [
+      {
+        judul: "Rencana menginap",
+        baris: [`Jenis: ${jenis}`, `Tanggal menginap: ${tanggal || "Belum ditentukan"}`, `Jumlah tamu: ${tamu || "Belum ditentukan"}`],
+      },
+      { judul: "Kebutuhan", baris: [catatan.trim()] },
+    ],
+    penutup: "Mohon informasi pilihan tempat, fasilitas, harga, dan ketersediaannya.",
+  });
   return `${NEMPO_WA_URL}?text=${encodeURIComponent(pesan)}`;
 }

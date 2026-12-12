@@ -1,3 +1,4 @@
+import { susunPesanWa } from "@/lib/wa-message";
 export const YEARBOOK_PHOTO_MAX_BYTES = 8 * 1024 * 1024;
 export const YEARBOOK_PHOTO_NAME_MAX = 50;
 export const YEARBOOK_PHOTO_CAPTION_MAX = 140;
@@ -66,11 +67,14 @@ export function validateYearbookPhotoSubmission(
 export function yearbookPhotoWaUrl(waUrl: string, name: string, caption: string): string {
   const cleanName = name.trim().replace(/\s+/g, " ").slice(0, YEARBOOK_PHOTO_NAME_MAX) || YEARBOOK_PHOTO_DEFAULT_NAME;
   const cleanCaption = caption.trim().slice(0, YEARBOOK_PHOTO_CAPTION_MAX);
-  const text = [
-    "Halo Nempo, saya mau kirim foto momen sekolah untuk yearbook.",
-    `Nama: ${cleanName}`,
-    ...(cleanCaption ? [`Cerita singkat: ${cleanCaption}`] : []),
-    "Fotonya saya lampirkan di chat ini.",
-  ].join("\n");
+  const text = susunPesanWa({
+    judul: "Foto momen yearbook",
+    salam: "Halo Nempo, saya mau kirim foto momen sekolah untuk yearbook.",
+    bagian: [
+      { judul: "Pengirim", baris: [`Nama: ${cleanName}`] },
+      { judul: "Cerita singkat", baris: [cleanCaption] },
+    ],
+    penutup: "Fotonya saya lampirkan di chat ini.",
+  });
   return `${waUrl}?text=${encodeURIComponent(text)}`;
 }

@@ -35,7 +35,7 @@ describe("semua formulir dikirim lewat WhatsApp", () => {
   it("foto yearbook membuka pesan WhatsApp; nama kosong menjadi Teman sekelas", () => {
     const teks = decodeURIComponent(yearbookPhotoWaUrl("https://wa.me/6285724981356", " ", "Juara lomba").split("?text=")[1] ?? "");
     expect(teks).toContain("Nama: Teman sekelas");
-    expect(teks).toContain("Cerita singkat: Juara lomba");
+    expect(teks).toContain("*Cerita singkat*\nJuara lomba");
   });
 
   it("tidak ada formulir yang menyimpan ke database atau mengunggah berkas", () => {

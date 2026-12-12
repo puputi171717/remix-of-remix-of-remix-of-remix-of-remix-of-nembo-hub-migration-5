@@ -1,3 +1,4 @@
+import { susunPesanWa } from "@/lib/wa-message";
 // Talent Management — talent categories Nempo can book for events and productions.
 // From Kenalan Nempo ("Creator & talent: konten, foto, video, panggung") and the wedding adat performers.
 // Talent fees are quoted per event; no fixed prices are published.
@@ -26,15 +27,19 @@ export function buildTalentRequestMessage(r: TalentRequest): string {
   const names = r.talentIds
     .map((id) => TALENT_CATEGORIES.find((c) => c.id === id)?.name)
     .filter(Boolean) as string[];
-  const lines = [
-    "Halo Nempo, saya mau booking talent 🙌",
-    `Acara: ${r.eventType || "-"}`,
-    `Talent: ${names.length ? names.join(", ") : "-"}`,
-    `Tanggal: ${r.date.trim() || "-"}`,
-    `Lokasi: ${r.location.trim() || "-"}`,
-  ];
-  if (r.note.trim()) lines.push(`Catatan: ${r.note.trim()}`);
-  return lines.join("\n");
+  return susunPesanWa({
+    judul: "Booking talent",
+    salam: "Halo Nempo, saya mau booking talent.",
+    bagian: [
+      {
+        judul: "Acara",
+        baris: [`Acara: ${r.eventType || "-"}`, `Tanggal: ${r.date.trim() || "-"}`, `Lokasi: ${r.location.trim() || "-"}`],
+      },
+      { judul: "Talent", baris: [`Talent: ${names.length ? names.join(", ") : "-"}`] },
+      { judul: "Catatan", baris: [r.note.trim()] },
+    ],
+    penutup: "Mohon info ketersediaan dan penawarannya. Terima kasih!",
+  });
 }
 
 /** Opens the Nempo WhatsApp chat with the request already typed in. */

@@ -1,3 +1,4 @@
+import { susunPesanWa } from "@/lib/wa-message";
 import { NEMPO_WA_URL } from "@/lib/contact";
 
 export type ZonaGarut = "semua" | "gunung" | "sungai" | "pesisir" | "kota";
@@ -233,12 +234,21 @@ export function raksaBumiProgramWaUrl(programNama: string): string {
 }
 
 export function raksaBumiRencanaWaUrl(rencana: RencanaAksi): string {
-  const text = [
-    "Halo, saya ingin merancang aksi Raksa Bumi Garut:",
-    `- Program: ${rencana.program.namaSunda} (${rencana.program.judul})`,
-    `- Wilayah: ${rencana.program.lokasiGarut}`,
-    `- Perkiraan peserta: ${rencana.peserta} orang`,
-    `- Durasi: ${rencana.durasi}`,
-  ].join("\n");
+  const text = susunPesanWa({
+    judul: "Rencana aksi Raksa Bumi",
+    salam: "Halo, saya ingin merancang aksi Raksa Bumi Garut.",
+    bagian: [
+      {
+        judul: "Rencana",
+        baris: [
+          `Program: ${rencana.program.namaSunda} (${rencana.program.judul})`,
+          `Wilayah: ${rencana.program.lokasiGarut}`,
+          `Perkiraan peserta: ${rencana.peserta} orang`,
+          `Durasi: ${rencana.durasi}`,
+        ],
+      },
+    ],
+    penutup: "Mohon dibantu langkah selanjutnya. Terima kasih!",
+  });
   return `${NEMPO_WA_URL}?text=${encodeURIComponent(text)}`;
 }

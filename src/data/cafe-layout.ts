@@ -1,3 +1,4 @@
+import { susunPesanWa } from "@/lib/wa-message";
 // Browser-safe data: denah meja Good Story Cafe.
 // Sumber: file denah venue LAYOUT_GSC_CAFE_2.pdf (stage musik, VIP 1-2, M1-M52,
 // meja 53-57 di strip bar, dan catatan "Nomor Meja Tambahan: 58-65").
@@ -84,16 +85,22 @@ export function cafeReservationMessage(input: CafeReservationInput): string {
   const meja = input.table
     ? `${input.table}${zone ? ` (${zone.label})` : ""}`
     : "belum dipilih — mohon dibantu posisi terbaik";
-  const lines = [
-    `Halo NEMPO, saya mau reservasi kursi untuk ${input.eventName}.`,
-    `Tanggal: ${fmtTanggal(input.eventDate) || "-"}`,
-    `Jam acara: ${jam || "-"}`,
-    `Tempat: ${input.location || "-"}`,
-    `Meja dipilih: ${meja}`,
-    "Nama: ",
-    "Jumlah orang: ",
-  ];
-  return lines.join("\n");
+  return susunPesanWa({
+    judul: "Reservasi kursi",
+    salam: `Halo NEMPO, saya mau reservasi kursi untuk ${input.eventName}.`,
+    bagian: [
+      {
+        judul: "Acara",
+        baris: [
+          `Tanggal: ${fmtTanggal(input.eventDate) || "-"}`,
+          `Jam acara: ${jam || "-"}`,
+          `Tempat: ${input.location || "-"}`,
+          `Meja dipilih: ${meja}`,
+        ],
+      },
+      { judul: "Pemesan", baris: ["Nama: ", "Jumlah orang: "] },
+    ],
+  });
 }
 
 /** Tautan WhatsApp khusus reservasi event dengan pesan sudah terisi. */

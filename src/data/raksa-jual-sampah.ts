@@ -1,3 +1,4 @@
+import { susunPesanWa } from "@/lib/wa-message";
 import { NEMPO_WA_URL } from "@/lib/contact";
 
 export const SARAN_JENIS_SAMPAH = ["Plastik", "Kertas & kardus", "Logam", "Kaca", "Tekstil", "Karet"] as const;
@@ -48,15 +49,21 @@ export function validasiPengajuanSampah(data: PengajuanSampah): string | null {
 
 export function pengajuanSampahWaUrl(data: PengajuanSampah): string | null {
   if (validasiPengajuanSampah(data)) return null;
-  const pesan = [
-    "Halo Raksa Bumi Garut, saya ingin mengajukan penjualan sampah.",
-    `Nama: ${data.nama.trim()}`,
-    `Lokasi: ${data.lokasi.trim()}`,
-    "", "Rincian sampah:",
-    ...data.items.map((item, i) => `${i + 1}. ${item.jenis.trim()} — ${Number(item.berat.replace(",", "."))} kg — ${item.kondisi}`),
-    `Total perkiraan: ${totalBeratSampah(data.items)} kg`,
-    ...(data.catatan.trim() ? [`Catatan: ${data.catatan.trim()}`] : []),
-    "", "Mohon konfirmasi kelayakan daur ulang, harga, dan pengaturan penyerahannya.",
-  ].join("\n");
+  const pesan = susunPesanWa({
+    judul: "Pengajuan jual sampah",
+    salam: "Halo Raksa Bumi Garut, saya ingin mengajukan penjualan sampah.",
+    bagian: [
+      { judul: "Pengaju", baris: [`Nama: ${data.nama.trim()}`, `Lokasi: ${data.lokasi.trim()}`] },
+      {
+        judul: "Rincian sampah",
+        baris: [
+          ...data.items.map((item, i) => `${i + 1}. ${item.jenis.trim()} — ${Number(item.berat.replace(",", "."))} kg — ${item.kondisi}`),
+          `Total perkiraan: ${totalBeratSampah(data.items)} kg`,
+        ],
+      },
+      { judul: "Catatan", baris: [data.catatan.trim()] },
+    ],
+    penutup: "Mohon konfirmasi kelayakan daur ulang, harga, dan pengaturan penyerahannya.",
+  });
   return `${NEMPO_WA_URL}?text=${encodeURIComponent(pesan)}`;
 }

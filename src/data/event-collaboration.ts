@@ -1,3 +1,4 @@
+import { susunPesanWa } from "@/lib/wa-message";
 import { NEMPO_WA_URL } from "@/lib/contact";
 
 export const EVENT_COLLABORATION = {
@@ -46,16 +47,22 @@ export type CollaborationInterest = { name: string; venueName: string; venueType
 export function collaborationInterestWaUrl(d: CollaborationInterest): string {
   const model = EVENT_COLLABORATION.models.find(m => m.id === d.model)?.title ?? "Belum tahu, mau diskusi";
   const concept = EVENT_COLLABORATION.concepts.find(c => c.id === d.concept)?.title ?? "Belum ada / ide sendiri";
-  const lines = [
-    "Halo Nempo.id, saya tertarik kolaborasi acara.",
-    "",
-    `Nama: ${d.name}`,
-    `Tempat: ${d.venueName} (${d.venueType})`,
-    `Kota: ${d.city}`,
-    `Skema minat: ${model}`,
-    `Konsep minat: ${concept}`,
-  ];
-  if (d.talents.length) lines.push(`Talent diminati: ${d.talents.join(", ")}`);
-  if (d.notes) lines.push(`Catatan: ${d.notes}`);
-  return `${NEMPO_WA_URL}?text=${encodeURIComponent(lines.join("\n"))}`;
+  const pesan = susunPesanWa({
+    judul: "Kolaborasi acara",
+    salam: "Halo Nempo.id, saya tertarik kolaborasi acara.",
+    bagian: [
+      { judul: "Tempat", baris: [`Nama: ${d.name}`, `Tempat: ${d.venueName} (${d.venueType})`, `Kota: ${d.city}`] },
+      {
+        judul: "Minat",
+        baris: [
+          `Skema minat: ${model}`,
+          `Konsep minat: ${concept}`,
+          d.talents.length > 0 && `Talent diminati: ${d.talents.join(", ")}`,
+        ],
+      },
+      { judul: "Catatan", baris: [d.notes.trim()] },
+    ],
+    penutup: "Mari bahas lebih lanjut. Terima kasih!",
+  });
+  return `${NEMPO_WA_URL}?text=${encodeURIComponent(pesan)}`;
 }

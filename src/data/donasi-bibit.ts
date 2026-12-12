@@ -1,3 +1,4 @@
+import { susunPesanWa } from "@/lib/wa-message";
 import { NEMPO_WA_URL } from "@/lib/contact";
 
 /** Alur donasi bibit; status diisi tim, bukan oleh pengunjung. */
@@ -187,27 +188,31 @@ export function susunPeringkat(baris: BarisPeringkat[], batas = PERINGKAT_TAMPIL
 
 /** Pesan WhatsApp ringkas setelah donasi tercatat. */
 export function waDonasiUrl(d: Pick<DonasiTersimpan, "kode" | "nama" | "jenisBibit" | "jumlah">) {
-  const text = [
-    "Halo Raksa Bumi Garut, saya sudah donasi bibit:",
-    `- Nomor donasi: ${d.kode}`,
-    `- Atas nama: ${d.nama}`,
-    `- Bibit: ${d.jenisBibit}`,
-    `- Jumlah: ${d.jumlah}`,
-    "Kapan bibit bisa saya serahkan, dan lewat mana?",
-  ].join("\n");
+  const text = susunPesanWa({
+    judul: "Donasi bibit",
+    salam: "Halo Raksa Bumi Garut, saya sudah donasi bibit.",
+    bagian: [
+      {
+        judul: "Donasi",
+        baris: [`Nomor donasi: ${d.kode}`, `Atas nama: ${d.nama}`, `Bibit: ${d.jenisBibit}`, `Jumlah: ${d.jumlah}`],
+      },
+    ],
+    penutup: "Kapan bibit bisa saya serahkan, dan lewat mana?",
+  });
   return `${NEMPO_WA_URL}?text=${encodeURIComponent(text)}`;
 }
 
 /** Pesan WhatsApp berisi isian formulir donasi; donasi tidak disimpan di situs. */
 export function waDonasiBaruUrl(d: { nama: string; whatsapp: string; jenisBibit: string; jumlah: number; catatan: string }) {
-  const text = [
-    "Halo Raksa Bumi Garut, saya mau donasi bibit:",
-    `- Atas nama: ${d.nama}`,
-    `- Nomor WhatsApp: ${d.whatsapp}`,
-    `- Bibit: ${d.jenisBibit}`,
-    `- Jumlah: ${d.jumlah}`,
-    ...(d.catatan ? [`- Catatan: ${d.catatan}`] : []),
-    "Kapan bibit bisa saya serahkan, dan lewat mana?",
-  ].join("\n");
+  const text = susunPesanWa({
+    judul: "Donasi bibit",
+    salam: "Halo Raksa Bumi Garut, saya mau donasi bibit.",
+    bagian: [
+      { judul: "Donatur", baris: [`Atas nama: ${d.nama}`, `Nomor WhatsApp: ${d.whatsapp}`] },
+      { judul: "Bibit", baris: [`Bibit: ${d.jenisBibit}`, `Jumlah: ${d.jumlah}`] },
+      { judul: "Catatan", baris: [d.catatan.trim()] },
+    ],
+    penutup: "Kapan bibit bisa saya serahkan, dan lewat mana?",
+  });
   return `${NEMPO_WA_URL}?text=${encodeURIComponent(text)}`;
 }
