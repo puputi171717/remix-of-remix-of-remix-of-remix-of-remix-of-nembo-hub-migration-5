@@ -135,23 +135,36 @@ export type CommunityApplication = {
   reason?: string;
 };
 
-/** Isi pesan WhatsApp yang disiapkan setelah formulir diisi. */
+/**
+ * Isi pesan WhatsApp yang disiapkan setelah formulir diisi.
+ * Disusun per bagian dengan judul tebal (*...*) supaya mudah dibaca tim.
+ */
 export function buildApplicationMessage(app: CommunityApplication) {
+  const handle = app.social_handle ? normalizeSocialHandle(app.social_handle) : "";
+  const origin = originOptions.includes(app.origin_type as (typeof originOptions)[number])
+    ? originLabels[app.origin_type as (typeof originOptions)[number]]
+    : app.origin_type;
+  const reason = app.reason?.trim();
+
   const lines = [
+    "*PENDAFTARAN NEMPO COMMUNITY*",
     "Halo Nempo! Saya mau daftar Nempo Community.",
     "",
+    "*Data diri*",
     `Nama: ${app.full_name}`,
     `WhatsApp: ${app.whatsapp}`,
     `Email: ${app.email}`,
-    ...(app.social_handle && normalizeSocialHandle(app.social_handle)
-      ? [`${app.social_platform || socialPlatforms[0]}: @${normalizeSocialHandle(app.social_handle)}`]
-      : []),
+    ...(handle ? [`${app.social_platform || socialPlatforms[0]}: @${handle}`] : []),
+    "",
+    "*Pilihan*",
     ...(app.region ? [`Wilayah Nempo Community: ${app.region}`] : []),
-    `Asal: ${originOptions.includes(app.origin_type as (typeof originOptions)[number]) ? originLabels[app.origin_type as (typeof originOptions)[number]] : app.origin_type}${app.origin_name ? ` — ${app.origin_name}` : ""}`,
+    `Asal: ${origin}${app.origin_name ? ` — ${app.origin_name}` : ""}`,
     `Minat: ${app.interest}`,
+    ...(app.hobby ? [`Hobi: ${app.hobby}`] : []),
+    ...(reason ? ["", "*Cerita singkat*", reason] : []),
+    "",
+    "Terima kasih!",
   ];
-  if (app.hobby) lines.push(`Hobi: ${app.hobby}`);
-  if (app.reason) lines.push(`Cerita: ${app.reason}`);
   return lines.join("\n");
 }
 

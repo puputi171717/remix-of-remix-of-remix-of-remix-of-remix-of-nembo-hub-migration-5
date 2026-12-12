@@ -85,7 +85,19 @@ describe("formulir recruitment", () => {
     expect(msg).toContain("asep@example.com");
     expect(msg).toContain("Asal: Kuliah — Universitas Garut");
     expect(msg).toContain("Minat: Videografer dan Fotographer");
-    expect(msg).toContain("Cerita: Suka motret acara kampus");
+    expect(msg).toContain("*Cerita singkat*\nSuka motret acara kampus");
+  });
+
+  it("pesan WhatsApp tersusun per bagian: judul, data diri, pilihan, cerita", () => {
+    const lines = buildApplicationMessage({ ...sample, region: "Garut", hobby: "Musik" }).split("\n");
+    expect(lines[0]).toBe("*PENDAFTARAN NEMPO COMMUNITY*");
+    const at = (text: string) => lines.findIndex((line) => line.startsWith(text));
+    const order = ["*Data diri*", "Nama:", "WhatsApp:", "Email:", "*Pilihan*", "Wilayah Nempo Community:", "Asal:", "Minat:", "Hobi:", "*Cerita singkat*"].map(at);
+    expect(order.every((index) => index >= 0)).toBe(true);
+    expect(order).toEqual([...order].sort((x, y) => x - y));
+    for (const heading of ["*Data diri*", "*Pilihan*", "*Cerita singkat*"]) {
+      expect(lines[lines.indexOf(heading) - 1]).toBe("");
+    }
   });
 
   it("fresh graduate tanpa nama asal tidak menambah tanda pisah", () => {
@@ -96,7 +108,7 @@ describe("formulir recruitment", () => {
 
   it("tanpa cerita opsional, pesan tidak menambah baris cerita", () => {
     const msg = buildApplicationMessage({ ...sample, reason: undefined });
-    expect(msg).not.toContain("Cerita:");
+    expect(msg).not.toContain("Cerita");
   });
 
   it("tautan menuju WhatsApp resmi Nempo dengan pesan terisi", () => {
