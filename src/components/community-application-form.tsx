@@ -234,6 +234,9 @@ export function CommunityApplicationForm() {
               <label htmlFor="social_handle" className={labelClass}>
                 Nama akun medsos
               </label>
+              <p id="social_handle_hint" className="-mt-1 mb-2 text-xs leading-relaxed text-[#6d6488]">
+                Pilih salah satu: <strong className="font-bold text-[#a62f78]">Instagram</strong> atau <strong className="font-bold text-[#a62f78]">TikTok</strong>, lalu tulis nama akunmu. Cukup satu akun yang paling aktif.
+              </p>
               <div className="grid gap-2 sm:grid-cols-[auto_minmax(0,1fr)]">
                 <div role="radiogroup" aria-label="Pilih media sosial" className="grid grid-cols-2 gap-1 rounded-2xl bg-[#f1effa] p-1">
                   {socialPlatforms.map((platform) => {
@@ -263,6 +266,7 @@ export function CommunityApplicationForm() {
                   </span>
                   <input
                     id="social_handle"
+                    aria-describedby="social_handle_hint"
                     type="text"
                     inputMode="text"
                     autoCapitalize="none"
