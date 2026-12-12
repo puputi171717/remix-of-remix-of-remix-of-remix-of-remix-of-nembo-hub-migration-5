@@ -269,7 +269,7 @@ export function CommunityApplicationForm() {
                     autoCorrect="off"
                     spellCheck={false}
                     value={form.social_handle}
-                    onChange={(e) => updateField("social_handle", e.target.value)}
+                    onChange={(e) => updateField("social_handle", e.target.value.replace(/^@+/, ""))}
                     placeholder={`nama akun ${form.social_platform}`}
                     className={inputClass + " pl-9"}
                     maxLength={31}
