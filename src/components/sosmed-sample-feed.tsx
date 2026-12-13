@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, CookingPot, CupSoda, Droplets, Flame, FlaskConical, MessageCircleHeart, Soup, Sparkles, Tag, UserPlus, Utensils, type LucideIcon } from "lucide-react";
+import { ChevronLeft, ChevronRight, CookingPot, CupSoda, Droplets, Flame, FlaskConical, Home, KeyRound, MapPin, MessageCircleHeart, Ruler, Soup, Sparkles, Tag, UserPlus, Utensils, type LucideIcon } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { SOSMED_FOOD_SAMPLE, type SosmedSamplePost } from "@/data/sosmed-food-sample";
 import { SOSMED_SKINCARE_SAMPLE } from "@/data/sosmed-skincare-sample";
+import { SOSMED_PERUMAHAN_SAMPLE } from "@/data/sosmed-perumahan-sample";
 
 interface SampleFeedProps {
   id: string;
@@ -53,6 +54,21 @@ const SAMPLES: SampleFeedProps[] = [
     ],
     sample: SOSMED_SKINCARE_SAMPLE,
   },
+  {
+    id: "perumahan",
+    themeClass: "sosmed-perumahan-sample",
+    category: "Perumahan",
+    heading: "Feed perumahan yang elegan dan meyakinkan",
+    logoIcon: Home,
+    logoLines: ["SAWALA"],
+    highlights: [
+      { icon: Home, label: "Tipe Unit" },
+      { icon: MapPin, label: "Lokasi" },
+      { icon: Ruler, label: "Denah" },
+      { icon: KeyRound, label: "Promo" },
+    ],
+    sample: SOSMED_PERUMAHAN_SAMPLE,
+  },
 ];
 
 /** Contoh feed per kategori dalam satu bagian bertab, supaya halaman tidak memanjang. */
@@ -83,7 +99,7 @@ export function SosmedSampleShowcase() {
         <div
           role="tablist"
           aria-label="Kategori contoh desain"
-          className="mx-auto mt-4 grid w-full max-w-xs gap-1 rounded-full border border-border bg-card p-1 shadow-sm"
+          className="mx-auto mt-4 grid w-full max-w-sm gap-1 rounded-full border border-border bg-card p-1 shadow-sm"
           style={{ gridTemplateColumns: `repeat(${SAMPLES.length}, minmax(0, 1fr))` }}
         >
           {SAMPLES.map((s) => {

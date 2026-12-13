@@ -3046,3 +3046,11 @@ html, body, #root {
   --sample-chip: rgb(255 255 255 / 0.65);
   --sample-glow: rgb(255 255 255 / 0.7);
 }
+.sosmed-perumahan-sample {
+  --sample-bg: linear-gradient(160deg, #123a85 0%, #0b2a66 55%, #071c47 100%);
+  --sample-accent: #ffffff;
+  --sample-on-accent: #0b2a66;
+  --sample-ink: #ffffff;
+  --sample-chip: rgb(255 255 255 / 0.18);
+  --sample-glow: rgb(214 170 92 / 0.3);
+}
