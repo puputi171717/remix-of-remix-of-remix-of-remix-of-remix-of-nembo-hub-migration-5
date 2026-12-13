@@ -815,6 +815,9 @@ body,
   --color-brand-paper: #f3faff;
   --color-cake: #e11d48;
   --color-cake-deep: #9f1239;
+  --color-sample-red: #c8102e;
+  --color-sample-gold: #ffc21a;
+  --color-sample-ink: #ffffff;
   --color-cake-soft: #ffe4e6;
   --color-cake-paper: #fff5f7;
   --color-brand-orange: #f97316;
@@ -3019,4 +3022,9 @@ html, body, #root {
   0% { opacity: 0; transform: translateY(0.75em) scale(0.92); }
   45% { opacity: 0; transform: translateY(0.75em) scale(0.92); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Contoh feed Food (brand rekaan) di halaman Sosmed Management */
+.sosmed-food-sample {
+  background: linear-gradient(160deg, #a50d24 0%, #7a0a1c 55%, #5c0816 100%);
 }
