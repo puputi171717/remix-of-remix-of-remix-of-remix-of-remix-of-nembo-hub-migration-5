@@ -136,7 +136,6 @@
 - [x] Add private Vercel storage for GGS settings, bookings, transactions, and backups without the old database credentials.
 - [x] Keep existing Lovable Cloud data available; never overwrite it or silently store only on one device.
 - [x] Verified GGS login, booking save/read after reload, public settings privacy, and deletion on tablet and phone against Cloud; 203 GGS tests passed, including the Blob driver, backup-date handling, and public-booking rate limit.
-- [ ] Verify the owner's newly created Vercel Blob store after the owner finishes tidying the current preview data and redeploys; the preview data is the source to keep.
 - [x] Audited 38 public routes on preview and www.nempogarut.com, plus loaded-state rechecks, main admin/team sign-ins, and every GGS data menu. Preview pages and workspaces open without runtime errors; password gates are intentional. The live site still runs the old deployment and shows the removed GGS warning until redeploy. Content tables remain intentionally empty, while bundled GGS services/schedules are visible.
 
 - [x] Hapus seluruh web GGS (halaman, admin, foto, server, data). Tabel GGS kosong masih ada, ditandai tidak dipakai.
@@ -147,7 +146,6 @@
 - [x] Sisa teknis GGS: gaya tak terpakai dihapus; tiga tabel GGS kosong ditandai DEPRECATED (penghapusan tabel diblokir izin proyek). Mitra/portofolio GGS Beauty tetap tampil atas pilihan pemilik.
 - [x] "Paket digital usahamu" di beranda: dijadikan carousel otomatis satu baris seperti bagian lain, rapi/presisi di semua ukuran layar.
 - [x] Tombol "Login" dihapus dari menu atas web (halaman /team tetap bisa dibuka lewat alamat langsung).
-- [ ] Catatan arsip media di database (`media_archive`) masih memuat alamat lama untuk 19 berkas; berkas data awal dan `src/data/media-archive.json` sudah benar. Tidak memengaruhi tampilan situs.
 - [x] Paket digital: dua kartu penuh per slide di HP/tablet (tanpa kartu terpotong), kartu ketiga di slide berikutnya.
 - [x] Tombol Putar/Jeda di carousel paket digital dihapus; titik penanda tidak lagi menghentikan pergeseran otomatis.
 - [x] Paket digital: satu kartu penuh per slide di HP, dua di tablet, tiga di layar lebar (pilihan pemilik).
@@ -166,19 +164,15 @@
 - [x] Kotak Paket Digital Usahamu dipadatkan lagi: kartu HP 575px -> 493px (bagian 798px -> 716px); gambar preview yang pipih diganti potret halaman contoh selebar layar HP di samping keterangan, dan ketiganya dicatat di arsip media (64 berkas).
 - [x] Kotak Paket Digital Usahamu dipadatkan: tinggi bagian di HP 1029px -> 798px, kartu 575px, teks tetap terbaca dan harga/tombol sejajar di tiga kartu.
 - [x] Tambahkan file preview ke arsip cadangan media: 61 berkas tercatat (termasuk 42 media preview) di `src/data/media-archive.json`, seed pemulihan, dan tabel `media_archive`.
-- [ ] Snapshot struktur database tidak lagi menampilkan trigger `on_auth_user_confirmed_grant_admin` (pemberian peran admin otomatis); belum dipastikan apakah trigger hilang di proyek ini atau hanya tak terlihat oleh sesi sandbox. Periksa saat membuat akun admin.
 
 ## Penghapusan admin (11 Des 2026)
 - [x] Hapus admin CMS (kode `src/apps/cms`, akun admin bawaan) dan tanam penawaran klien Tour & Travel di situs tanpa database.
 - [x] Hapus halaman Nempo Team (/team) beserta kode dan tesnya (pilihan pemilik); alamat /team kini 404.
-- [ ] Tabel admin/tim (15 tabel tim, daftar email admin, pengaturan situs, profil, 3 tabel GGS, cache titik sampah) sudah ditutup aksesnya dan ditandai tidak dipakai; penghapusan penuh ditolak setelan izin "Execute backward incompatible database migrations" = Never allow. Menunggu pemilik mengubah izin, lalu hapus tabel + rapikan `backup.ts`, seed tim, dan `database/external`.
 - [x] Formulir komunitas dan kerja sama: hanya ke WhatsApp, arsip database dihentikan (pilihan pemilik); dua tabelnya ditutup.
 - [x] Semua formulir ke WhatsApp (pilihan pemilik): pendaftaran lomba, donasi bibit, dan kiriman foto yearbook berhenti memakai database; cek progres, sertifikat, dan papan peringkat donasi ikut dihapus. Tabelnya ditutup, belum dihapus (izin).
-- [ ] 4 tes gagal sejak remix (bukan dari penghapusan admin): pengunjung masih bisa membuka `site_settings` dan `team_private_details` (tabel kosong), 64 pointer media masih menunjuk penyimpanan proyek lama, dan catatan aturan formulir komunitas belum memuat "Public Relation".
 - [x] Hapus fitur beli tiket event (halaman checkout dan cek tiket, tombol pesan tiket) — pilihan pemilik.
 - [x] Portofolio event: pemilik menyebut isinya link Instagram tertanam; cabut pembacaan database-nya.
 - [x] Lepas seluruh situs dari database (pilihan pemilik): banner, mitra, event, konten halaman dibaca dari isi tertanam saja.
-- [ ] Semua tabel sudah ditutup dan ditandai tidak dipakai, tetapi belum dihapus: izin "Execute backward incompatible database migrations" masih Never allow. Setelah pemilik mengubahnya, hapus tabel lalu rapikan seed dan `database/external`. Halaman `/backup` dan `backup.ts` sudah dihapus (11 Des 2026).
 
 ## Halaman komunitas (12 Des 2026)
 - [x] Ikon berang-berang di kartu "Siapa yang bisa daftar" diganti rusa.
