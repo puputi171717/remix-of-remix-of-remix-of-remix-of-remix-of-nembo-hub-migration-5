@@ -477,13 +477,23 @@ export default function KomunitasPage() {
             aria-hidden
             className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#d85da4]/10 blur-3xl"
           />
-          <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 sm:py-20 lg:grid-cols-[.72fr_1.28fr] lg:gap-20 lg:px-8">
+          <div className="relative mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[.85fr_1.15fr] lg:items-center lg:gap-16 lg:px-8">
             <div>
-              <h2 className="max-w-md text-2xl font-black leading-tight tracking-[-0.04em] text-[#37215b] sm:text-3xl lg:text-4xl">
+              <h2 className="max-w-lg text-balance text-2xl font-black leading-tight tracking-[-0.04em] text-[#37215b] sm:text-3xl lg:text-4xl">
                 Datang dengan rasa ingin tahu.
                 <br />
                 <span className="text-[#a62f78]">Pulang bawa cerita.</span>
               </h2>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {["Musik", "Seni", "Komunitas", "Ide baru"].map((label) => (
+                  <li
+                    key={label}
+                    className="rounded-full border border-[#d9d3f0] bg-white/70 px-3.5 py-1.5 text-xs font-bold text-[#37215b]"
+                  >
+                    {label}
+                  </li>
+                ))}
+              </ul>
             </div>
             <div className="max-w-2xl">
               <p className="text-base font-semibold leading-7 text-[#3f3564] sm:text-lg sm:leading-8 lg:text-xl">

@@ -27,16 +27,18 @@ type TeamProfile = {
   name: string;
   field: string;
   color: string;
+  /** Posisi potong foto; diisi untuk foto yang kepalanya dekat tepi atas. */
+  position?: string;
 };
 
 
 /* Foto tim asli (wajah tetap, busana formal hasil AI). Nama asli tim. */
 const realTeamProfiles: TeamProfile[] = [
-  { image: teamMember01, name: "Berliana", field: "Creative Lead", color: "linear-gradient(135deg, #0891b2, #0e7490)" },
+  { image: teamMember01, name: "Berliana", field: "Creative Lead", color: "linear-gradient(135deg, #0891b2, #0e7490)", position: "center top" },
   { image: teamMember02, name: "Obi", field: "Videographer", color: "linear-gradient(135deg, #ea580c, #c2410c)" },
-  { image: teamMember03, name: "Lodia", field: "Social Media", color: "linear-gradient(135deg, #059669, #047857)" },
+  { image: teamMember03, name: "Lodia", field: "Social Media", color: "linear-gradient(135deg, #059669, #047857)", position: "center top" },
   { image: teamMember04, name: "Rasya", field: "Content Creator", color: "linear-gradient(135deg, #2563eb, #1d4ed8)" },
-  { image: teamMember05, name: "Yuri", field: "Designer", color: "linear-gradient(135deg, #8b5cf6, #6d28d9)" },
+  { image: teamMember05, name: "Yuri", field: "Designer", color: "linear-gradient(135deg, #8b5cf6, #6d28d9)", position: "center top" },
   { image: teamMember06, name: "Fadilah", field: "Photographer", color: "linear-gradient(135deg, #db2777, #be185d)" },
   { image: teamMember07, name: "Justin", field: "Video Editor", color: "linear-gradient(135deg, #4f46e5, #3730a3)" },
   { image: teamMember08, name: "Bimo", field: "Social Media", color: "linear-gradient(135deg, #059669, #047857)" },
@@ -274,6 +276,7 @@ export function NempoCreatorTeamCard() {
                       alt={`Anggota tim Nempo — ${profile.field}`}
                       loading="eager"
                       draggable={false}
+                      {...(profile.position ? { style: { objectPosition: profile.position } } : {})}
                     />
                   </div>
                   <span

@@ -10,6 +10,8 @@
 - [x] Sebutan GGS Beauty tetap sebagai mitra/portofolio (pilihan pemilik); sisa gaya dihapus, tabel kosong ditandai tidak dipakai.
 
 ## Current requests
+- [x] 13 Des 2026: Keamanan: header pengaman kini terpasang di semua respons, pintasan inspeksi Mac/Firefox ikut diblokir, pustaka bercelah diperbarui dan xlsx + @vercel/blob yang tidak dipakai dibuang.
+- [x] 13 Des 2026: Halaman komunitas: isi ruang kosong bagian "Datang dengan rasa ingin tahu" dan betulkan potongan foto anggota.
 - [x] 11 Des 2026: Hapus dua berkas yang tidak dipakai situs setelah pemeriksaan rujukan: PDF proposal Midnight Mystery dan video nail art; mengurangi berkas sekitar 4,4 MB tanpa mengubah halaman.
 - [x] 11 Des 2026: Kecilkan berkas gambar, audio, dan video yang berat: audio 128 kbps tanpa sampul, gambar >60KB dipadatkan, video yearbook CRF30; public 55MB -> 44MB.
 - [x] 11 Des 2026: Perbaiki halaman Nempo Community yang masih berantakan: latar bagian dibuat menyambung (gradasi, tidak ada garis krem mendadak), jarak antar bagian diperketat, slider kegiatan diperkecil, dan tombol mengambang hanya ikon di ponsel (170px -> 50px).
@@ -19,7 +21,6 @@
 - [x] Tambahkan jenjang karir Nempo Community setelah 6 bulan (Anggota → Anggota Aktif → Koordinator Divisi/Wilayah → Core Team) di halaman pendaftaran dan komunitas; nama jenjang dan aturannya buatan tim, masih bisa diubah pemilik.
 - [x] Tambahkan minat "Public Relation" pada pilihan minat komunitas: formulir, kartu halaman komunitas, dan pesan WhatsApp.
 - [x] Halaman komunitas dibuat lebih menarik (tahap pertama): slot kosong di baris terakhir kartu minat diisi kartu "Minatmu belum ada di daftar?", kartu "Cara Ikut" diberi ikon dan garis warna, angka di atas diganti kartu kecil, dan kartu jenjang karir diberi warna per jenjang dengan waktu di baris sendiri.
-- [ ] Tahap berikutnya halaman komunitas, menunggu persetujuan pemilik: mengisi ruang kosong besar di bagian "Datang dengan rasa ingin tahu", menghaluskan pergantian warna latar antar bagian, dan memperbaiki foto anggota yang terpotong di leher.
 - [x] Ganti nama Kalamuda Community menjadi Nempo Community pada beranda, komunitas, pendaftaran, label kegiatan, judul halaman, dan pesan WhatsApp; foto dan alamat akun tetap.
 - [x] Slider Paket Digital Usahamu terus otomatis setelah disentuh, digeser, difokuskan, atau dipilih titiknya; berulang dari Menu PDF ke Link Bio.
 - [x] Ubah kartu Paket Digital Usahamu menjadi etalase mini: gambar contoh utuh, harga di samping, tiga manfaat utama, dan tombol Pesan/Preview sejajar; tetap ringkas di HP.

@@ -16,13 +16,15 @@ const OWNER_HOSTS: string[] = [];
 /** Keys that open DevTools, view source, or save the page. */
 export function shouldBlockInspectKey(
   key: string,
-  mods: { ctrlKey: boolean; metaKey: boolean; shiftKey: boolean },
+  mods: { ctrlKey: boolean; metaKey: boolean; shiftKey: boolean; altKey?: boolean },
 ): boolean {
   const k = key.toUpperCase();
   const modifier = mods.ctrlKey || mods.metaKey;
   if (key === "F12") return true;
-  // Ctrl/Cmd + Shift + I (inspect), J (console), C (picker)
-  if (modifier && mods.shiftKey && ["I", "J", "C"].includes(k)) return true;
+  // Ctrl/Cmd + Shift + I (inspect), J (console), C (picker), K (Firefox console), E (Firefox network)
+  if (modifier && mods.shiftKey && ["I", "J", "C", "K", "E"].includes(k)) return true;
+  // Mac: Cmd + Option + I / J / C / U
+  if (mods.metaKey && mods.altKey && ["I", "J", "C", "U"].includes(k)) return true;
   // Ctrl/Cmd + U (view source), Ctrl/Cmd + S (save page)
   if (modifier && !mods.shiftKey && ["U", "S"].includes(k)) return true;
   return false;
@@ -65,6 +67,7 @@ export function installInspectGuard(
       ctrlKey: event.ctrlKey,
       metaKey: event.metaKey,
       shiftKey: event.shiftKey,
+      altKey: event.altKey,
     })) {
       event.preventDefault();
       event.stopPropagation();

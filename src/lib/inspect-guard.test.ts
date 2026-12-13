@@ -17,6 +17,9 @@ describe("inspect guard", () => {
     expect(shouldBlockInspectKey("I", ctrlShift)).toBe(true);
     expect(shouldBlockInspectKey("J", ctrlShift)).toBe(true);
     expect(shouldBlockInspectKey("C", ctrlShift)).toBe(true);
+    expect(shouldBlockInspectKey("K", ctrlShift)).toBe(true);
+    expect(shouldBlockInspectKey("i", { ctrlKey: false, metaKey: true, shiftKey: false, altKey: true })).toBe(true);
+    expect(shouldBlockInspectKey("i", { ctrlKey: false, metaKey: false, shiftKey: false, altKey: true })).toBe(false);
     expect(shouldBlockInspectKey("u", ctrl)).toBe(true);
     expect(shouldBlockInspectKey("S", ctrl)).toBe(true);
   });
