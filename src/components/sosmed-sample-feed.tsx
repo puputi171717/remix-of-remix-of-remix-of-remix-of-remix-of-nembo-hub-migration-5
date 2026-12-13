@@ -1,37 +1,89 @@
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, CookingPot, CupSoda, Flame, Soup, UserPlus, Utensils } from "lucide-react";
+import { ChevronLeft, ChevronRight, CookingPot, CupSoda, Droplets, Flame, FlaskConical, MessageCircleHeart, Soup, Sparkles, Tag, UserPlus, Utensils, type LucideIcon } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { SOSMED_FOOD_SAMPLE } from "@/data/sosmed-food-sample";
+import { SOSMED_FOOD_SAMPLE, type SosmedSamplePost } from "@/data/sosmed-food-sample";
+import { SOSMED_SKINCARE_SAMPLE } from "@/data/sosmed-skincare-sample";
 
-const highlights = [
-  { icon: Soup, label: "Menu" },
-  { icon: CookingPot, label: "Pedas" },
-  { icon: CupSoda, label: "Minuman" },
-  { icon: Utensils, label: "Promo" },
-];
+interface SampleFeedProps {
+  sectionId: string;
+  /** Kelas tema di styles.css yang mengisi variabel --sample-*. */
+  themeClass: string;
+  category: string;
+  heading: string;
+  logoIcon: LucideIcon;
+  logoLines: [string, string?];
+  highlights: { icon: LucideIcon; label: string }[];
+  sample: {
+    handle: string;
+    brand: string;
+    tagline: string;
+    stats: { value: string; label: string }[];
+    posts: SosmedSamplePost[];
+  };
+}
 
 export function SosmedFoodSample() {
+  return (
+    <SosmedSampleFeed
+      sectionId="contoh-food"
+      themeClass="sosmed-food-sample"
+      category="Food"
+      heading="Feed kuliner yang bikin lapar"
+      logoIcon={Flame}
+      logoLines={["Warung", "Lada"]}
+      highlights={[
+        { icon: Soup, label: "Menu" },
+        { icon: CookingPot, label: "Pedas" },
+        { icon: CupSoda, label: "Minuman" },
+        { icon: Utensils, label: "Promo" },
+      ]}
+      sample={SOSMED_FOOD_SAMPLE}
+    />
+  );
+}
+
+export function SosmedSkincareSample() {
+  return (
+    <SosmedSampleFeed
+      sectionId="contoh-skincare"
+      themeClass="sosmed-skincare-sample"
+      category="Skin Care"
+      heading="Feed skin care yang bersih dan menenangkan"
+      logoIcon={Droplets}
+      logoLines={["EMBUN"]}
+      highlights={[
+        { icon: Sparkles, label: "Produk" },
+        { icon: FlaskConical, label: "Kandungan" },
+        { icon: MessageCircleHeart, label: "Ulasan" },
+        { icon: Tag, label: "Promo" },
+      ]}
+      sample={SOSMED_SKINCARE_SAMPLE}
+    />
+  );
+}
+
+function SosmedSampleFeed({ sectionId, themeClass, category, heading, logoIcon: LogoIcon, logoLines, highlights, sample }: SampleFeedProps) {
   const [index, setIndex] = useState<number | null>(null);
-  const { posts, handle, brand, tagline, stats } = SOSMED_FOOD_SAMPLE;
+  const { posts, handle, brand, tagline, stats } = sample;
   const total = posts.length;
   const current = index === null ? undefined : posts[index];
 
   return (
-    <section id="contoh-food" className="scroll-mt-24 px-4 py-12 sm:px-6">
+    <section id={sectionId} className="scroll-mt-24 px-4 py-8 sm:px-6">
       <div className="mb-5 text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-cake">Contoh desain · Food</p>
-        <h2 className="mt-1 text-[22px] font-extrabold leading-tight text-cake-deep">Feed kuliner yang bikin lapar</h2>
+        <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-cake">Contoh desain · {category}</p>
+        <h2 className="mt-1 text-[22px] font-extrabold leading-tight text-cake-deep">{heading}</h2>
         <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-muted-foreground">
           Sembilan unggahan dalam satu tone untuk brand contoh. Sentuh desain untuk memperbesar.
         </p>
       </div>
 
-      <div className="sosmed-food-sample relative isolate mx-auto max-w-xl overflow-hidden rounded-3xl p-4 shadow-xl sm:p-7">
-        <div className="pointer-events-none absolute -right-20 -top-24 -z-10 h-64 w-64 rounded-full bg-sample-gold/25 blur-3xl" />
+      <div className={`${themeClass} sosmed-sample relative isolate mx-auto max-w-xl overflow-hidden rounded-3xl p-4 shadow-xl sm:p-7`}>
+        <div className="pointer-events-none absolute -right-20 -top-24 -z-10 h-64 w-64 rounded-full bg-sample-glow blur-3xl" />
         <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 sm:gap-6">
-          <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-full bg-sample-red text-sample-gold shadow-lg ring-2 ring-sample-gold/40 sm:h-24 sm:w-24">
-            <Flame className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
-            <span className="mt-0.5 text-center text-[10px] font-extrabold leading-[1.05] sm:text-[11px]">Warung<br />Lada</span>
+          <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-full bg-sample-accent text-sample-on-accent shadow-lg ring-2 ring-sample-on-accent/40 sm:h-24 sm:w-24">
+            <LogoIcon className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
+            <span className="mt-0.5 text-center text-[10px] font-extrabold leading-[1.05] sm:text-[11px]">{logoLines[0]}{logoLines[1] ? <><br />{logoLines[1]}</> : null}</span>
           </div>
           <div className="min-w-0 text-sample-ink">
             <p className="truncate text-lg font-extrabold sm:text-xl">{handle}</p>
@@ -48,15 +100,15 @@ export function SosmedFoodSample() {
         </div>
 
         <div className="mt-4 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-2 text-sample-ink" aria-hidden="true">
-          <span className="rounded-lg bg-sample-ink/20 py-1.5 text-center text-xs font-semibold backdrop-blur">Following</span>
-          <span className="rounded-lg bg-sample-ink/20 py-1.5 text-center text-xs font-semibold backdrop-blur">Message</span>
-          <span className="flex items-center rounded-lg bg-sample-ink/20 px-3 backdrop-blur"><UserPlus className="h-4 w-4" /></span>
+          <span className="rounded-lg bg-sample-chip py-1.5 text-center text-xs font-semibold backdrop-blur">Following</span>
+          <span className="rounded-lg bg-sample-chip py-1.5 text-center text-xs font-semibold backdrop-blur">Message</span>
+          <span className="flex items-center rounded-lg bg-sample-chip px-3 backdrop-blur"><UserPlus className="h-4 w-4" /></span>
         </div>
 
         <div className="mt-4 grid grid-cols-4 gap-2 sm:gap-4" aria-hidden="true">
           {highlights.map((h) => (
             <div key={h.label} className="flex flex-col items-center gap-1">
-              <span className="flex aspect-square w-full max-w-[72px] items-center justify-center rounded-full bg-sample-red text-sample-gold shadow-md ring-2 ring-sample-gold/40">
+              <span className="flex aspect-square w-full max-w-[72px] items-center justify-center rounded-full bg-sample-accent text-sample-on-accent shadow-md ring-2 ring-sample-on-accent/40">
                 <h.icon className="h-6 w-6 sm:h-7 sm:w-7" />
               </span>
               <span className="text-[10px] font-semibold text-sample-ink/90">{h.label}</span>
@@ -71,7 +123,7 @@ export function SosmedFoodSample() {
                 type="button"
                 onClick={() => setIndex(i)}
                 aria-label={`Perbesar desain ${post.title}`}
-                className="block w-full overflow-hidden rounded-[3px] outline-hidden transition-opacity hover:opacity-90 focus-visible:ring-3 focus-visible:ring-sample-gold"
+                className="block w-full overflow-hidden rounded-[3px] outline-hidden transition-opacity hover:opacity-90 focus-visible:ring-3 focus-visible:ring-sample-on-accent"
               >
                 <img src={post.image} alt={`Contoh desain feed ${post.title} untuk ${brand}`} width={864} height={1080} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
               </button>

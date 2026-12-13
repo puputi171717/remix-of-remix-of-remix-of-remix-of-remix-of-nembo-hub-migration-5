@@ -815,9 +815,11 @@ body,
   --color-brand-paper: #f3faff;
   --color-cake: #e11d48;
   --color-cake-deep: #9f1239;
-  --color-sample-red: #c8102e;
-  --color-sample-gold: #ffc21a;
-  --color-sample-ink: #ffffff;
+  --color-sample-accent: var(--sample-accent);
+  --color-sample-on-accent: var(--sample-on-accent);
+  --color-sample-ink: var(--sample-ink);
+  --color-sample-chip: var(--sample-chip);
+  --color-sample-glow: var(--sample-glow);
   --color-cake-soft: #ffe4e6;
   --color-cake-paper: #fff5f7;
   --color-brand-orange: #f97316;
@@ -3024,7 +3026,23 @@ html, body, #root {
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Contoh feed Food (brand rekaan) di halaman Sosmed Management */
+/* Contoh feed per kategori (brand rekaan) di halaman Sosmed Management: tiap tema mengisi variabel --sample-*. */
+.sosmed-sample {
+  background: var(--sample-bg);
+}
 .sosmed-food-sample {
-  background: linear-gradient(160deg, #a50d24 0%, #7a0a1c 55%, #5c0816 100%);
+  --sample-bg: linear-gradient(160deg, #a50d24 0%, #7a0a1c 55%, #5c0816 100%);
+  --sample-accent: #c8102e;
+  --sample-on-accent: #ffc21a;
+  --sample-ink: #ffffff;
+  --sample-chip: rgb(255 255 255 / 0.2);
+  --sample-glow: rgb(255 194 26 / 0.25);
+}
+.sosmed-skincare-sample {
+  --sample-bg: linear-gradient(160deg, #eaf4ff 0%, #cfe4fb 55%, #b3d2f5 100%);
+  --sample-accent: #ffffff;
+  --sample-on-accent: #3f74c4;
+  --sample-ink: #17314a;
+  --sample-chip: rgb(255 255 255 / 0.65);
+  --sample-glow: rgb(255 255 255 / 0.7);
 }
