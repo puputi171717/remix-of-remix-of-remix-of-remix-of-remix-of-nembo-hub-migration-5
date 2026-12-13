@@ -1,7 +1,6 @@
 import { Layout } from "@/components/layout";
 import { SEO } from "@/components/seo";
 import { Link } from "@/lib/wouter";
-import { SosmedPortfolioGallery } from "@/components/sosmed-portfolio-gallery";
 import { InvitationCoverPreview } from "@/components/invitation-cover-preview";
 import { usePortfolioEvents } from "@/hooks/use-portfolio-events";
 import { invitationThemes } from "@/data/invitation-themes";
@@ -24,8 +23,8 @@ export default function PortofolioPage() {
     <Layout>
       <SEO
         title="Portofolio Nempo Creative Company"
-        description="Kumpulan portofolio Nempo Creative Company: event yang pernah digelar, konten sosmed, undangan digital, dan layanan kreatif lainnya."
-        keywords="portofolio Nempo, portofolio event organizer, portofolio sosmed, undangan digital Nempo"
+        description="Kumpulan portofolio Nempo Creative Company: event yang pernah digelar, undangan digital, dan layanan kreatif lainnya."
+        keywords="portofolio Nempo, portofolio event organizer, undangan digital Nempo"
         path="/portofolio"
       />
 
@@ -42,7 +41,7 @@ export default function PortofolioPage() {
               Semua portofolio, satu halaman.
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-7 text-white/65 sm:text-base">
-              Dari panggung event, konten sosmed, sampai undangan digital —
+              Dari panggung event sampai undangan digital —
               lihat hasil kerja kami sebelum mulai bareng Nempo.
             </p>
             <div className="mt-8 grid max-w-xl grid-cols-3 gap-3">
@@ -65,7 +64,6 @@ export default function PortofolioPage() {
           <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
             {[
               { id: "event", l: "Event" },
-              { id: "sosmed", l: "Sosmed" },
               { id: "undangan", l: "Undangan Digital" },
             ].map((t) => (
               <a key={t.id} href={`#${t.id}`} className="shrink-0 rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-bold text-slate-600 transition hover:border-[#0194f3] hover:text-[#0194f3]">
@@ -136,26 +134,6 @@ export default function PortofolioPage() {
                   </div>
                 </article>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ===== SOSMED ===== */}
-        <section id="sosmed" className="scroll-mt-16 bg-slate-50">
-          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-            <div className="max-w-xl">
-              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#0194f3]">
-                Sosmed Management
-              </span>
-              <h2 className="mt-2 text-2xl font-black tracking-[-0.035em] sm:text-3xl">
-                Konten sosmed tiap brand
-              </h2>
-              <p className="mt-3 text-sm leading-7 text-slate-500">
-                Sentuh karya untuk melihat sembilan unggahan dalam satu tone.
-              </p>
-            </div>
-            <div className="mt-8">
-              <SosmedPortfolioGallery />
             </div>
           </div>
         </section>
