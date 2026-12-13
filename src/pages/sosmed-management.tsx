@@ -8,7 +8,7 @@ import {
   Check, Plus, Minus, ArrowRight, MessageCircle, Instagram, Video, LayoutTemplate,
 } from "lucide-react";
 import { SOSMED_ADDONS, SOSMED_BUNDLES, SOSMED_MONTHLY_PACKAGES, SOSMED_UMKM_PROMO, bundleSaving, rupiah } from "@/data/sosmed-packages";
-import { SosmedFoodSample, SosmedSkincareSample } from "@/components/sosmed-sample-feed";
+import { SosmedSampleShowcase } from "@/components/sosmed-sample-feed";
 import { Reveal, SectionHead, ServiceHero, ServiceMarquee, StickerIcon, Squiggle, Burst, hand, heroOutlineBtn, cakeHeroPrimaryBtn, serviceKitCss } from "@/components/service-page-kit";
 
 const services = [
@@ -77,9 +77,8 @@ export default function SosmedManagementPage() {
             </div>
           </section>
 
-          {/* Contoh desain kategori Food */}
-          <SosmedFoodSample />
-          <SosmedSkincareSample />
+          {/* Contoh desain per kategori (bertab) */}
+          <SosmedSampleShowcase />
 
           {/* Monthly packages */}
           <section id="paket" className="scroll-mt-24 px-6 py-12">

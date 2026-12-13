@@ -5,7 +5,7 @@ import { SOSMED_FOOD_SAMPLE, type SosmedSamplePost } from "@/data/sosmed-food-sa
 import { SOSMED_SKINCARE_SAMPLE } from "@/data/sosmed-skincare-sample";
 
 interface SampleFeedProps {
-  sectionId: string;
+  id: string;
   /** Kelas tema di styles.css yang mengisi variabel --sample-*. */
   themeClass: string;
   category: string;
@@ -22,63 +22,111 @@ interface SampleFeedProps {
   };
 }
 
-export function SosmedFoodSample() {
+const SAMPLES: SampleFeedProps[] = [
+  {
+    id: "food",
+    themeClass: "sosmed-food-sample",
+    category: "Food",
+    heading: "Feed kuliner yang bikin lapar",
+    logoIcon: Flame,
+    logoLines: ["Warung", "Lada"],
+    highlights: [
+      { icon: Soup, label: "Menu" },
+      { icon: CookingPot, label: "Pedas" },
+      { icon: CupSoda, label: "Minuman" },
+      { icon: Utensils, label: "Promo" },
+    ],
+    sample: SOSMED_FOOD_SAMPLE,
+  },
+  {
+    id: "skincare",
+    themeClass: "sosmed-skincare-sample",
+    category: "Skin Care",
+    heading: "Feed skin care yang bersih dan menenangkan",
+    logoIcon: Droplets,
+    logoLines: ["EMBUN"],
+    highlights: [
+      { icon: Sparkles, label: "Produk" },
+      { icon: FlaskConical, label: "Kandungan" },
+      { icon: MessageCircleHeart, label: "Ulasan" },
+      { icon: Tag, label: "Promo" },
+    ],
+    sample: SOSMED_SKINCARE_SAMPLE,
+  },
+];
+
+/** Contoh feed per kategori dalam satu bagian bertab, supaya halaman tidak memanjang. */
+export function SosmedSampleShowcase() {
+  const [activeId, setActiveId] = useState(SAMPLES[0]?.id ?? "");
+  const active = SAMPLES.find((s) => s.id === activeId) ?? SAMPLES[0];
+  if (!active) return null;
+
+  const move = (step: number) => {
+    const i = SAMPLES.findIndex((s) => s.id === active.id);
+    const next = SAMPLES[(i + step + SAMPLES.length) % SAMPLES.length];
+    if (!next) return;
+    setActiveId(next.id);
+    document.getElementById(`tab-contoh-${next.id}`)?.focus();
+  };
+
   return (
-    <SosmedSampleFeed
-      sectionId="contoh-food"
-      themeClass="sosmed-food-sample"
-      category="Food"
-      heading="Feed kuliner yang bikin lapar"
-      logoIcon={Flame}
-      logoLines={["Warung", "Lada"]}
-      highlights={[
-        { icon: Soup, label: "Menu" },
-        { icon: CookingPot, label: "Pedas" },
-        { icon: CupSoda, label: "Minuman" },
-        { icon: Utensils, label: "Promo" },
-      ]}
-      sample={SOSMED_FOOD_SAMPLE}
-    />
+    <section id="contoh-desain" className="scroll-mt-24 px-4 py-8 sm:px-6">
+      <div className="mx-auto max-w-xl">
+        <div className="text-center">
+          <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-cake">Contoh desain</p>
+          <h2 className="mx-auto mt-1 flex min-h-[3.5rem] max-w-sm items-center justify-center text-balance text-[22px] font-extrabold leading-tight text-cake-deep">{active.heading}</h2>
+          <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-muted-foreground">
+            Pilih kategori, lalu sentuh desain untuk memperbesar.
+          </p>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Kategori contoh desain"
+          className="mx-auto mt-4 grid w-full max-w-xs gap-1 rounded-full border border-border bg-card p-1 shadow-sm"
+          style={{ gridTemplateColumns: `repeat(${SAMPLES.length}, minmax(0, 1fr))` }}
+        >
+          {SAMPLES.map((s) => {
+            const selected = s.id === active.id;
+            return (
+              <button
+                key={s.id}
+                id={`tab-contoh-${s.id}`}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls="panel-contoh-desain"
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActiveId(s.id)}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowRight") { e.preventDefault(); move(1); }
+                  if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); }
+                }}
+                className={`truncate rounded-full px-3 py-2 text-xs font-bold outline-hidden transition-colors focus-visible:ring-3 focus-visible:ring-cake/50 ${selected ? "bg-cake-deep text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-cake-deep"}`}
+              >
+                {s.category}
+              </button>
+            );
+          })}
+        </div>
+
+        <div id="panel-contoh-desain" role="tabpanel" aria-labelledby={`tab-contoh-${active.id}`} className="mt-4">
+          <SosmedSampleFeed key={active.id} {...active} />
+        </div>
+      </div>
+    </section>
   );
 }
 
-export function SosmedSkincareSample() {
-  return (
-    <SosmedSampleFeed
-      sectionId="contoh-skincare"
-      themeClass="sosmed-skincare-sample"
-      category="Skin Care"
-      heading="Feed skin care yang bersih dan menenangkan"
-      logoIcon={Droplets}
-      logoLines={["EMBUN"]}
-      highlights={[
-        { icon: Sparkles, label: "Produk" },
-        { icon: FlaskConical, label: "Kandungan" },
-        { icon: MessageCircleHeart, label: "Ulasan" },
-        { icon: Tag, label: "Promo" },
-      ]}
-      sample={SOSMED_SKINCARE_SAMPLE}
-    />
-  );
-}
-
-function SosmedSampleFeed({ sectionId, themeClass, category, heading, logoIcon: LogoIcon, logoLines, highlights, sample }: SampleFeedProps) {
+function SosmedSampleFeed({ themeClass, logoIcon: LogoIcon, logoLines, highlights, sample }: SampleFeedProps) {
   const [index, setIndex] = useState<number | null>(null);
   const { posts, handle, brand, tagline, stats } = sample;
   const total = posts.length;
   const current = index === null ? undefined : posts[index];
 
   return (
-    <section id={sectionId} className="scroll-mt-24 px-4 py-8 sm:px-6">
-      <div className="mb-5 text-center">
-        <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-cake">Contoh desain · {category}</p>
-        <h2 className="mt-1 text-[22px] font-extrabold leading-tight text-cake-deep">{heading}</h2>
-        <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-muted-foreground">
-          Sembilan unggahan dalam satu tone untuk brand contoh. Sentuh desain untuk memperbesar.
-        </p>
-      </div>
-
-      <div className={`${themeClass} sosmed-sample relative isolate mx-auto max-w-xl overflow-hidden rounded-3xl p-4 shadow-xl sm:p-7`}>
+    <>
+      <div className={`${themeClass} sosmed-sample relative isolate overflow-hidden rounded-3xl p-4 shadow-xl sm:p-7`}>
         <div className="pointer-events-none absolute -right-20 -top-24 -z-10 h-64 w-64 rounded-full bg-sample-glow blur-3xl" />
         <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 sm:gap-6">
           <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-full bg-sample-accent text-sample-on-accent shadow-lg ring-2 ring-sample-on-accent/40 sm:h-24 sm:w-24">
@@ -155,6 +203,6 @@ function SosmedSampleFeed({ sectionId, themeClass, category, heading, logoIcon: 
           )}
         </DialogContent>
       </Dialog>
-    </section>
+    </>
   );
 }
