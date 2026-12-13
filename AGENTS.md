@@ -50,3 +50,4 @@ use the editor.
 - Ticket checkout and ticket lookup are deleted; event pages send ticket orders to WhatsApp; why: the owner sells no tickets on the site.
 - Every multi-field visitor form builds its WhatsApp message with `susunPesanWa` (`src/lib/wa-message.ts`): bold title, greeting, bold-titled sections of `Label: value` lines, closing; why: the owner wants every submission to arrive in the same tidy layout.
 - Every response leaves `src/server.ts` through `withSecurityHeaders` (`src/lib/security-policy.ts`), which never overrides a header a route set itself; why: the security headers must reach every page, not sit unused in a constant.
+- All new content media (images, video, audio, documents) is committed as real files inside the repo and imported from there; never reference external storage, a CDN, or a pointer without its file; why: content must survive a remix.
