@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 import { JingleProvider } from "@/contexts/jingle-context";
 import { RouteTransition } from "@/components/route-transition";
+import { FestiveSnow } from "@/components/festive-snow";
 
 
 import appCss from "../styles.css?url";
@@ -154,6 +155,7 @@ function RootComponent() {
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
         <RouteTransition />
+        <FestiveSnow />
       </JingleProvider>
     </QueryClientProvider>
   );

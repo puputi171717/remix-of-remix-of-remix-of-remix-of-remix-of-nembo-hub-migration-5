@@ -18,6 +18,7 @@ import { JeepHomeShowcase } from "@/components/jeep-home-showcase";
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { NempoFactsSection } from "@/components/nempo-facts-section";
 import { NempoServicesSection } from "@/components/nempo-services-section";
+import { FestiveGreeting } from "@/components/festive-greeting";
 import { NempoHomeCtaBanner } from "@/components/nempo-home-cta-banner";
 import { KALA_MUDA_WELCOME_SLIDE, type KalaMudaWelcomeSlide } from "@/data/kala-muda-welcome";
 import { NempoPartnershipCarousel } from "@/components/nempo-partnership-carousel";
@@ -606,6 +607,7 @@ export default function Home() {
           keywords="event organizer garut, wedding organizer garut, sosmed management, undangan digital, web development, design creative"
         path="/"
       />
+      <FestiveGreeting />
       {/* ══ HERO — 3-Card Coverflow ══════════════════════════════════════════ */}
       <section className="w-full bg-white overflow-hidden pt-4 pb-3 md:pt-6 md:pb-4 mt-2 md:mt-0" style={{ contain: "layout paint", isolation: "isolate" }}>
         {/* Coverflow track — overflow:hidden + translate3d forces iOS to clip transforms */}

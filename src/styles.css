@@ -3054,3 +3054,69 @@ html, body, #root {
   --sample-chip: rgb(255 255 255 / 0.18);
   --sample-glow: rgb(214 170 92 / 0.3);
 }
+
+/* ── Musim Natal & Tahun Baru ─────────────────────────────────────────── */
+:root {
+  --xmas-night: oklch(0.24 0.07 262);
+  --xmas-pine: oklch(0.36 0.09 165);
+  --xmas-pine-light: oklch(0.52 0.12 158);
+  --xmas-berry: oklch(0.58 0.21 22);
+  --xmas-gold: oklch(0.86 0.14 88);
+  --xmas-snow: oklch(0.99 0.01 240);
+  --xmas-ice: oklch(0.72 0.09 235);
+}
+.festive-snow { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; }
+.festive-flake {
+  position: absolute; top: -8vh; width: var(--snow-size); height: var(--snow-size); border-radius: 9999px;
+  background: var(--xmas-snow); box-shadow: 0 0 6px 1px color-mix(in oklab, var(--xmas-ice) 75%, transparent);
+  animation: festive-fall linear infinite; will-change: transform;
+}
+.festive-flake-star {
+  display: grid; place-items: center; background: none; box-shadow: none; color: var(--xmas-ice);
+  font-size: var(--snow-size); line-height: 1; text-shadow: 0 0 6px var(--xmas-snow);
+}
+@keyframes festive-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(var(--snow-drift), 58vh, 0) rotate(180deg); }
+  100% { transform: translate3d(calc(var(--snow-drift) * -0.6), 116vh, 0) rotate(360deg); }
+}
+.festive-card {
+  position: relative; overflow: hidden; border-radius: 1.5rem; color: var(--xmas-snow);
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--xmas-berry) 55%, transparent), transparent 60%),
+    linear-gradient(135deg, var(--xmas-night), var(--xmas-pine));
+  box-shadow: 0 18px 40px -22px var(--xmas-night);
+  animation: festive-rise .7s cubic-bezier(.2,.8,.2,1) both;
+}
+.festive-body { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: 2.25rem 1.25rem 1.5rem; }
+.festive-eyebrow { font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--xmas-gold); }
+.festive-title { margin-top: .4rem; font-size: clamp(1.45rem, 5.4vw, 2.6rem); font-weight: 800; line-height: 1.1; text-wrap: balance; }
+.festive-amp { color: var(--xmas-gold); }
+.festive-shine {
+  background: linear-gradient(100deg, var(--xmas-gold) 20%, var(--xmas-snow) 45%, var(--xmas-gold) 70%);
+  background-size: 220% 100%; background-clip: text; color: transparent;
+  animation: festive-shine 3.2s linear infinite;
+}
+.festive-text { margin-top: .6rem; max-width: 34rem; font-size: .85rem; line-height: 1.5; color: color-mix(in oklab, var(--xmas-snow) 85%, transparent); }
+.festive-tree { width: clamp(4.5rem, 20vw, 8.5rem); height: auto; flex-shrink: 0; transform-origin: 50% 100%; animation: festive-sway 4.5s ease-in-out infinite; }
+.festive-tree-leaf { fill: var(--xmas-pine-light); stroke: var(--xmas-pine); stroke-width: 2; stroke-linejoin: round; }
+.festive-tree-trunk { fill: oklch(0.42 0.07 55); }
+.festive-tree-star { fill: var(--xmas-gold); transform-origin: 60px 20px; animation: festive-twinkle 1.6s ease-in-out infinite; }
+.festive-bauble { animation: festive-twinkle 1.8s ease-in-out infinite; }
+.festive-bauble-0 { fill: var(--xmas-berry); }
+.festive-bauble-1 { fill: var(--xmas-gold); }
+.festive-bauble-2 { fill: var(--xmas-snow); }
+.festive-lights { position: absolute; inset: 0 0 auto 0; display: flex; justify-content: space-around; padding: 0 .75rem; border-top: 2px solid color-mix(in oklab, var(--xmas-snow) 35%, transparent); }
+.festive-lights span { width: .5rem; height: .7rem; margin-top: .15rem; border-radius: 0 0 9999px 9999px; background: var(--xmas-gold); box-shadow: 0 0 10px 2px var(--xmas-gold); animation: festive-twinkle 1.4s ease-in-out infinite; }
+.festive-lights span:nth-child(3n + 1) { background: var(--xmas-berry); box-shadow: 0 0 10px 2px var(--xmas-berry); }
+.festive-lights span:nth-child(3n + 2) { background: var(--xmas-pine-light); box-shadow: 0 0 10px 2px var(--xmas-pine-light); }
+.festive-stars span { position: absolute; width: 3px; height: 3px; border-radius: 9999px; background: var(--xmas-snow); animation: festive-twinkle 2.4s ease-in-out infinite; }
+@keyframes festive-twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.82); } }
+@keyframes festive-shine { to { background-position: -220% 0; } }
+@keyframes festive-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes festive-rise { from { opacity: 0; transform: translateY(14px); } }
+@media (min-width: 768px) { .festive-body { padding: 2.75rem 2.5rem 2.25rem; } .festive-text { font-size: 1rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .festive-snow { display: none; }
+  .festive-card, .festive-card * { animation: none !important; }
+}
