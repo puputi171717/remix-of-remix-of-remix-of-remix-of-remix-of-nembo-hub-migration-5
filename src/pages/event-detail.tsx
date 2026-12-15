@@ -1141,7 +1141,7 @@ function AtletTab({ accent, light }: { accent: string; light: string }) {
             {/* Email */}
             <div>
               <label className={lbl}>Email <span className="text-gray-300 font-normal normal-case">(opsional)</span></label>
-              <input type="email" value={form.email} onChange={f("email")} placeholder="email@contoh.com" className={inp} />
+              <input type="email" value={form.email} onChange={f("email")} placeholder="nama@email.com" className={inp} />
             </div>
 
             <button

@@ -461,8 +461,8 @@ export default function MomenKelasDemoPage() {
   return (
     <Layout minimalChrome hideBottomNav>
       <SEO
-        title={`Momen Digital Kelas ${kelasMeta.nama} — Contoh`}
-        description={`Contoh halaman momen digital untuk satu kelas: ${kelasMeta.nama} ${kelasMeta.sekolah} — wali kelas, pengurus, galeri momen, dan dinding pesan.`}
+        title={`Momen Digital Kelas ${kelasMeta.nama}`}
+        description={`Halaman momen digital untuk satu kelas: ${kelasMeta.nama} ${kelasMeta.sekolah} — wali kelas, pengurus, galeri momen, dan dinding pesan.`}
         path={kelasMeta.halaman}
       />
       <BackButton />

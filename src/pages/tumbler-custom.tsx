@@ -46,7 +46,7 @@ export default function TumblerCustomPage() {
         </div>
 
         <div className="flex flex-col">
-          <p className="inline-flex items-center gap-2 text-sm font-semibold text-primary"><CupSoda className="size-4" />Contoh desain: {design.design}</p>
+          <p className="inline-flex items-center gap-2 text-sm font-semibold text-primary"><CupSoda className="size-4" />Desain: {design.design}</p>
           <h2 className="mt-2 text-3xl font-bold">Cetak dua sisi</h2>
           <p className="mt-1 text-sm font-semibold text-muted-foreground">Kode produk: {design.code}</p>
 
@@ -59,8 +59,8 @@ export default function TumblerCustomPage() {
           </dl>
 
           <form id="konsultasi" onSubmit={event => { event.preventDefault(); window.open(tumblerConsultUrl(color.name, quantity, details, design), "_blank", "noopener,noreferrer"); }} className="mt-6 space-y-4">
-            <div><label htmlFor="tc-quantity" className="mb-2 block text-sm font-semibold">Jumlah <span className="font-normal text-muted-foreground">(opsional)</span></label><input id="tc-quantity" value={quantity} onChange={event => setQuantity(event.target.value)} placeholder="Contoh: 2 buah (sepasang)" maxLength={80} className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-foreground" /></div>
-            <div><label htmlFor="tc-details" className="mb-2 block text-sm font-semibold">Nama, tanggal, dan kata-kata <span className="font-normal text-muted-foreground">(opsional)</span></label><textarea id="tc-details" value={details} onChange={event => setDetails(event.target.value)} placeholder="Contoh: Dimas & Sari, 20.08.2023, kata-kata pilihan kalian…" maxLength={2000} rows={3} className="w-full resize-y rounded-md border border-input bg-background p-3 text-foreground" /></div>
+            <div><label htmlFor="tc-quantity" className="mb-2 block text-sm font-semibold">Jumlah <span className="font-normal text-muted-foreground">(opsional)</span></label><input id="tc-quantity" value={quantity} onChange={event => setQuantity(event.target.value)} placeholder="Misal: 2 buah (sepasang)" maxLength={80} className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-foreground" /></div>
+            <div><label htmlFor="tc-details" className="mb-2 block text-sm font-semibold">Nama, tanggal, dan kata-kata <span className="font-normal text-muted-foreground">(opsional)</span></label><textarea id="tc-details" value={details} onChange={event => setDetails(event.target.value)} placeholder="Misal: Dimas & Sari, 20.08.2023, kata-kata pilihan kalian…" maxLength={2000} rows={3} className="w-full resize-y rounded-md border border-input bg-background p-3 text-foreground" /></div>
             <Button type="submit" size="lg" className="w-full"><MessageCircle />Konsultasi via WhatsApp</Button>
             <p className="text-xs leading-5 text-muted-foreground">Foto kalian dikirim langsung di chat WhatsApp. Harga dan waktu pengerjaan dibicarakan bersama tim Nempo.</p>
           </form>
@@ -73,7 +73,7 @@ export default function TumblerCustomPage() {
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {tumblerCustomizable.map(item => <li key={item} className="flex items-center gap-2 rounded-xl border border-border bg-card p-4 text-sm font-semibold text-card-foreground"><Check className="size-4 shrink-0 text-primary" />{item}</li>)}
           </ul>
-          <p className="mt-6 text-xs leading-5 text-muted-foreground">Foto, nama, dan kata-kata di atas hanya contoh; desain akhir memakai foto dan tulisan dari kalian.</p>
+          <p className="mt-6 text-xs leading-5 text-muted-foreground">Foto, nama, dan kata-kata di atas hanya ilustrasi; desain akhir memakai foto dan tulisan dari kalian.</p>
         </div>
       </section>
     </main>

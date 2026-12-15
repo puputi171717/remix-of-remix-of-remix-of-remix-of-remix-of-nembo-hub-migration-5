@@ -24,8 +24,8 @@ function Stage() {
 }
 
 const events = [
-  { name: "Akad Nikah", time: "08.00 – 10.00 WIB", place: "Masjid Agung Garut (contoh)" },
-  { name: "Resepsi", time: "11.00 – 14.00 WIB", place: "Gedung Serbaguna, Garut (contoh)" },
+  { name: "Akad Nikah", time: "08.00 – 10.00 WIB", place: "Masjid Agung Garut" },
+  { name: "Resepsi", time: "11.00 – 14.00 WIB", place: "Gedung Serbaguna, Garut" },
 ];
 const rundown = [
   ["08.00", "Akad nikah & doa bersama"], ["10.00", "Sungkeman keluarga"], ["11.00", "Kirab & penyambutan tamu"], ["12.00", "Ramah tamah & hiburan"], ["13.30", "Sesi foto bersama"],
@@ -74,7 +74,7 @@ export function Nempo02Invitation() {
   const remaining = Math.max(0, new Date("2026-12-20T08:00:00+07:00").getTime() - now);
   const countdown = [Math.floor(remaining / 86400000), Math.floor(remaining / 3600000) % 24, Math.floor(remaining / 60000) % 60, Math.floor(remaining / 1000) % 60];
   const consult = `${NEMPO_WA_URL}?text=${encodeURIComponent("Halo Nempo, saya tertarik undangan NEMPO 02 — Biru Bunga (Spesial Tanpa Foto).")}`;
-  const calendar = "data:text/calendar;charset=utf-8," + encodeURIComponent("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:nempo02-demo@nempo\r\nDTSTAMP:20261031T000000Z\r\nDTSTART:20261220T010000Z\r\nDTEND:20261220T070000Z\r\nSUMMARY:Pernikahan Habib dan Adiba (Contoh)\r\nLOCATION:Garut - lokasi contoh\r\nEND:VEVENT\r\nEND:VCALENDAR");
+  const calendar = "data:text/calendar;charset=utf-8," + encodeURIComponent("BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:nempo02-demo@nempo\r\nDTSTAMP:20261031T000000Z\r\nDTSTART:20261220T010000Z\r\nDTEND:20261220T070000Z\r\nSUMMARY:Pernikahan Habib dan Adiba\r\nLOCATION:Garut\r\nEND:VEVENT\r\nEND:VCALENDAR");
 
   return <div className="nempo-one nempo-two relative min-h-screen overflow-x-hidden">
     <audio ref={audioRef} src={musicAsset} loop preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}/>
@@ -96,7 +96,7 @@ export function Nempo02Invitation() {
         <p className="mt-2 break-words text-xl">{guest}</p>
         <button type="button" onClick={openInvitation} aria-label="Buka Undangan" className="n02-seal n01-body mx-auto mt-8 text-[10px] font-semibold uppercase tracking-wider">Buka</button>
         <p className="n01-body mt-3 text-[11px] opacity-70">Ketuk segel untuk membuka undangan</p>
-        <p className="n01-body mt-6 text-[10px] opacity-60">Contoh undangan · Spesial Tanpa Foto</p>
+        <p className="n01-body mt-6 text-[10px] opacity-60">Pratinjau tema · Spesial Tanpa Foto</p>
       </div>
     </section> : <><main className="n01-enter">
       <section id="mempelai" className="n02-cover relative mx-auto max-w-5xl scroll-mt-20 overflow-hidden px-6 py-20 text-center">
@@ -120,12 +120,12 @@ export function Nempo02Invitation() {
         <div className="mx-auto mt-10 grid max-w-3xl gap-5 sm:grid-cols-2">{events.map((e) => <article key={e.name} className="n02-paper n01-line rounded-lg border p-6"><CalendarHeart className="n01-blue mx-auto size-6" strokeWidth={1}/><h3 className="mt-3 text-2xl">{e.name}</h3><p className="n01-body mt-3 text-xs leading-7">Minggu, 20 Desember 2026<br/>{e.time}<br/>{e.place}</p></article>)}</div>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button asChild variant="outline" className="n01-body rounded-md text-xs"><a href="https://www.google.com/maps/search/?api=1&query=Garut+Jawa+Barat" target="_blank" rel="noopener noreferrer"><MapPin/> Lihat area lokasi</a></Button>
-          <Button asChild variant="outline" className="n01-body rounded-md text-xs"><a href={calendar} download="NEMPO-02-kalender-contoh.ics"><CalendarPlus/> Simpan tanggal</a></Button>
+          <Button asChild variant="outline" className="n01-body rounded-md text-xs"><a href={calendar} download="NEMPO-02-kalender.ics"><CalendarPlus/> Simpan tanggal</a></Button>
         </div>
       </section>
 
       <section id="cerita" className="relative mx-auto max-w-5xl scroll-mt-20 px-6 py-16">
-        <div className="text-center"><BookHeart className="n01-blue mx-auto size-6" strokeWidth={1}/><p className="n01-label n01-blue mt-3">Every love has a story</p><h2 className="mt-3 text-3xl">Cerita yang bersemi</h2><p className="n01-body mt-3 text-[11px] opacity-70">Contoh cerita pasangan</p></div>
+        <div className="text-center"><BookHeart className="n01-blue mx-auto size-6" strokeWidth={1}/><p className="n01-label n01-blue mt-3">Every love has a story</p><h2 className="mt-3 text-3xl">Cerita yang bersemi</h2><p className="n01-body mt-3 text-[11px] opacity-70">Cerita ilustrasi</p></div>
         <ol className="mx-auto mt-10 grid max-w-4xl gap-5 sm:grid-cols-3">{story.map((item) => <li key={item.year} className="n02-paper n01-line rounded-lg border p-6 text-center"><p className="n01-label n02-gold">{item.year}</p><h3 className="mt-3 text-xl leading-snug">{item.title}</h3><p className="n01-body mt-3 text-xs leading-7">{item.text}</p></li>)}</ol>
       </section>
 
@@ -158,7 +158,7 @@ export function Nempo02Invitation() {
         <p className="n01-blue mt-3 text-3xl">Habib <span className="n02-gold">&</span> Adiba</p>
       </section>
 
-      <footer className="px-6 pb-24 pt-10 text-center"><p className="n01-label n01-blue">NEMPO 02 · Biru Bunga Tanpa Foto</p><Button asChild className="n01-body mt-4 rounded-md text-xs"><a href={consult} target="_blank" rel="noopener noreferrer"><Send/> Pesan tema ini</a></Button><p className="n01-body mt-5 text-[10px] leading-5 opacity-70">Nama, tanggal, lokasi, dan data hadiah merupakan contoh.<br/>Musik: Beautiful In White (Saxophone Cover) · Dori Wirawan<br/>Nempo.id Creative Company</p></footer>
+      <footer className="px-6 pb-24 pt-10 text-center"><p className="n01-label n01-blue">NEMPO 02 · Biru Bunga Tanpa Foto</p><Button asChild className="n01-body mt-4 rounded-md text-xs"><a href={consult} target="_blank" rel="noopener noreferrer"><Send/> Pesan tema ini</a></Button><p className="n01-body mt-5 text-[10px] leading-5 opacity-70">Nama, tanggal, lokasi, dan data hadiah hanya ilustrasi.<br/>Musik: Beautiful In White (Saxophone Cover) · Dori Wirawan<br/>Nempo.id Creative Company</p></footer>
     </main><nav aria-label="Bagian undangan" className="n01-nav n01-line n01-body fixed inset-x-0 bottom-0 z-30 flex justify-center gap-3 border-t px-3 py-4 sm:gap-8"><a href="#mempelai" className="n01-blue flex flex-col items-center gap-1 text-[10px] sm:flex-row sm:gap-2"><Heart className="size-4"/>Mempelai</a><a href="#acara" className="n01-blue flex flex-col items-center gap-1 text-[10px] sm:flex-row sm:gap-2"><CalendarHeart className="size-4"/>Acara</a><a href="#cerita" className="n01-blue flex flex-col items-center gap-1 text-[10px] sm:flex-row sm:gap-2"><BookHeart className="size-4"/>Cerita</a><a href="#susunan" className="n01-blue flex flex-col items-center gap-1 text-[10px] sm:flex-row sm:gap-2"><Clock className="size-4"/>Rundown</a><a href="#rsvp" className="n01-blue flex flex-col items-center gap-1 text-[10px] sm:flex-row sm:gap-2"><MessageCircle className="size-4"/>RSVP</a><button type="button" onClick={toggleMusic} aria-label={playing ? "Matikan musik" : "Putar musik"} className="n01-blue flex flex-col items-center gap-1 text-[10px] sm:flex-row sm:gap-2">{playing ? <Volume2 className="size-4"/> : <VolumeX className="size-4"/>}Musik</button></nav></>}
   </div>;
 }

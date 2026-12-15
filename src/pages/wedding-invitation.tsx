@@ -52,7 +52,7 @@ function InvitationPhone() {
         <div className="relative h-[420px]">
           {!opened ? (
             <div className="absolute inset-0">
-              <img src="/images/invitation-hero.jpg" alt="Contoh sampul undangan digital" className="h-full w-full object-cover" />
+              <img src="/images/invitation-hero.jpg" alt="Sampul undangan digital" className="h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-wed-ink/85 via-wed-ink/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5 text-center text-primary-foreground">
                 <p className="text-[10px] uppercase tracking-[0.3em] opacity-80">The Wedding of</p>
@@ -186,7 +186,7 @@ export default function WeddingInvitationPage() {
                 { src: "/images/invitation-detail.jpg", label: "detail" },
               ].map((img, i) => (
                 <figure key={img.src} className={`wed-card-pop relative overflow-hidden rounded-3xl border-4 border-card shadow-lg ${i === 1 ? "sm:-translate-y-4 rotate-1" : "-rotate-1"}`}>
-                  <img src={img.src} alt={`Contoh halaman ${img.label} undangan`} className="aspect-[3/4] w-full object-cover" loading="lazy" />
+                  <img src={img.src} alt={`Halaman ${img.label} undangan`} className="aspect-[3/4] w-full object-cover" loading="lazy" />
                   <figcaption className={`${hand} absolute bottom-2 left-3 rounded-full bg-card/90 px-2.5 text-base text-wed-rose`}>{img.label}</figcaption>
                 </figure>
               ))}
@@ -195,7 +195,7 @@ export default function WeddingInvitationPage() {
 
           {/* Themes */}
           <section id="tema" className="scroll-mt-20 pt-14">
-            <SectionHead eyebrow="Tema" title="Pilih tema, buka contohnya" note="klik untuk lihat undangan" />
+            <SectionHead eyebrow="Tema" title="Pilih tema, lalu buka" note="klik untuk lihat undangan" />
             <div className="mb-4 grid grid-cols-2 gap-2 lg:grid-cols-4" aria-label="Kategori tema undangan">
               {invitationCategories.map((item) => (
                 <Button key={item.key} variant="outline" type="button" aria-pressed={category === item.key} onClick={() => setCategory(item.key)} className={`h-auto min-h-9 whitespace-normal rounded-md px-2 py-2 text-[11px] leading-snug sm:text-xs ${category === item.key ? "border-primary bg-primary text-primary-foreground" : "border-primary/40 bg-card text-primary"}`}>
@@ -215,7 +215,7 @@ export default function WeddingInvitationPage() {
                     <p className="text-sm font-bold leading-snug text-primary">{t.name}</p>
                     <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t.mood}</p>
                     <p className="mb-3 mt-2 text-[10px] font-semibold leading-relaxed text-muted-foreground">{invitationCategories.find((item) => item.key === t.category)?.name}</p>
-                    <span className="mt-auto inline-flex items-center justify-between gap-2 border-t border-border pt-3 text-xs font-semibold text-primary">Lihat Contoh <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" /></span>
+                    <span className="mt-auto inline-flex items-center justify-between gap-2 border-t border-border pt-3 text-xs font-semibold text-primary">Lihat Tema <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" /></span>
                   </div>
                 </Link>
               ))}

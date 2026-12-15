@@ -740,7 +740,7 @@ export default function DigitalServicesPage() {
                 </div>
               </div>
               <div className="rounded-2xl border border-white bg-white/80 p-4 shadow-sm">
-                <p className="text-[10px] font-black uppercase tracking-[0.14em] text-orange-600">Contoh mulai paling ringan</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.14em] text-orange-600">Mulai paling ringan</p>
                 <div className="mt-3 space-y-2">
                   {unitServices.filter(({ title }) => ["Link Bio", "QR Menu", "Invoice & Faktur"].includes(title)).map(({ title, price, billing }) => (
                     <div key={title} className="flex items-center justify-between gap-3 border-b border-gray-100 pb-2 last:border-0 last:pb-0">
@@ -877,7 +877,7 @@ export default function DigitalServicesPage() {
                     required
                     value={consultation.businessType}
                     onChange={(event) => setConsultation((current) => ({ ...current, businessType: event.target.value }))}
-                    placeholder="Contoh: cafe, salon, retail"
+                    placeholder="Misal: cafe, salon, retail"
                     className="mt-2 w-full rounded-xl border border-cyan-100 bg-white px-3 py-3 text-sm font-normal text-gray-800 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-100"
                   />
                 </label>
@@ -900,7 +900,7 @@ export default function DigitalServicesPage() {
                   required
                   value={consultation.needs}
                   onChange={(event) => setConsultation((current) => ({ ...current, needs: event.target.value }))}
-                  placeholder="Contoh: stok sering tidak sesuai dan laporan masih manual"
+                  placeholder="Misal: stok sering tidak sesuai dan laporan masih manual"
                   rows={3}
                   className="mt-2 w-full resize-none rounded-xl border border-cyan-100 bg-white px-3 py-3 text-sm font-normal text-gray-800 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-100"
                 />
@@ -910,7 +910,7 @@ export default function DigitalServicesPage() {
                 <input
                   value={consultation.modules}
                   onChange={(event) => setConsultation((current) => ({ ...current, modules: event.target.value }))}
-                  placeholder="Contoh: CRM, Kasir, Gudang"
+                  placeholder="Misal: CRM, Kasir, Gudang"
                   className="mt-2 w-full rounded-xl border border-cyan-100 bg-white px-3 py-3 text-sm font-normal text-gray-800 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-100"
                 />
               </label>

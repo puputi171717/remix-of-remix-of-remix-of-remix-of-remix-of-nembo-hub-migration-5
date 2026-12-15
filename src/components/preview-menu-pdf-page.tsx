@@ -27,7 +27,7 @@ export default function MenuPdfPreview() {
         </div>
       </header>
       <main className="mx-auto max-w-md px-4 py-4">
-        <div className="mb-3 text-center"><h1 className="text-2xl font-bold">Dapur Ambu</h1><p className="mt-1 text-xs opacity-75">Masakan Sunda · Contoh desain menu</p></div>
+        <div className="mb-3 text-center"><h1 className="text-2xl font-bold">Dapur Ambu</h1><p className="mt-1 text-xs opacity-75">Masakan Sunda · Desain menu</p></div>
         <ol className="space-y-4" aria-label="Halaman menu">
           {pages.map((item, index) => (
             <li key={item.title}>

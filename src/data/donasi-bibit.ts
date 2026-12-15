@@ -77,7 +77,7 @@ export function validasiDonasi(isian: IsianDonasi):
   if (nama.length < 3) return { ok: false, galat: "Tulis nama lengkap minimal 3 huruf." };
   if (nama.length > 80) return { ok: false, galat: "Nama lengkap maksimal 80 huruf." };
   const nomor = bersihkanNomor(isian.whatsapp);
-  if (nomor.length < 9 || nomor.length > 15) return { ok: false, galat: "Nomor WhatsApp tidak valid. Contoh: 085724981356." };
+  if (nomor.length < 9 || nomor.length > 15) return { ok: false, galat: "Nomor WhatsApp tidak valid. Misal: 085724981356." };
   const jenis = isian.jenisBibit.trim().replace(/\s+/g, " ");
   if (jenis.length < 3) return { ok: false, galat: "Tulis jenis bibit yang didonasikan." };
   if (jenis.length > 120) return { ok: false, galat: "Jenis bibit maksimal 120 huruf." };

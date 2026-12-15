@@ -62,7 +62,7 @@ export function PetaTitikSampah() {
       </p>
 
       <div className="rb-peta-contoh mt-3" role="note">
-        <strong>Data contoh.</strong> Nama, alamat, dan posisi belum diverifikasi sebagai lokasi resmi.
+        <strong>Data sementara.</strong> Nama, alamat, dan posisi belum diverifikasi sebagai lokasi resmi.
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Jenis titik">
@@ -161,7 +161,7 @@ export function PetaTitikSampah() {
       </div>
 
       <p className="mt-5 text-xs leading-relaxed" style={{ color: "var(--na-muted)" }}>
-        Sebelum datang, konfirmasi alamat, jam buka, dan jenis sampah yang diterima kepada pengelola. Daftar contoh ini dapat diganti dengan data resmi tanpa memasang layanan peta.
+        Sebelum datang, konfirmasi alamat, jam buka, dan jenis sampah yang diterima kepada pengelola. Daftar ini dapat diganti dengan data resmi tanpa memasang layanan peta.
       </p>
     </main>
   );

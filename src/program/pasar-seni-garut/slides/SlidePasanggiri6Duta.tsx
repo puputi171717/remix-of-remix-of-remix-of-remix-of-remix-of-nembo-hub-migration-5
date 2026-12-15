@@ -17,7 +17,7 @@ export default function SlidePasanggiri6Duta() {
             {P.selempang.map((s, i) => (
               <figure key={s.warna} className="flex min-h-0 flex-col" style={masuk(go, 0.25 + i * 0.15, 'pop')}>
                 <div className="relative min-h-0 flex-1 overflow-hidden" style={{ border: '0.08cqw solid rgba(212,160,23,.5)' }}>
-                  <img src={`${base}${s.foto}`} alt={`Contoh selempang Duta Pasar Seni ${s.nama.toLowerCase()} dipakai`} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: 'center 25%' }} />
+                  <img src={`${base}${s.foto}`} alt={`Selempang Duta Pasar Seni ${s.nama.toLowerCase()} dipakai`} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: 'center 25%' }} />
                 </div>
                 <figcaption className="mt-[1cqh]">
                   <p className="font-psg-display font-bold" style={{ fontSize: '1.35cqw', color: '#f5e6c3' }}>{s.nama}</p>

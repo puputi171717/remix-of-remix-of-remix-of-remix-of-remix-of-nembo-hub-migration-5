@@ -38,7 +38,7 @@ export const EVENT_COLLABORATION = {
 export function eventCollaborationWaUrl(model?: string, concept?: string): string {
   const selected = EVENT_COLLABORATION.models.find(item => item.id === model);
   const idea = EVENT_COLLABORATION.concepts.find(item => item.id === concept);
-  const message = `Halo Nempo.id, saya ingin berdiskusi tentang kolaborasi acara untuk café atau tempat wisata.${selected ? ` Saya tertarik dengan skema ${selected.title}.` : ""}${idea ? ` Saya tertarik dengan contoh konsep "${idea.title}".` : ""} Mari bahas konsep, kebutuhan venue, dan kesepakatan kerja sama yang saling menguntungkan.`;
+  const message = `Halo Nempo.id, saya ingin berdiskusi tentang kolaborasi acara untuk café atau tempat wisata.${selected ? ` Saya tertarik dengan skema ${selected.title}.` : ""}${idea ? ` Saya tertarik dengan konsep "${idea.title}".` : ""} Mari bahas konsep, kebutuhan venue, dan kesepakatan kerja sama yang saling menguntungkan.`;
   return `${NEMPO_WA_URL}?text=${encodeURIComponent(message)}`;
 }
 

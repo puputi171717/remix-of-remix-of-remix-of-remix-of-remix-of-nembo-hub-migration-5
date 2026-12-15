@@ -640,7 +640,7 @@ function CreateEventModal({ onClose, onSubmit }: { onClose: () => void; onSubmit
   return (
     <ModalShell title="Buat event baru" description="Coba alur membuat event tanpa menyimpan data ke server." onClose={onClose}>
       <form onSubmit={onSubmit} className="space-y-4 p-5">
-        <FormField label="Nama event" name="name" placeholder="Contoh: Festival Kopi Garut" />
+        <FormField label="Nama event" name="name" placeholder="Misal: Festival Kopi Garut" />
         <div className="grid gap-3 sm:grid-cols-2">
           <FormField label="Tanggal" name="date" type="text" placeholder="25 Nov 2026" />
           <FormField label="Lokasi" name="venue" placeholder="Alun-alun Garut" />
@@ -658,7 +658,7 @@ function CreateTicketModal({ onClose, onSubmit }: { onClose: () => void; onSubmi
   return (
     <ModalShell title="Tambah jenis tiket" description="Buat tier tiket dan lihat langsung perubahannya di dashboard." onClose={onClose}>
       <form onSubmit={onSubmit} className="space-y-4 p-5">
-        <FormField label="Nama tiket" name="name" placeholder="Contoh: Early Bird" />
+        <FormField label="Nama tiket" name="name" placeholder="Misal: Early Bird" />
         <div className="grid gap-3 sm:grid-cols-2">
           <FormField label="Harga" name="price" placeholder="Rp85.000" />
           <FormField label="Kuota" name="quota" type="number" placeholder="250" />

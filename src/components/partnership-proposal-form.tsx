@@ -140,7 +140,7 @@ export function PartnershipProposalForm() {
               type="text"
               value={form.brand_name}
               onChange={(e) => updateField("brand_name", e.target.value)}
-              placeholder="Contoh: Kopi Sunda"
+              placeholder="Misal: Kopi Sunda"
               className={inputClass}
               maxLength={120}
             />

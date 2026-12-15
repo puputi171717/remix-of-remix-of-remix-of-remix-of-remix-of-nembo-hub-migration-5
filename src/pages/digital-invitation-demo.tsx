@@ -421,7 +421,7 @@ function InvitationGiftSection({ copied, onCopy }: { copied: GiftCopyTarget | nu
           <h3 className="mt-5 font-serif text-2xl font-semibold text-[#594136]">Kirim tanda kasih</h3>
           <p className="mt-2 text-xs leading-5 text-[#92735e]">Jika berkenan, kamu dapat mengirimkan hadiah melalui rekening berikut.</p>
           <div className="mt-5 border border-[#eadfd5] bg-[#f7f0e8] p-4">
-            <p className="text-[10px] font-black uppercase tracking-[0.12em] text-[#8c7768]">Contoh rekening</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.12em] text-[#8c7768]">Rekening</p>
             <p className="mt-2 text-sm font-black text-[#594136]">Bank BCA</p>
             <p className="mt-1 font-mono text-lg font-bold tracking-wide text-[#805538]">1234 5678 9012</p>
             <p className="mt-1 text-[10px] font-semibold text-[#92735e]">a.n. Alya Putri</p>
@@ -449,7 +449,7 @@ function InvitationGiftSection({ copied, onCopy }: { copied: GiftCopyTarget | nu
         </div>
       </div>
       <div className="mt-3 border border-[#eadfd5] bg-[#fffdf9] px-4 py-3 text-[10px] leading-5 text-[#92735e]">
-        Rekening dan alamat di atas adalah contoh tampilan untuk preview. Data asli dapat diatur sesuai kebutuhan pasangan.
+        Rekening dan alamat di atas adalah tampilan untuk preview. Data asli dapat diatur sesuai kebutuhan pasangan.
       </div>
     </section>
   );

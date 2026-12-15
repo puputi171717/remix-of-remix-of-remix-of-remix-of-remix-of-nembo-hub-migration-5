@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import MenuBookPage from "@/components/preview-menu-digital-page";
 
-const TITLE = "Contoh menu digital Sushi Nami — Nempo.id Creative Company";
-const DESCRIPTION = "Contoh Menu Digital Nempo.id: menu berfoto bergaya poster yang bisa dibalik per halaman langsung dari HP.";
+const TITLE = "Menu digital Sushi Nami — Nempo.id Creative Company";
+const DESCRIPTION = "Menu Digital Nempo.id: menu berfoto bergaya poster yang bisa dibalik per halaman langsung dari HP.";
 
 export const Route = createFileRoute("/preview/menu-digital")({
   head: () => ({

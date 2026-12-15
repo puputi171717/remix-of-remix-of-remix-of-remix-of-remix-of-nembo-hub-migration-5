@@ -93,8 +93,8 @@ export default function DonasiBibitPage() {
             </label>
             <label className="db-isi db-lebar">
               <span>Jenis bibit</span>
-              <input value={form.jenisBibit} onChange={isi("jenisBibit")} placeholder="Tulis sendiri, contoh: bibit kelengkeng" maxLength={120} />
-              <span className="db-chip-judul">Atau pilih contoh:</span>
+              <input value={form.jenisBibit} onChange={isi("jenisBibit")} placeholder="Tulis sendiri, misal: bibit kelengkeng" maxLength={120} />
+              <span className="db-chip-judul">Atau pilih cepat:</span>
               <span className="db-chip-baris">
                 {BIBIT_CONTOH.map((b) => (
                   <button
@@ -114,7 +114,7 @@ export default function DonasiBibitPage() {
             </label>
             <label className="db-isi db-lebar">
               <span>Catatan (boleh kosong)</span>
-              <textarea value={form.catatan} onChange={isi("catatan")} placeholder="Contoh: bibitnya siap diambil akhir pekan" rows={3} maxLength={400} />
+              <textarea value={form.catatan} onChange={isi("catatan")} placeholder="Misal: bibitnya siap diambil akhir pekan" rows={3} maxLength={400} />
             </label>
             {galat && (
               <p className="db-galat" role="alert">

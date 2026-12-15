@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import MenuPdfPreview from "@/components/preview-menu-pdf-page";
 
 const title = "Preview Menu PDF Dapur Ambu — Nempo.id Creative Company";
-const description = "Lihat contoh Menu PDF empat halaman untuk Dapur Ambu, dengan desain masakan Sunda, daftar menu dan harga. Unduh contoh dari Nempo.id.";
+const description = "Lihat Menu PDF empat halaman untuk Dapur Ambu, dengan desain masakan Sunda, daftar menu dan harga. Dibuat oleh Nempo.id.";
 
 export const Route = createFileRoute("/preview/menu-pdf")({
   head: () => ({ meta: [

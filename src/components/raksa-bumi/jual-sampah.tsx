@@ -56,7 +56,7 @@ export function JualSampahRaksa() {
             <legend className="sr-only">Sampah {i + 1}</legend>
             <div className="mb-3 flex items-center justify-between"><p className="rb-section-kicker text-xs">Jenis {i + 1}</p><Button type="button" variant="ghost" size="icon" disabled={items.length === 1} aria-label={`Hapus sampah ${i + 1}`} title="Hapus jenis sampah" onClick={() => { setItems((prev) => prev.filter((_, index) => index !== i)); setReview(false); }}><Trash2 /></Button></div>
             <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_7rem]">
-              <label className="rb-sale-label">Jenis sampah<input list="rb-jenis-sampah" aria-label={`Jenis sampah ${i + 1}`} maxLength={100} value={item.jenis} onChange={(e) => ubah(i, "jenis", e.target.value)} placeholder="Contoh: botol plastik" required /></label>
+              <label className="rb-sale-label">Jenis sampah<input list="rb-jenis-sampah" aria-label={`Jenis sampah ${i + 1}`} maxLength={100} value={item.jenis} onChange={(e) => ubah(i, "jenis", e.target.value)} placeholder="Misal: botol plastik" required /></label>
               <label className="rb-sale-label">Berat (kg)<input aria-label={`Berat sampah ${i + 1}`} inputMode="decimal" value={item.berat} onChange={(e) => ubah(i, "berat", e.target.value)} placeholder="0" required /></label>
             </div>
             <label className="rb-sale-label mt-3">Kondisi<select aria-label={`Kondisi sampah ${i + 1}`} value={item.kondisi} onChange={(e) => ubah(i, "kondisi", e.target.value)}><option>Sudah dipilah</option><option>Bersih & kering</option><option>Belum dipilah</option></select></label>

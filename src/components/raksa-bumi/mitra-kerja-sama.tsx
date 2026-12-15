@@ -67,7 +67,7 @@ export function MitraKerjaSamaRaksa() {
         </div>
       </div>
 
-      <p className="rb-section-muted mt-2 px-1 text-[11px]">Nama mitra di atas contoh sementara; daftar dan bentuk kerja sama dikonfirmasi tim.</p>
+      <p className="rb-section-muted mt-2 px-1 text-[11px]">Nama mitra di atas masih sementara; daftar dan bentuk kerja sama dikonfirmasi tim.</p>
     </section>
   );
 }

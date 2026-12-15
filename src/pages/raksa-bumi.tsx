@@ -161,7 +161,7 @@ export default function RaksaBumiPage() {
             </li>
           ))}
         </ul>
-        <p className="rb-section-muted mt-1 px-1 text-xs">Foto contoh; harga dan ketersediaan dikonfirmasi tim.</p>
+        <p className="rb-section-muted mt-1 px-1 text-xs">Foto ilustrasi; harga dan ketersediaan dikonfirmasi tim.</p>
       </section>
 
       <KalenderSampahRaksa />

@@ -181,7 +181,7 @@ export default function PenginapanPage() {
                   <input id="stay-date" type="date" className={inputClass} value={tanggal} onChange={(event) => setTanggal(event.target.value)} />
                 </label>
                 <label htmlFor="stay-guests" className="min-w-0 text-sm font-semibold"><span className="flex items-center gap-2"><Users className="size-4 text-stay-terracotta" />Jumlah tamu</span>
-                  <input id="stay-guests" type="number" min="1" step="1" className={inputClass} placeholder="Contoh: 4" value={tamu} onChange={(event) => setTamu(event.target.value)} />
+                  <input id="stay-guests" type="number" min="1" step="1" className={inputClass} placeholder="Misal: 4" value={tamu} onChange={(event) => setTamu(event.target.value)} />
                 </label>
               </div>
               <label htmlFor="stay-notes" className="text-sm font-semibold">Kebutuhan lainnya <span className="font-normal text-muted-foreground">(opsional)</span>

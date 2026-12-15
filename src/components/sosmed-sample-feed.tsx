@@ -82,14 +82,14 @@ export function SosmedSampleShowcase() {
     const next = SAMPLES[(i + step + SAMPLES.length) % SAMPLES.length];
     if (!next) return;
     setActiveId(next.id);
-    document.getElementById(`tab-contoh-${next.id}`)?.focus();
+    document.getElementById(`tab-desain-${next.id}`)?.focus();
   };
 
   return (
-    <section id="contoh-desain" className="scroll-mt-24 px-4 py-8 sm:px-6">
+    <section id="galeri-desain" className="scroll-mt-24 px-4 py-8 sm:px-6">
       <div className="mx-auto max-w-xl">
         <div className="text-center">
-          <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-cake">Contoh desain</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-cake">Desain feed</p>
           <h2 className="mx-auto mt-1 flex min-h-[3.5rem] max-w-sm items-center justify-center text-balance text-[22px] font-extrabold leading-tight text-cake-deep">{active.heading}</h2>
           <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-muted-foreground">
             Pilih kategori, lalu sentuh desain untuk memperbesar.
@@ -98,7 +98,7 @@ export function SosmedSampleShowcase() {
 
         <div
           role="tablist"
-          aria-label="Kategori contoh desain"
+          aria-label="Kategori desain"
           className="mx-auto mt-4 grid w-full max-w-sm gap-1 rounded-full border border-border bg-card p-1 shadow-sm"
           style={{ gridTemplateColumns: `repeat(${SAMPLES.length}, minmax(0, 1fr))` }}
         >
@@ -107,11 +107,11 @@ export function SosmedSampleShowcase() {
             return (
               <button
                 key={s.id}
-                id={`tab-contoh-${s.id}`}
+                id={`tab-desain-${s.id}`}
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                aria-controls="panel-contoh-desain"
+                aria-controls="panel-galeri-desain"
                 tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveId(s.id)}
                 onKeyDown={(e) => {
@@ -126,7 +126,7 @@ export function SosmedSampleShowcase() {
           })}
         </div>
 
-        <div id="panel-contoh-desain" role="tabpanel" aria-labelledby={`tab-contoh-${active.id}`} className="mt-4">
+        <div id="panel-galeri-desain" role="tabpanel" aria-labelledby={`tab-desain-${active.id}`} className="mt-4">
           <SosmedSampleFeed key={active.id} {...active} />
         </div>
       </div>
@@ -189,13 +189,13 @@ function SosmedSampleFeed({ themeClass, logoIcon: LogoIcon, logoLines, highlight
                 aria-label={`Perbesar desain ${post.title}`}
                 className="block w-full overflow-hidden rounded-[3px] outline-hidden transition-opacity hover:opacity-90 focus-visible:ring-3 focus-visible:ring-sample-on-accent"
               >
-                <img src={post.image} alt={`Contoh desain feed ${post.title} untuk ${brand}`} width={864} height={1080} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
+                <img src={post.image} alt={`Desain feed ${post.title} untuk ${brand}`} width={864} height={1080} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
               </button>
             </li>
           ))}
         </ul>
 
-        <p className="mt-4 text-center text-[11px] text-sample-ink/80">Brand contoh · desain &amp; foto dibuat dengan AI oleh Nempo</p>
+        <p className="mt-4 text-center text-[11px] text-sample-ink/80">Desain &amp; foto oleh Nempo</p>
       </div>
 
       <Dialog open={current !== undefined} onOpenChange={(isOpen) => { if (!isOpen) setIndex(null); }}>
@@ -206,7 +206,7 @@ function SosmedSampleFeed({ themeClass, logoIcon: LogoIcon, logoLines, highlight
           </div>
           {current && index !== null && (
             <>
-              <img src={current.image} alt={`Contoh desain feed ${current.title}`} width={864} height={1080} className="mx-auto min-h-0 w-auto max-w-full flex-1 rounded-lg object-contain" />
+              <img src={current.image} alt={`Desain feed ${current.title}`} width={864} height={1080} className="mx-auto min-h-0 w-auto max-w-full flex-1 rounded-lg object-contain" />
               <div className="flex shrink-0 justify-between gap-2">
                 <button type="button" onClick={() => setIndex((index + total - 1) % total)} className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground hover:bg-muted">
                   <ChevronLeft className="h-4 w-4" /> Sebelumnya

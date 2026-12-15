@@ -37,7 +37,7 @@ function WebsitePreview() {
       </div>
       <div className="flex items-center justify-between gap-3 border-b border-dev-ink/10 px-4 py-3 sm:px-6">
         <span className="text-sm font-extrabold">USAHA KAMU<span className="text-dev-sky">.</span></span>
-        <div role="tablist" aria-label="Contoh halaman website" className="flex gap-1">
+        <div role="tablist" aria-label="Halaman website" className="flex gap-1">
           {["profil", "produk", "kontak"].map((id) => (
             <Button key={id} variant="ghost" size="sm" role="tab" id={`preview-tab-${id}`} aria-controls="website-preview-panel" aria-selected={view === id} onClick={() => setView(id)} className={`px-2 capitalize text-[11px] ${view === id ? "bg-dev-ink text-primary-foreground" : "text-dev-ink/60"}`}>{id}</Button>
           ))}

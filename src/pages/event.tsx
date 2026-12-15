@@ -569,7 +569,7 @@ export default function EventPage() {
             >
               <img
                 src="/media/pasar-seni-garut/cover-hero.webp"
-                alt="Contoh suasana Pasar Seni Garut 2026"
+                alt="Suasana Pasar Seni Garut 2026"
                 width={1024}
                 height={1024}
                 loading="lazy"

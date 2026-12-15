@@ -201,7 +201,7 @@ function DesainFeed({ ucapan }: { ucapan: Ucapan }) {
 
   return <section className="mus-wrap mus-section mus-reveal">
     <div className="mus-feed">
-      <article className="mus-post" aria-label={`Contoh postingan feed untuk ${ucapan.penerima}`}>
+      <article className="mus-post" aria-label={`Postingan feed untuk ${ucapan.penerima}`}>
         <header className="mus-post-head">
           <span className="mus-post-avatar"><img src={ucapan.foto} alt="" width={40} height={40} /></span>
           <span className="min-w-0"><span className="block truncate text-sm font-bold">{akun}</span><span className="block text-xs text-muted-foreground">Garut</span></span>
@@ -252,15 +252,15 @@ export default function UcapanSpesialDemoPage() {
     setJenis(id); setDibuka(false); window.scrollTo({ top: 0 });
   }
   return <Layout minimalChrome hideBottomNav>
-    <SEO title="Ucapan Spesial — Momen Digital Nempo" description="Contoh ucapan untuk satu orang — ulang tahun pacar, sahabat, dan wisuda — dalam bentuk situs maupun desain feed Instagram." path="/year-book/ucapan-spesial" />
+    <SEO title="Ucapan Spesial — Momen Digital Nempo" description="Ucapan untuk satu orang — ulang tahun pacar, sahabat, dan wisuda — dalam bentuk situs maupun desain feed Instagram." path="/year-book/ucapan-spesial" />
     <main className="mus-page min-h-screen overflow-x-clip" data-tema={ucapan.id}>
-      <nav className="mus-bar" aria-label="Pilih contoh ucapan"><div className="mus-wrap mus-bar-inner">
+      <nav className="mus-bar" aria-label="Pilih ucapan"><div className="mus-wrap mus-bar-inner">
         <Button asChild variant="ghost" size="sm" className="mus-bar-back"><Link href="/year-book"><ArrowLeft className="size-4" /><span>Momen Digital</span></Link></Button>
         <div className="mus-format" role="group" aria-label="Pilih format">
           <button type="button" aria-pressed={format === 'situs'} onClick={() => { setFormat('situs'); window.scrollTo({ top: 0 }); }}><Globe className="size-4" />Situs</button>
           <button type="button" aria-pressed={format === 'feed'} onClick={() => { setFormat('feed'); window.scrollTo({ top: 0 }); }}><LayoutGrid className="size-4" />Desain feed</button>
         </div>
-        <div className="mus-switch" role="group" aria-label="Contoh ucapan">{ucapanSpesial.map(u => <Button key={u.id} size="sm" variant={u.id === jenis ? 'default' : 'outline'} aria-pressed={u.id === jenis} onClick={() => pilih(u.id)}>{u.label}</Button>)}</div>
+        <div className="mus-switch" role="group" aria-label="Jenis ucapan">{ucapanSpesial.map(u => <Button key={u.id} size="sm" variant={u.id === jenis ? 'default' : 'outline'} aria-pressed={u.id === jenis} onClick={() => pilih(u.id)}>{u.label}</Button>)}</div>
       </div></nav>
       {format === 'feed' ? <DesainFeed key={ucapan.id} ucapan={ucapan} />
         : dibuka ? <IsiUcapan key={ucapan.id} ucapan={ucapan} /> : <Amplop key={ucapan.id} ucapan={ucapan} onOpen={() => setDibuka(true)} />}

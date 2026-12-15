@@ -56,7 +56,7 @@ export function ProdukDaurUlang() {
           );
         })}
       </ul>
-      <p className="mt-5 text-xs leading-relaxed" style={{ color: "var(--na-muted)" }}>Foto adalah contoh produk. Bahan dan takaran di atas gambaran pembuatan, bukan janji stok. Harga, stok, dan pengiriman dikonfirmasi tim Raksa Bumi lewat WhatsApp.</p>
+      <p className="mt-5 text-xs leading-relaxed" style={{ color: "var(--na-muted)" }}>Foto hanya ilustrasi produk. Bahan dan takaran di atas gambaran pembuatan, bukan janji stok. Harga, stok, dan pengiriman dikonfirmasi tim Raksa Bumi lewat WhatsApp.</p>
     </main>
   );
 }

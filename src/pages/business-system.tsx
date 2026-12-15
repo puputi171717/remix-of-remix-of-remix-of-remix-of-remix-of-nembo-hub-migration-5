@@ -71,7 +71,7 @@ function DashboardMockup() {
         <div className="flex-1 space-y-3 p-4">
           <div className="flex items-center justify-between">
             <p className="text-xs font-extrabold text-brand-navy">Hari ini</p>
-            <span className="rounded-full bg-brand-sky px-2 py-0.5 text-[9px] font-bold text-brand">contoh data</span>
+            <span className="rounded-full bg-brand-sky px-2 py-0.5 text-[9px] font-bold text-brand">data ilustrasi</span>
           </div>
           <div className="grid grid-cols-3 gap-2">
             {[["Penjualan", "Rp2,4jt"], ["Transaksi", "86"], ["Pelanggan kembali", "31%"]].map(([l, v]) => (
@@ -129,7 +129,7 @@ export default function BusinessSystemPage() {
               <DashboardMockup />
             </Reveal>
             <Reveal delay={140}>
-              <p className={`${hand} text-xl text-brand`}>contoh dashboard</p>
+              <p className={`${hand} text-xl text-brand`}>tampilan dashboard</p>
               <h3 className="mt-1 text-2xl font-extrabold leading-tight text-brand-navy sm:text-3xl">
                 Penjualan, stok, dan pelanggan terlihat di satu tempat
               </h3>

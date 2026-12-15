@@ -29,7 +29,7 @@ export function KalenderSampahRaksa() {
     setPilihan(`${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-01`);
   }
   return <section data-no-deer aria-label="Kalender sampah" className="rb-calendar mt-7 border-y py-5">
-    <header className="flex flex-wrap items-center justify-between gap-2"><div><p className="rb-section-kicker text-xs">Pilah sedikit, rutin setiap hari</p><h2 className="mt-1 flex items-center gap-2 text-lg font-bold"><CalendarDays className="h-5 w-5" />Kalender sampah</h2></div><span className="na-pill rounded-md px-2 py-1 text-[11px]">Pola contoh</span></header>
+    <header className="flex flex-wrap items-center justify-between gap-2"><div><p className="rb-section-kicker text-xs">Pilah sedikit, rutin setiap hari</p><h2 className="mt-1 flex items-center gap-2 text-lg font-bold"><CalendarDays className="h-5 w-5" />Kalender sampah</h2></div><span className="na-pill rounded-md px-2 py-1 text-[11px]">Pola umum</span></header>
     <p className="rb-section-muted mt-2 text-xs leading-relaxed">Rutinitas pemilahan di rumah, terinspirasi kalender sampah Jepang. Bukan jadwal penjemputan atau pengangkutan resmi.</p>
     <div className="my-4 flex items-center justify-between"><h3 className="text-base font-bold">{namaBulan}</h3><div className="flex gap-1"><Button variant="ghost" size="icon" aria-label="Bulan sebelumnya" title="Bulan sebelumnya" onClick={() => pindah(-1)}><ChevronLeft className="h-4 w-4" /></Button><Button variant="ghost" size="icon" aria-label="Bulan berikutnya" title="Bulan berikutnya" onClick={() => pindah(1)}><ChevronRight className="h-4 w-4" /></Button></div></div>
     <div className="rb-calendar-grid grid grid-cols-7 gap-px overflow-hidden rounded-md border">

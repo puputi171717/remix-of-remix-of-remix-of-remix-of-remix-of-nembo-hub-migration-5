@@ -188,7 +188,7 @@ export default function MenuBookPage() {
           <Link to="/" hash="layanan-nempo" className="inline-flex min-h-9 items-center gap-1.5 font-semibold">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Kembali
           </Link>
-          <p className="min-w-0 text-right opacity-80">Contoh menu digital</p>
+          <p className="min-w-0 text-right opacity-80">Menu digital</p>
         </div>
       </header>
 
@@ -277,7 +277,7 @@ export default function MenuBookPage() {
                   );
                 })}
               </ul>
-              <p className="mx-4 mt-3 text-[0.7rem] opacity-75">Harga belum termasuk pajak · contoh ilustrasi</p>
+              <p className="mx-4 mt-3 text-[0.7rem] opacity-75">Harga belum termasuk pajak · foto ilustrasi</p>
             </section>
           ))}
         </div>

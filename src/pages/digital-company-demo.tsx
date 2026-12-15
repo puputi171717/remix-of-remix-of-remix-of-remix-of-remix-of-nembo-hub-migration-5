@@ -297,7 +297,7 @@ function CompanyWebsiteWorkspace() {
          </section>
 
          <section id="work" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
-           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#0f766e]">Selected work</p><h2 className="mt-3 text-3xl font-black tracking-[-0.05em] sm:text-4xl">Karya yang punya alasan.</h2></div><p className="max-w-xs text-sm leading-6 text-[#6f898d]">Beberapa contoh arah visual yang bisa dibentuk untuk kebutuhan company profile.</p></div>
+           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#0f766e]">Selected work</p><h2 className="mt-3 text-3xl font-black tracking-[-0.05em] sm:text-4xl">Karya yang punya alasan.</h2></div><p className="max-w-xs text-sm leading-6 text-[#6f898d]">Beberapa arah visual yang bisa dibentuk untuk kebutuhan company profile.</p></div>
           <div className="mt-10 grid gap-8 lg:grid-cols-[.85fr_1.15fr]">
             <div className="space-y-2">
               {caseStudies.map((item, index) => (

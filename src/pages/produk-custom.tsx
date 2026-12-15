@@ -36,7 +36,7 @@ export default function ProdukCustomPage() {
 
       <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
         <Link href="/custom-garut" className="pc-card group flex items-center gap-4 overflow-hidden rounded-2xl border border-border bg-card p-3 text-card-foreground transition-colors hover:border-primary sm:p-4">
-          <img src={kaosGarut} alt="Contoh kaos Custom Garut sablon belakang" width={1024} height={1024} loading="lazy" className="size-24 shrink-0 rounded-xl bg-card object-contain sm:size-28" />
+          <img src={kaosGarut} alt="Kaos Custom Garut sablon belakang" width={1024} height={1024} loading="lazy" className="size-24 shrink-0 rounded-xl bg-card object-contain sm:size-28" />
           <div className="min-w-0 flex-1">
             <p className="text-xs font-bold tracking-wide text-primary">BARU · KHAS GARUT</p>
             <h2 className="mt-1 text-xl font-bold">Custom Garut</h2>
@@ -60,7 +60,7 @@ export default function ProdukCustomPage() {
             {items.length ? <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               {items.map(item => <article key={item.id} className="pc-card group flex flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground">
                 <div className="pc-photo relative aspect-square overflow-hidden">
-                  <img src={item.image} alt={item.colors ? `${item.name} polos dalam warna ${item.colors.join(", ")}` : `Contoh desain ${item.name}`} loading="lazy" className="absolute inset-0 h-full w-full object-contain p-4 transition-transform duration-300 group-hover:scale-105" />
+                  <img src={item.image} alt={item.colors ? `${item.name} polos dalam warna ${item.colors.join(", ")}` : `Desain ${item.name}`} loading="lazy" className="absolute inset-0 h-full w-full object-contain p-4 transition-transform duration-300 group-hover:scale-105" />
                 </div>
                 <div className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
                   <p className="text-xs font-semibold text-muted-foreground">Kode: {item.code}</p>
@@ -81,7 +81,7 @@ export default function ProdukCustomPage() {
         </section>;
       })}
 
-      <p className="mx-auto max-w-6xl px-4 pb-8 text-xs leading-5 text-muted-foreground sm:px-6">Foto merupakan contoh desain Nempo; desain akhir disesuaikan dengan kebutuhan pesanan.</p>
+      <p className="mx-auto max-w-6xl px-4 pb-8 text-xs leading-5 text-muted-foreground sm:px-6">Foto merupakan desain Nempo; desain akhir disesuaikan dengan kebutuhan pesanan.</p>
 
       <section id="konsultasi" className="scroll-mt-24 border-t border-border bg-secondary text-secondary-foreground">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-2">
@@ -95,7 +95,7 @@ export default function ProdukCustomPage() {
                 </optgroup>)}
               </select>
             </div>
-            <div><label htmlFor="pc-quantity" className="mb-2 block text-sm font-semibold">Perkiraan jumlah <span className="font-normal text-muted-foreground">(opsional)</span></label><input id="pc-quantity" value={quantity} onChange={event => setQuantity(event.target.value)} placeholder="Contoh: 30 buah" maxLength={80} className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-foreground" /></div>
+            <div><label htmlFor="pc-quantity" className="mb-2 block text-sm font-semibold">Perkiraan jumlah <span className="font-normal text-muted-foreground">(opsional)</span></label><input id="pc-quantity" value={quantity} onChange={event => setQuantity(event.target.value)} placeholder="Misal: 30 buah" maxLength={80} className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-foreground" /></div>
             <div><label htmlFor="pc-details" className="mb-2 block text-sm font-semibold">Detail kebutuhan <span className="font-normal text-muted-foreground">(opsional)</span></label><textarea id="pc-details" value={details} onChange={event => setDetails(event.target.value)} placeholder="Logo, warna, bahan, atau tanggal acara…" maxLength={2000} rows={4} className="w-full resize-y rounded-md border border-input bg-background p-3 text-foreground" /></div>
             <Button type="submit" size="lg" className="w-full"><MessageCircle />Konsultasi via WhatsApp</Button>
           </form>

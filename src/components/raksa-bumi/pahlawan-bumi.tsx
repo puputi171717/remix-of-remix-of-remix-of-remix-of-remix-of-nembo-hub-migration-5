@@ -20,7 +20,7 @@ export function KartuPahlawanBumi() {
         <p className="relative px-2 py-2 text-center text-xs font-semibold">{orang.nama}</p>
       </Link>)}
     </div>
-    <p className="rb-section-muted mt-2 text-[11px]">Foto ilustrasi · nama contoh sementara</p>
+    <p className="rb-section-muted mt-2 text-[11px]">Foto ilustrasi · nama sementara</p>
   </section>;
 }
 

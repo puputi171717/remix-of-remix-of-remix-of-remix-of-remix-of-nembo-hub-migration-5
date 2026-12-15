@@ -79,7 +79,7 @@ const ACTIONS: { label: string; hint: string; icon: LucideIcon; note: string }[]
   },
   {
     label: "Petunjuk arah ke lokasi",
-    hint: "Jl. Contoh No. 12, Garut",
+    hint: "Jl. Cimanuk No. 12, Garut",
     icon: MapPin,
     note: "Di link bio usahamu, tombol ini membuka lokasi usahamu di Google Maps.",
   },
@@ -197,7 +197,7 @@ export default function LinkBioSamplePage() {
           <Link to="/" hash="layanan-nempo" className="inline-flex min-h-9 items-center gap-1.5 font-semibold">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Kembali
           </Link>
-          <p className="min-w-0 text-right opacity-80">Contoh link bio · nama usaha hanya ilustrasi</p>
+          <p className="min-w-0 text-right opacity-80">Link bio · nama usaha hanya ilustrasi</p>
         </div>
       </header>
 

@@ -26,7 +26,7 @@ export function EventCollaboration() {
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-background/90 sm:text-base">{EVENT_COLLABORATION.description}</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button asChild size="lg" className="min-h-12 rounded-full px-6 font-semibold"><a href={eventCollaborationWaUrl()} target="_blank" rel="noopener noreferrer">Ajak Nempo Kolaborasi<ArrowRight /></a></Button>
-            <Button asChild variant="outline" className="min-h-12 rounded-full border-background/50 bg-background/10 px-5 text-background"><a href="#contoh-konsep">Lihat contoh konsep<ArrowRight /></a></Button>
+            <Button asChild variant="outline" className="min-h-12 rounded-full border-background/50 bg-background/10 px-5 text-background"><a href="#ide-konsep">Lihat ide konsep<ArrowRight /></a></Button>
           </div>
         </div>
       </section>
@@ -51,10 +51,10 @@ export function EventCollaboration() {
         </div>
       </section>
 
-      <section id="contoh-konsep" aria-labelledby="eo-concept-title" className="border-b border-border bg-background text-foreground">
+      <section id="ide-konsep" aria-labelledby="eo-concept-title" className="border-b border-border bg-background text-foreground">
         <div className="mx-auto max-w-6xl px-5 py-9 sm:px-8 sm:py-12">
           <p className="text-xs font-bold uppercase text-primary">Butuh inspirasi?</p>
-          <h2 id="eo-concept-title" className="mt-2 text-2xl font-bold sm:text-3xl">Contoh konsep yang bisa langsung dicoba.</h2>
+          <h2 id="eo-concept-title" className="mt-2 text-2xl font-bold sm:text-3xl">Ide konsep yang bisa langsung dicoba.</h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">Semua konsep bisa diubah sesuai ukuran tempat, jam ramai, dan karakter pengunjung Anda. Skema yang tertera hanya saran awal.</p>
           <div role="group" aria-label="Saring jenis tempat" className="mt-6 flex flex-wrap gap-2">
             {(["Semua", "Café", "Tempat Wisata"] as const).map(option => <Button key={option} size="sm" variant={venue === option ? "default" : "outline"} aria-pressed={venue === option} onClick={() => setVenue(option)} className="rounded-full">{option}</Button>)}

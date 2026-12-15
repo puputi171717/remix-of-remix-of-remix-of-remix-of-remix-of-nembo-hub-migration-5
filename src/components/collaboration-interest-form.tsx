@@ -63,7 +63,7 @@ export function CollaborationInterestForm() {
               </div>
             </fieldset>
           ))}
-          <div className="sm:col-span-2"><Label htmlFor="ci-notes">Catatan (opsional)</Label><Textarea id="ci-notes" name="notes" maxLength={500} rows={3} placeholder="Contoh: kapasitas 80 orang, ramai tiap Sabtu malam" className="mt-1.5" />{err("notes")}</div>
+          <div className="sm:col-span-2"><Label htmlFor="ci-notes">Catatan (opsional)</Label><Textarea id="ci-notes" name="notes" maxLength={500} rows={3} placeholder="Misal: kapasitas 80 orang, ramai tiap Sabtu malam" className="mt-1.5" />{err("notes")}</div>
           <Button type="submit" size="lg" className="rounded-full sm:col-span-2"><Send />Kirim lewat WhatsApp</Button>
         </form>
       </div>

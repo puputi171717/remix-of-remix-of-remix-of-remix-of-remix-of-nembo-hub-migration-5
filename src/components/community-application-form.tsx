@@ -82,8 +82,8 @@ const emptyForm: ApplicationForm = {
 
 /** Label dan contoh isian nama asal sesuai kategori yang dipilih. */
 const originNameLabel: Record<string, { label: string; placeholder: string }> = {
-  Sekolah: { label: "Nama SMK", placeholder: "Contoh: SMKN 1 Garut" },
-  Kuliah: { label: "Nama kampus", placeholder: "Contoh: Universitas Garut" },
+  Sekolah: { label: "Nama SMK", placeholder: "Misal: SMKN 1 Garut" },
+  Kuliah: { label: "Nama kampus", placeholder: "Misal: Universitas Garut" },
   Umum: { label: "Sekolah / kampus terakhir (opsional)", placeholder: "Nama sekolah atau kampus tempat kamu lulus" },
 };
 
@@ -403,7 +403,7 @@ export function CommunityApplicationForm() {
                     type="text"
                     value={form.hobby_other}
                     onChange={(e) => updateField("hobby_other", e.target.value)}
-                    placeholder="Contoh: Melukis, Teater, Olahraga"
+                    placeholder="Misal: Melukis, Teater, Olahraga"
                     className={inputClass}
                     maxLength={100}
                   />

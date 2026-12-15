@@ -231,7 +231,7 @@ function BlokSelempang() {
           {SELEMPANG.map((v, i) => (
             <figure key={v.id} className={`is-${v.id}`} data-reveal style={{ ["--d" as string]: `${i * 140}ms` }}>
               <div className="lmb-selempang-foto">
-                <img src={v.foto} alt={`Contoh selempang Duta Pasar Seni warna ${v.nama.toLowerCase()} saat dipakai`} width={800} height={1000} loading="lazy" decoding="async" />
+                <img src={v.foto} alt={`Selempang Duta Pasar Seni warna ${v.nama.toLowerCase()} saat dipakai`} width={800} height={1000} loading="lazy" decoding="async" />
               </div>
               <div className="lmb-selempang-strip">
                 <img src={v.strip} alt={`Desain selempang ${v.nama.toLowerCase()}: Duta Pasar Seni, Juara 1 Pasanggiri Jaipong se-Jawa Barat`} width={1600} height={226} loading="lazy" decoding="async" />

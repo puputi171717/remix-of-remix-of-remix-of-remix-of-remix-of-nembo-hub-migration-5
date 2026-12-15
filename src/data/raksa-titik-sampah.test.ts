@@ -20,7 +20,8 @@ describe("titik buang sampah Raksa Bumi", () => {
     expect(new Set(DATA_TITIK_SAMPAH.map((titik) => titik.id)).size).toBe(9);
     for (const titik of DATA_TITIK_SAMPAH) {
       expect(titik.nama.length).toBeGreaterThan(3);
-      expect(titik.alamat).toContain("Contoh alamat:");
+      expect(titik.alamat).toContain("Kabupaten Garut");
+      expect(`${titik.alamat} ${titik.catatan}`).not.toMatch(/contoh/i);
       expect(titik.catatan.length).toBeGreaterThan(10);
       expect(JENIS_TITIK[titik.jenis]).toBeDefined();
       expect(titik.x).toBeGreaterThanOrEqual(0);

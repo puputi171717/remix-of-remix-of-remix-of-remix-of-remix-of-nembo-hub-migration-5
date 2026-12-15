@@ -51,7 +51,7 @@ export default function CustomGarutPage() {
         </div>
 
         <div className="flex flex-col">
-          <p className="inline-flex items-center gap-2 text-sm font-semibold text-primary"><Shirt className="size-4" />Contoh desain: {garutTee.design}</p>
+          <p className="inline-flex items-center gap-2 text-sm font-semibold text-primary"><Shirt className="size-4" />Desain: {garutTee.design}</p>
           <h2 className="mt-2 text-3xl font-bold">{garutTee.name}</h2>
           <p className="mt-1 text-sm font-semibold text-muted-foreground">Kode produk: {garutTee.code}</p>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">{garutTee.description}</p>
@@ -61,7 +61,7 @@ export default function CustomGarutPage() {
               <dt className="w-20 shrink-0 text-sm font-bold">{item.label}</dt>
               <dd className="text-sm leading-6 text-muted-foreground"><span className="font-semibold text-foreground">{item.print}.</span> {item.detail}</dd>
             </div>)}
-            <div className="flex gap-3 p-4"><dt className="w-20 shrink-0 text-sm font-bold">Kaos</dt><dd className="text-sm leading-6 text-muted-foreground">Polos warna {garutTee.color.toLowerCase()} pada contoh ini.</dd></div>
+            <div className="flex gap-3 p-4"><dt className="w-20 shrink-0 text-sm font-bold">Kaos</dt><dd className="text-sm leading-6 text-muted-foreground">Polos warna {garutTee.color.toLowerCase()} pada desain ini.</dd></div>
           </dl>
 
           <form id="konsultasi" onSubmit={event => { event.preventDefault(); window.open(garutTeeConsultUrl(size, quantity, details, garutTee), "_blank", "noopener,noreferrer"); }} className="mt-6 space-y-4">
@@ -72,7 +72,7 @@ export default function CustomGarutPage() {
               </div>
               <p className="mt-2 text-xs text-muted-foreground">Mau campur beberapa ukuran? Tulis saja di detail.</p>
             </fieldset>
-            <div><label htmlFor="cg-quantity" className="mb-2 block text-sm font-semibold">Perkiraan jumlah <span className="font-normal text-muted-foreground">(opsional)</span></label><input id="cg-quantity" value={quantity} onChange={event => setQuantity(event.target.value)} placeholder="Contoh: 24 pcs" maxLength={80} className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-foreground" /></div>
+            <div><label htmlFor="cg-quantity" className="mb-2 block text-sm font-semibold">Perkiraan jumlah <span className="font-normal text-muted-foreground">(opsional)</span></label><input id="cg-quantity" value={quantity} onChange={event => setQuantity(event.target.value)} placeholder="Misal: 24 pcs" maxLength={80} className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-foreground" /></div>
             <div><label htmlFor="cg-details" className="mb-2 block text-sm font-semibold">Detail kebutuhan <span className="font-normal text-muted-foreground">(opsional)</span></label><textarea id="cg-details" value={details} onChange={event => setDetails(event.target.value)} placeholder="Warna kaos, tulisan, atau tanggal acara…" maxLength={2000} rows={3} className="w-full resize-y rounded-md border border-input bg-background p-3 text-foreground" /></div>
             <Button type="submit" size="lg" className="w-full"><MessageCircle />Konsultasi via WhatsApp</Button>
             <p className="text-xs leading-5 text-muted-foreground">Bahan, harga, dan waktu pengerjaan dibicarakan bersama tim Nempo.</p>
@@ -86,7 +86,7 @@ export default function CustomGarutPage() {
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {garutTeeCustomizable.map(item => <li key={item} className="flex items-center gap-2 rounded-xl border border-border bg-card p-4 text-sm font-semibold text-card-foreground"><Check className="size-4 shrink-0 text-primary" />{item}</li>)}
           </ul>
-          <p className="mt-6 text-xs leading-5 text-muted-foreground">Foto merupakan contoh desain Nempo; desain akhir disesuaikan dengan kebutuhan pesanan.</p>
+          <p className="mt-6 text-xs leading-5 text-muted-foreground">Foto merupakan desain Nempo; desain akhir disesuaikan dengan kebutuhan pesanan.</p>
         </div>
       </section>
     </main>

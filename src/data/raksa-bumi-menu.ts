@@ -2,7 +2,7 @@ export const RAKSA_MENU_HALAMAN = {
   jadwal: { judul: "Jadwal Kegiatan", deskripsi: "Agenda Raksa Bumi Garut: rencana bersih lingkungan, tanam dan rawat pohon, edukasi warga, serta event relawan. Tanggal dan lokasi mengikuti konfirmasi tim." },
   "pahlawan-bumi": { judul: "Pahlawan Bumi", deskripsi: "Jadi relawan Raksa Bumi Garut melalui Pahlawan Bumi. Kenali peran aksi lapangan, pemilahan, edukasi, dan dokumentasi, lalu bergabung lewat WhatsApp." },
   "jual-sampah": { judul: "Jual Sampah", deskripsi: "Raksa Bumi Garut menerima semua sampah yang bisa didaur ulang. Ajukan sesuai jenis, kondisi, dan perkiraan berat melalui WhatsApp." },
-  "titik-sampah": { judul: "Titik Buang Sampah", deskripsi: "Daftar contoh bank sampah, TPS, dan TPA di Garut dengan peta ilustrasi interaktif. Cari nama atau wilayah dan urutkan dari yang terdekat tanpa layanan peta eksternal." },
+  "titik-sampah": { judul: "Titik Buang Sampah", deskripsi: "Daftar bank sampah, TPS, dan TPA di Garut dengan peta ilustrasi interaktif. Cari nama atau wilayah dan urutkan dari yang terdekat tanpa layanan peta eksternal." },
   produk: { judul: "Produk Daur Ulang", deskripsi: "Kerajinan dan hasil olahan dari sampah terpilah warga Garut. Pilih produk dan beli lewat WhatsApp Raksa Bumi Garut; harga dan stok dikonfirmasi tim." },
   program: { judul: "Program Lingkungan", deskripsi: "Lima pilihan aksi Raksa Bumi Garut untuk hulu, sungai, pesisir, dan ruang publik." },
   peta: { judul: "Bentang Alam Garut", deskripsi: "Kenali wilayah aksi Raksa Bumi Garut, dari kawasan resapan hingga pesisir selatan." },

@@ -241,7 +241,7 @@ export default function WeddingOrganizerPage() {
 
         {/* ── COMBINATION TABLE ── */}
         <section className="mx-auto max-w-5xl px-6 py-12">
-          <Head eyebrow="WO + Adat Sunda" title="Contoh total kombinasi" note="tinggal pilih kombinasinya" />
+          <Head eyebrow="WO + Adat Sunda" title="Total kombinasi" note="tinggal pilih kombinasinya" />
           <p className="mb-6 text-sm text-wed-ink/70">Paket WO digabungkan dengan tarif khusus vendor adat.</p>
           <div className="wed-sticker overflow-hidden rounded-3xl border-2 border-wed-rose/25 bg-card">
             <table className="w-full table-fixed text-left text-xs sm:text-sm">

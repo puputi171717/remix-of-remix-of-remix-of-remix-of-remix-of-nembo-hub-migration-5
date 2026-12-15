@@ -192,7 +192,7 @@ export default function YearBookPage() {
               Satu konsep, banyak bentuk.
             </h2>
             <p className="mt-3 text-sm leading-6" style={{ color: INK_SOFT }}>
-              Year book, Kelas, Geng & Grup, Organisasi, Event, Komunitas, dan Ucapan Spesial sudah bisa dilihat contohnya. Kategori lain menyusul —
+              Year book, Kelas, Geng & Grup, Organisasi, Event, Komunitas, dan Ucapan Spesial sudah bisa dilihat. Kategori lain menyusul —
               kalau kelompokmu butuh duluan, ceritakan saja ke Nempo.
             </p>
           </Reveal>
@@ -220,7 +220,7 @@ export default function YearBookPage() {
                   </p>
                   {k.href && (
                     <p className="mt-4 inline-flex items-center gap-2 text-sm font-black" style={{ color: ACCENT }}>
-                      Lihat contohnya
+                      Lihat halamannya
                       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                     </p>
                   )}

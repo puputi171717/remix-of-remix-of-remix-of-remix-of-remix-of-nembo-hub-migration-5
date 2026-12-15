@@ -845,7 +845,7 @@ function ModuleDemoView({
           <div>
             <p className="text-[9px] font-black uppercase tracking-[0.14em] text-[#0f9b8e]">Live module preview</p>
             <h3 className="mt-1 text-sm font-black text-[#244950]">Alur yang bisa dicoba</h3>
-            <p className="mt-1 text-[10px] leading-4 text-[#94a8aa]">Contoh fitur utama yang tersedia di dalam workspace Nempo.</p>
+            <p className="mt-1 text-[10px] leading-4 text-[#94a8aa]">Fitur utama yang tersedia di dalam workspace Nempo.</p>
           </div>
           <div className="mt-4 space-y-2">
             {service.features.map((feature, index) => {
@@ -865,7 +865,7 @@ function ModuleDemoView({
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[11px] font-black text-[#365b60]">{feature}</span>
-                    <span className="mt-0.5 block text-[9px] font-semibold text-[#9aadaf]">{isCompleted ? "Contoh alur selesai" : "Klik untuk melihat contoh alur"}</span>
+                    <span className="mt-0.5 block text-[9px] font-semibold text-[#9aadaf]">{isCompleted ? "Alur selesai" : "Klik untuk melihat alur"}</span>
                   </span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-[#8aa1a3]" />
                 </button>
@@ -875,9 +875,9 @@ function ModuleDemoView({
         </div>
         <div className="rounded-2xl border border-[#dceae8] bg-[#123f47] p-5 text-white">
           <p className="text-[9px] font-black uppercase tracking-[0.14em] text-[#8bd6cc]">Workspace terhubung</p>
-          <h3 className="mt-2 text-lg font-black leading-tight">Modul ini siap dipakai untuk contoh bisnis.</h3>
+          <h3 className="mt-2 text-lg font-black leading-tight">Modul ini siap dipakai untuk bisnismu.</h3>
           <p className="mt-3 text-xs leading-5 text-white/65">Data yang kamu lihat adalah simulasi presentasi. Coba setiap alur di sebelah kiri untuk melihat respons modul.</p>
-          <button type="button" onClick={() => onNotify(`Konsultasi implementasi ${service.title} siap dibuka.`)} className="mt-5 inline-flex items-center gap-1.5 text-[10px] font-black text-[#a2e4dc]">Minta contoh implementasi <ArrowUpRight className="h-3.5 w-3.5" /></button>
+          <button type="button" onClick={() => onNotify(`Konsultasi implementasi ${service.title} siap dibuka.`)} className="mt-5 inline-flex items-center gap-1.5 text-[10px] font-black text-[#a2e4dc]">Minta demo implementasi <ArrowUpRight className="h-3.5 w-3.5" /></button>
         </div>
       </div>
     </div>
